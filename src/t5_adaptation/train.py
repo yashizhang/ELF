@@ -194,8 +194,13 @@ def main():
                           ("mask_counts", "<u2", (cfg["aux_views"],)), ("sigreg", "<f4"),
                           ("projected_mean", "<f4"), ("projected_variance", "<f4")])
         trace_path = out / f"groups-rank{rank()}.npy"
+        trace_updates = min(cfg["updates"], args.smoke_updates) if args.smoke_updates else cfg["updates"]
+        if start_update and not trace_path.exists():
+            raise ValueError("Missing committed group trace on resume")
         trace = np.lib.format.open_memmap(trace_path, mode="r+" if trace_path.exists() else "w+",
-                                          dtype=dtype, shape=(end_update if args.smoke_updates else cfg["updates"],))
+                                          dtype=dtype, shape=(trace_updates,))
+        if trace.shape != (trace_updates,) or trace.dtype != dtype:
+            raise ValueError("Group trace shape or schema differs from the full run budget")
     batches = ContiguousRankBatches(end_update, cfg["local_batch_size"], rank(), world_size(), start_update)
     loader = DataLoader(dataset, batch_sampler=batches, collate_fn=collator,
                         num_workers=cfg["num_workers"], pin_memory=True,
