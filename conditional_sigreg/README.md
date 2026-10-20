@@ -38,4 +38,10 @@ artifacts/guidance_sweep_20261015/report-env/bin/python guidance_sweep/plot.py -
 artifacts/guidance_sweep_20261015/report-env/bin/python -m conditional_sigreg.plot_diagnostics
 ```
 
-This writes compact tables under `conditional_sigreg/results/` and the complete fixed qualitative samples and artifact inventory under `artifacts/conditional_sigreg/report/`. It refuses to label an incomplete workflow as complete.
+This writes compact tables under `conditional_sigreg/results/` and the complete fixed qualitative samples and artifact inventory under `artifacts/conditional_sigreg/report/`. It refuses to label an incomplete workflow as complete. After writing the figures and final interpretation, refresh their entries in the inventory:
+
+```bash
+.venv/bin/python -m conditional_sigreg.report --inventory-only
+```
+
+The inventory includes all three model directories, shared audit evidence, smoke attempts, and report outputs. Compact shared evidence and figures receive SHA256 hashes alongside the full audit's weight and generation hashes. Compiler caches, the changing live monitor, and the two manifest files themselves are excluded.

@@ -14,6 +14,40 @@ from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_has
 ARMS = ("G1", "G2", "G3")
 
 
+def write_artifact_inventory(root, destination, artifacts):
+    """Refresh the manifest after figures and the interpreted report are written."""
+    root, destination = Path(root).resolve(), Path(destination).resolve()
+    excluded = {root / "report/artifact_inventory.json", root / "report/live-monitor.json",
+                destination / "artifacts.json"}
+
+    def retained(path):
+        return path.is_file() and path.resolve() not in excluded and not any(
+            part in ("inductor", "triton", "__pycache__") for part in path.parts)
+
+    # Large weights and generated texts already have hashes from the full audit.
+    # Add compact shared evidence and report outputs without rehashing every
+    # retained recovery checkpoint or compiler cache.
+    evidence = [p for p in root.iterdir() if retained(p)]
+    evidence += [p for p in (root / "report").rglob("*") if retained(p)]
+    evidence += [p for p in destination.rglob("*") if retained(p)]
+    evidence += [p for p in (ROOT / "conditional_sigreg").iterdir() if retained(p)]
+    for path in sorted(set(evidence)):
+        artifacts[str(path)] = file_hash(path)
+    for path in excluded:
+        artifacts.pop(str(path), None)
+    atomic_json(destination / "artifacts.json", artifacts)
+    inventory = {}
+    for path in sorted(root.rglob("*")):
+        if retained(path):
+            group = path.relative_to(root).parts[0]
+            group = group if group in ARMS else "shared"
+            inventory.setdefault(group, []).append({"path": str(path), "bytes": path.stat().st_size})
+    inventory["report_outputs"] = [
+        {"path": str(path), "bytes": path.stat().st_size}
+        for path in sorted(destination.rglob("*")) if retained(path)]
+    atomic_json(root / "report/artifact_inventory.json", inventory)
+
+
 def audit_paired_training(root):
     """Check the full recorded data/time/mask streams, separately from weights."""
     for rank in range(8):
@@ -139,12 +173,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="artifacts/conditional_sigreg")
     parser.add_argument("--output", default="conditional_sigreg/results")
+    parser.add_argument("--inventory-only", action="store_true",
+                        help="Refresh artifact inventory after a successful audit and final plotting/reporting")
     args = parser.parse_args()
     root, destination = Path(args.root).resolve(), Path(args.output)
     destination.mkdir(parents=True, exist_ok=True)
     scheduler = statuses(root, read_json(root / "submission.json"))
     assert all(j["state"] not in LIVE for j in scheduler["jobs"]), "Allocations are still active"
     assert all(not run["provisional"] for job in scheduler["jobs"] for run in job["runs"])
+    if args.inventory_only:
+        audit = read_json(destination / "audit.json")
+        assert audit["status"] == "passed" and audit["all_training_budgets_complete"]
+        assert audit["all_generation_counts_and_hashes_verified"]
+        assert audit["allocated_gpu_hours"] == scheduler["allocated_gpu_hours"]
+        write_artifact_inventory(root, destination, read_json(destination / "artifacts.json"))
+        print({"status": "inventory refreshed", "scope": "Prior full audit; no training or evaluation rerun"})
+        return
     rows, qualitative, artifacts, training = [], [], {}, {}
     for arm in ARMS:
         out = root / arm
@@ -245,11 +289,6 @@ def main():
               for job in scheduler["jobs"] for run in job["runs"]])
     csv_rows(destination / "stage_times.csv", [{"arm": arm, "accounting": "Contained in allocations; do not add",
               **read_json(path)} for arm in ARMS for path in sorted((root / arm / "stage_attempts").glob("*.json"))])
-    atomic_json(destination / "artifacts.json", artifacts)
-    inventory = {arm: [{"path": str(p), "bytes": p.stat().st_size} for p in sorted((root / arm).rglob("*"))
-                       if p.is_file() and not any(part in ("inductor", "triton", "__pycache__") for part in p.parts)]
-                 for arm in ARMS}
-    atomic_json(root / "report/artifact_inventory.json", inventory)
     atomic_json(destination / "audit.json", {"status": "passed", "checked_at_utc": datetime.now(timezone.utc).isoformat(),
                 "all_training_budgets_complete": True, "all_generation_counts_and_hashes_verified": True,
                 "paired_streams_match_local_A": True, "shared_initial_T5_and_ELF_states": True,
@@ -257,6 +296,7 @@ def main():
                 "statistics": "Mean, sample SD and SE of three seed-level metrics. GenPPL uses aggregate-token NLL within each seed.",
                 "allocated_gpu_hours": scheduler["allocated_gpu_hours"],
                 "stage_times_not_added_to_allocations": True})
+    write_artifact_inventory(root, destination, artifacts)
     print({"status": "passed", "settings": len(rows), "requested_texts": sum(r["requested_count"] for r in rows),
            "allocated_gpu_hours": scheduler["allocated_gpu_hours"]})
 
