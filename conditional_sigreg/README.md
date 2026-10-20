@@ -2,6 +2,8 @@
 
 The three registered settings and full protocol are in [SPEC.md](SPEC.md); resolved configurations and identities are in [study.json](study.json). Large artifacts stay under `artifacts/conditional_sigreg/`. The retained C/D and guidance results are historical inputs.
 
+Completed-stage findings and remaining work are recorded in [REPORT.md](REPORT.md).
+
 Use the existing `.venv` CPU environment, `.venv-gpu` CUDA environment, pinned submodules, and compiler. Set `PYTHONDONTWRITEBYTECODE=1` because the pinned LeJEPA checkout includes tracked bytecode.
 
 From the repository root:
