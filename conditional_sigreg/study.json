@@ -225,9 +225,15 @@
     11445,
     38147
   ],
+  "production_execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
+  "production_jobs": {
+    "G1": "23f034ed-0d1d-47e6-9ccd-7b3f251de6b7",
+    "G2": "18fc8ad8-7895-451a-aa05-b96088a7efe7",
+    "G3": "4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00"
+  },
   "shared_read_only": "/home/toolkit/ELF/artifacts/shared",
   "specification_sha256": "874289eb9500743f2762d2a7e88bdb5a86d02dc1dcdc1a736f960a1e1d73c28e",
-  "status": "CPU and GPU acceptance passed; production workflows ready for submission",
+  "status": "All three production workflows submitted and observed running; no completed production results yet.",
   "study": "Conditional corruption SIGReg for original T5-small to ELF-B",
   "training_trace": "adaptation/groups-rank{rank}.npy structured records: first example ID, all 64 eligible counts, selected parent ID, u/t, 32 mask counts, grouped loss, projected moments. Only records below checkpoint updates are committed; resume overwrites the same slots."
 }

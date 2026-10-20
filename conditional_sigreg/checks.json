@@ -70,8 +70,15 @@
     "status": "passed"
   },
   "production": {
-    "not_completed_by_scaffolding": true,
-    "status": "pending"
+    "execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
+    "initial_full_t5_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
+    "initial_hash_verified_all_three": true,
+    "jobs": {
+      "G1": "23f034ed-0d1d-47e6-9ccd-7b3f251de6b7",
+      "G2": "18fc8ad8-7895-451a-aa05-b96088a7efe7",
+      "G3": "4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00"
+    },
+    "status": "running; budgets and downstream results remain unverified"
   },
   "trace_fix_cpu": {
     "count": 26,

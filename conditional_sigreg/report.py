@@ -132,11 +132,15 @@ def main():
     old_selection = read_json(ROOT / "guidance_sweep/selection.json")
     anchor_root = Path(old_inputs["artifact_root"]) / "A_measured_local"
     for path in sorted(anchor_root.glob("confirmation/*/sc_3/seed_*/metrics.json")):
-        row, _, _ = audit_setting(path, old_inputs, old_selection,
-                                  inputs_path=ROOT / "guidance_sweep/inputs.json", plan_path=ROOT / "guidance_sweep/plan.json")
+        row, samples, scores = audit_setting(path, old_inputs, old_selection,
+                                             inputs_path=ROOT / "guidance_sweep/inputs.json", plan_path=ROOT / "guidance_sweep/plan.json")
         assert row["seed"] in (20, 21, 22)
         rows.append(row)
         artifacts[str(path)] = row["metrics_sha256"]
+        artifacts.update({str(path.parent / name): digest for name, digest in row["artifact_hashes"].items()})
+        if row["seed"] == 20:
+            qualitative.extend({"arm": "A_measured_local", "sampler": row["sampler"], "sc_cfg": 3., "seed": 20,
+                                **sample, "scores": score} for sample, score in zip(samples[:3], scores[:3]))
     assert len([r for r in rows if r["arm"] == "A_measured_local"]) == 6
     for sampler in SAMPLERS:
         for seed, count in [(10, 250), (20, 1000), (21, 1000), (22, 1000)]:
