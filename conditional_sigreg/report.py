@@ -180,6 +180,15 @@ def main():
     original_probe = read_json(original_probe_path)
     assert original_probe["status"] == "completed"
     artifacts[str(original_probe_path)] = file_hash(original_probe_path)
+    readout_protocol = {k: v for k, v in original_probe["identity"].items() if k != "encoder_hash"}
+    for arm in ARMS:
+        probe = read_json(root / arm / "readout.json")
+        assert {k: v for k, v in probe["identity"].items() if k != "encoder_hash"} == readout_protocol, arm
+        assert probe["initial_readout_hash"] == original_probe["initial_readout_hash"], arm
+        assert set(probe["metrics"]) == set(original_probe["metrics"]), arm
+        for condition, metrics in probe["metrics"].items():
+            assert metrics["scored_tokens"] == original_probe["metrics"][condition]["scored_tokens"], (arm, condition)
+            assert np.isfinite(metrics["token_ce"]) and 0 <= metrics["token_accuracy"] <= 1, (arm, condition)
     probes = {"Original": original_probe["metrics"], **{arm: training[arm]["readout"] for arm in ARMS}}
     csv_rows(destination / "readout.csv", [{"arm": arm, "condition": condition, **metrics}
              for arm, probe in probes.items() for condition, metrics in probe.items()])
@@ -244,6 +253,7 @@ def main():
     atomic_json(destination / "audit.json", {"status": "passed", "checked_at_utc": datetime.now(timezone.utc).isoformat(),
                 "all_training_budgets_complete": True, "all_generation_counts_and_hashes_verified": True,
                 "paired_streams_match_local_A": True, "shared_initial_T5_and_ELF_states": True,
+                "readout_protocol_initialization_and_token_counts_match_original": True,
                 "statistics": "Mean, sample SD and SE of three seed-level metrics. GenPPL uses aggregate-token NLL within each seed.",
                 "allocated_gpu_hours": scheduler["allocated_gpu_hours"],
                 "stage_times_not_added_to_allocations": True})
