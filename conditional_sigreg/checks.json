@@ -93,6 +93,30 @@
       "G3": "4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00"
     },
     "milestones": {
+      "11445": {
+        "checkpoint_hashes_counters_optimizer_scheduler_verified": true,
+        "diagnostic_parent_mask_gaussian_references_match_initial": true,
+        "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/milestone-011445.json",
+        "evidence_sha256": "89f2deb7da7c235f48357be95b3d3eca1cf6a760b5f73cb2791e583afb3110c4",
+        "native_ce": {
+          "G1": {
+            "1024": 4.778518199920654,
+            "569": 2.2127528190612793
+          },
+          "G2": {
+            "1024": 4.727978706359863,
+            "569": 2.2100489139556885
+          },
+          "G3": {
+            "1024": 4.776566505432129,
+            "569": 2.2117199897766113
+          }
+        },
+        "nominal_positions": 3000238080,
+        "paired_training_and_all_rank_rngs_match": true,
+        "parameters_optimizer_and_traces_finite": true,
+        "status": "passed"
+      },
       "3815": {
         "checkpoint_hashes_counters_optimizer_scheduler_verified": true,
         "common_diagnostic_parents_masks_and_gaussian_reference_verified": true,
@@ -138,7 +162,7 @@
       "t_and_masks_match_G1_G2": true
     },
     "paired_streams_evidence_sha256": "b796fae2ffa835ec786bb9bff683fb9d9054216cf7eea49045adffda61a88e82",
-    "status": "running; first 1B milestone verified for all three; full adaptation and downstream budgets remain incomplete"
+    "status": "running; 1B and 3B milestones verified for all three; final adaptation and downstream budgets remain incomplete"
   },
   "trace_fix_cpu": {
     "count": 26,
