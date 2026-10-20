@@ -114,6 +114,18 @@
       "readout_protocol_and_initial_weights_match_original": true,
       "status": "passed"
     },
+    "elf_postwarmup_throughput": {
+      "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/elf-postwarmup-throughput.json",
+      "evidence_sha256": "b87cac63352e1833c49188756dc29871d672e5af2f0b348cdbc0f307f23db1b0",
+      "measured_updates_per_arm": 400,
+      "scope": "Complete updates 9601–10000 after the 9509-update warmup; includes ordinary logging and excludes compilation and scheduled checkpoint writes. This is an early measurement window, not completion of the 95090-update ELF budget.",
+      "status": "passed",
+      "updates_per_second": {
+        "G1": 1.1540328064604617,
+        "G2": 1.1594971978054143,
+        "G3": 1.162337603952717
+      }
+    },
     "execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
     "initial_diagnostics": {
       "common_heldout_lengths": [
