@@ -7,7 +7,7 @@ import subprocess
 import yaml
 
 from guidance_sweep.submit import ACCOUNT, LIVE, query, snapshot, statuses
-from t5_adaptation.common import ROOT, atomic_json, file_hash, preparation_lock, read_json
+from t5_adaptation.common import ROOT, append_json, atomic_json, file_hash, preparation_lock, read_json
 
 
 def main():
@@ -42,9 +42,10 @@ def main():
                 rel = f"src/t5_adaptation/{name}.py"
                 assert hashes[rel] == file_hash(ROOT / rel), f"Retest changed runtime: {rel}"
         for arm in (["smoke"] if args.phase == "smoke" else ["G1", "G2", "G3"]):
-            name = f"elf_conditional_sigreg_{arm.lower()}_20261020"
-            existing = [j for j in query(["ls", "--account", ACCOUNT, "--name", name, "--state", "all"])
-                        if j["name"] == name]
+            base_name = f"elf_conditional_sigreg_{arm.lower()}_20261020"
+            existing = [j for j in query(["ls", "--account", ACCOUNT, "--name", base_name, "--state", "all"])
+                        if j["name"] == base_name or (j["name"].startswith(base_name + "_attempt") and
+                                                      j["name"][len(base_name + "_attempt"):].isdigit())]
             live = [j for j in existing if j["state"] in LIVE]
             assert len(live) <= 1, "Duplicate live allocation"
             for job in existing:
@@ -58,6 +59,9 @@ def main():
             if existing and not args.resume:
                 raise ValueError("Inspect terminal attempt, then explicitly use --resume")
             prior = [r for r in manifest["jobs"] if r["arm"] == arm and "commit" in r]
+            attempt = max([1 if j["name"] == base_name else int(j["name"].split("_attempt")[-1])
+                           for j in existing], default=0) + 1
+            name = base_name if attempt == 1 else f"{base_name}_attempt{attempt}"
             # Production recovery retains the original execution release. A
             # failed disposable smoke may test a corrected implementation.
             commit, release = snapshot(ROOT, root, prior[-1]["commit"] if existing and arm != "smoke" else None)
@@ -85,7 +89,14 @@ def main():
             if args.dry_run:
                 print({"arm": arm, "account": ACCOUNT, "gpus": 8, "cpu": 64, "mem": 512, "spec": str(spec_path)})
                 continue
-            job = json.loads(subprocess.check_output(command + ["--format", "json", "--", *entry], text=True))
+            try:
+                raw = subprocess.check_output(command + ["--format", "json", "--", *entry], text=True, stderr=subprocess.PIPE)
+            except subprocess.CalledProcessError as error:
+                append_json(root / "submission_errors.jsonl", {"arm": arm, "phase": args.phase, "name": name,
+                            "account": ACCOUNT, "exit_code": error.returncode, "error": error.stderr,
+                            "spec_sha256": file_hash(spec_path), "allocation_confirmed": False})
+                raise RuntimeError(error.stderr) from error
+            job = json.loads(raw)
             assert job["account"] == ACCOUNT and job["resources"]["gpu"] == 8
             manifest["jobs"].append({"arm": arm, "phase": args.phase, "id": job["id"], "commit": commit,
                                     "release": str(release), "created": job["created"], "spec_sha256": file_hash(spec_path),
