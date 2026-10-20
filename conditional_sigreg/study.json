@@ -233,7 +233,7 @@
   },
   "shared_read_only": "/home/toolkit/ELF/artifacts/shared",
   "specification_sha256": "874289eb9500743f2762d2a7e88bdb5a86d02dc1dcdc1a736f960a1e1d73c28e",
-  "status": "All three production workflows submitted and observed running; no completed production results yet.",
+  "status": "All three 10B adaptation budgets, exports, OWT calibrations, and matched readouts complete and audited. Fresh matched ELF-B training active; 95090-update budgets and guidance evaluation remain incomplete.",
   "study": "Conditional corruption SIGReg for original T5-small to ELF-B",
   "training_trace": "adaptation/groups-rank{rank}.npy structured records: first example ID, all 64 eligible counts, selected parent ID, u/t, 32 mask counts, grouped loss, projected moments. Only records below checkpoint updates are committed; resume overwrites the same slots."
 }

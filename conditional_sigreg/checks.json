@@ -70,6 +70,17 @@
     "status": "passed"
   },
   "production": {
+    "elf_handoff": {
+      "elf_initial_weights_identical": true,
+      "elf_recipe_preserved": true,
+      "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/elf-handoff.json",
+      "evidence_sha256": "9f3064e4f3fb750a413d4ff4cecaf9d9b538669f0106f8d9b7c8db3f8d11e6ab",
+      "initial_elf_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "owt_calibration_protocol_and_rows_match": true,
+      "raw_export_reload_exact": true,
+      "readout_protocol_and_initial_weights_match_original": true,
+      "status": "passed"
+    },
     "execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
     "initial_diagnostics": {
       "common_heldout_lengths": [
@@ -113,6 +124,30 @@
           }
         },
         "nominal_positions": 3000238080,
+        "paired_training_and_all_rank_rngs_match": true,
+        "parameters_optimizer_and_traces_finite": true,
+        "status": "passed"
+      },
+      "38147": {
+        "checkpoint_hashes_counters_optimizer_scheduler_verified": true,
+        "diagnostic_parent_mask_gaussian_references_match_initial": true,
+        "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/milestone-038147.json",
+        "evidence_sha256": "292aa6af1d661fe859c7decb35621de14020cda09aa4f40864371acdcf39f242",
+        "native_ce": {
+          "G1": {
+            "1024": 4.795455455780029,
+            "569": 2.1972222328186035
+          },
+          "G2": {
+            "1024": 4.757386684417725,
+            "569": 2.195085048675537
+          },
+          "G3": {
+            "1024": 4.770787239074707,
+            "569": 2.196171522140503
+          }
+        },
+        "nominal_positions": 10000007168,
         "paired_training_and_all_rank_rngs_match": true,
         "parameters_optimizer_and_traces_finite": true,
         "status": "passed"
@@ -162,7 +197,7 @@
       "t_and_masks_match_G1_G2": true
     },
     "paired_streams_evidence_sha256": "b796fae2ffa835ec786bb9bff683fb9d9054216cf7eea49045adffda61a88e82",
-    "status": "running; 1B and 3B milestones verified for all three; final adaptation and downstream budgets remain incomplete"
+    "status": "All final 10B adaptation checkpoints and downstream handoffs verified; fresh five-epoch ELF training active; generation and final full-study audit remain incomplete."
   },
   "trace_fix_cpu": {
     "count": 26,
