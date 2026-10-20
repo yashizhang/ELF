@@ -70,6 +70,39 @@
     "status": "passed"
   },
   "production": {
+    "elf_first_recovery": {
+      "all_24_optimizer_shard_hashes_and_finite_states_verified": true,
+      "all_rank_numpy_torch_cuda_and_sampling_generators_match": true,
+      "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/elf-checkpoint-000500.json",
+      "evidence_sha256": "40a0524409d32d854ab0ee264db2669df6d055ea4909e9e8970d0c5520b1fb9e",
+      "identity_budget_cursor_and_scheduler_verified": true,
+      "model_and_ema_finite": true,
+      "python_global_rng_matches_G1": {
+        "G2": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "G3": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "rng_scope": "The retained ELF entrypoint seeds NumPy and Torch, plus the rank-specific explicit CPU generator; it does not seed Python random. Reviewed data/noise/timestep/branch draws use seeded Torch generators. Python RNG states are saved for recovery but cross-run equality is not claimed. An initial local audit incorrectly asserted Python-state equality; that assertion was corrected without altering training.",
+      "status": "passed",
+      "step": 500
+    },
     "elf_handoff": {
       "elf_initial_weights_identical": true,
       "elf_recipe_preserved": true,
