@@ -72,8 +72,9 @@ def main():
                 command.extend(["--env", f"{key}={value}"])
             python = str(Path(cluster["repo"]) / ".venv-gpu/bin/python")
             if arm == "smoke":
+                smoke_output = root / "smoke_attempts" / commit
                 entry = [python, "-u", "-m", "conditional_sigreg.smoke_pipeline", "--shared", str(shared),
-                         "--output", str(root / "smoke")]
+                         "--output", str(smoke_output), "--publish", str(root / "smoke/report.json")]
             else:
                 entry = [python, "-u", "-m", "conditional_sigreg.pipeline", "--arm", arm,
                          "--shared", str(shared), "--root", str(root)]
@@ -87,7 +88,8 @@ def main():
             job = json.loads(subprocess.check_output(command + ["--format", "json", "--", *entry], text=True))
             assert job["account"] == ACCOUNT and job["resources"]["gpu"] == 8
             manifest["jobs"].append({"arm": arm, "phase": args.phase, "id": job["id"], "commit": commit,
-                                    "release": str(release), "created": job["created"], "spec_sha256": file_hash(spec_path)})
+                                    "release": str(release), "created": job["created"], "spec_sha256": file_hash(spec_path),
+                                    "output": str(smoke_output if arm == "smoke" else root / arm)})
             atomic_json(manifest_path, manifest)
             print({"arm": arm, "id": job["id"], "state": job["state"], "account": job["account"]}, flush=True)
 

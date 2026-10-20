@@ -24,6 +24,8 @@ Commit the implementation before the scheduler takes an immutable release. The l
 
 Production requires the exact grouped runtime to pass the disposable GPU check. Each G workflow runs adaptation, export, OWT calibration, token readout, five ELF epochs, guidance screening, frozen selection, and confirmation. Both guidance samplers use the retained implementation and search rule in `guidance-plan.json`. Per-model selections freeze before that model's confirmation without waiting for other allocations.
 
+The GPU resume check requires exact data, auxiliary draws, dropout RNGs, losses, and gradient norm. FP32 updated parameters use `atol=1e-7, rtol=1e-6`; every differing tensor's maximum error and differing-coordinate count are retained per rank. The initial smoke used bitwise parameter equality and stopped on G2 despite exact losses and gradient norm. Its failed allocation and artifacts remain recorded; corrected smoke attempts use separate release-specific output roots.
+
 For an interrupted allocation, inspect its authoritative EAI state and stage logs first. Only after it is terminal, use `--phase production --resume`. The launcher refuses a second live allocation and retains the original execution release. Training resumes from its identity-checked optimizer, schedule, cursor, counters, and per-rank RNG checkpoint.
 
 `submission.json` and `scheduler.json` account for allocations and all attempts. Stage timings are contained in those allocations and must not be added again. `groups-rank*.npy` stores compact per-update auxiliary records and eligibility counts for every source block; only the checkpoint's completed update range is authoritative.

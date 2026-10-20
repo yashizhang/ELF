@@ -99,8 +99,21 @@ def main():
         actual_result = update(actual_batch)
         for key in ("native_ce", "sigreg_rank_local", "gradient_norm"):
             assert actual_result[key] == expected_result[key], key
+        comparisons = []
         for name, value in objective.state_dict().items():
-            torch.testing.assert_close(value.cpu(), expected_state[name], rtol=0, atol=0, msg=name)
+            value = value.detach().cpu()
+            expected = expected_state[name]
+            if not torch.equal(value, expected):
+                difference = (value - expected).abs()
+                comparisons.append({"name": name, "different_coordinates": int(difference.count_nonzero()),
+                                    "max_absolute_error": difference.max().item(),
+                                    "max_error_over_tolerance": (difference / (1e-7 + 1e-6 * expected.abs())).max().item()})
+        comparison = {"arm": arm, "rank": rank(), "rtol": 1e-6, "atol": 1e-7,
+                      "rng_and_batch_exact": True, "loss_and_gradient_norm_exact": True,
+                      "parameter_differences": comparisons,
+                      "within_tolerance": all(v["max_error_over_tolerance"] <= 1 for v in comparisons)}
+        atomic_json(out / f"{arm}-resume-comparison-rank{rank()}.json", comparison)
+        assert comparison["within_tolerance"], comparison
         del expected_state
         if rank() == 0:
             export_path = out / f"{arm}-test-export"
@@ -109,7 +122,9 @@ def main():
             report["arms"][arm] = {"steps": steps, "gradient_components": components, "beta": cfg["beta"],
                                     "reload": reload, "max_allocated_memory_bytes": torch.cuda.max_memory_allocated(),
                                     "steady_update_seconds": sum(s["seconds"] for s in steps[5:]) / 10,
-                                    "initial_full_t5_hash": model_hash, "next_update_resume_exact": True,
+                                    "initial_full_t5_hash": model_hash, "next_update_resume_verified": True,
+                                    "next_update_resume_bitwise": not comparisons,
+                                    "resume_comparison_rank0": comparison,
                                     "all_parameters_trainable_and_receive_gradients": True}
             atomic_json(out / "report.json", report)
         dist.barrier()

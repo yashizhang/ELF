@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shared", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--publish", help="Publish the passed report after every check completes")
     args = parser.parse_args()
     out = Path(args.output).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -31,7 +32,10 @@ def main():
     assert status["encoder_sequence_passes"] == 2328
     report = read_json(out / "objective/report.json")
     report["actual_runner_resume"] = status
+    report["artifact_root"] = str(out)
     atomic_json(out / "report.json", report)
+    if args.publish:
+        atomic_json(args.publish, report)
 
 
 if __name__ == "__main__":

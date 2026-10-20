@@ -1,0 +1,262 @@
+{
+  "aggregates": [
+    {
+      "adjacent_repetition_fraction": {
+        "mean": 0.0008815112110901773,
+        "n": 3,
+        "sample_sd": 2.4028112097825533e-05,
+        "se": 1.3872636987798077e-05,
+        "values": [
+          0.0008900607860011819,
+          0.0008543775359185915,
+          0.0009000953113507584
+        ]
+      },
+      "arm": "A_measured_local",
+      "duplicate_text_rate": {
+        "mean": 0.0,
+        "n": 3,
+        "sample_sd": 0.0,
+        "se": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "empty_fraction": {
+        "mean": 0.0,
+        "n": 3,
+        "sample_sd": 0.0,
+        "se": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "entropy": {
+        "mean": 5.149583069006602,
+        "n": 3,
+        "sample_sd": 0.014616785916165938,
+        "se": 0.008439005283385535,
+        "values": [
+          5.137686691761017,
+          5.1658998441696165,
+          5.145162671089173
+        ]
+      },
+      "gen_ppl": {
+        "mean": 23.6717205120944,
+        "n": 3,
+        "sample_sd": 0.4329931350388816,
+        "se": 0.24998870307195828,
+        "values": [
+          23.22298655408041,
+          24.08703625696445,
+          23.70513872523834
+        ]
+      },
+      "generated_count": 3000,
+      "gpt2_length_after": {
+        "mean": 948.4833333333333,
+        "n": 3,
+        "sample_sd": 1.8947533700546224,
+        "se": 1.0939363682489869,
+        "values": [
+          950.523,
+          946.778,
+          948.149
+        ]
+      },
+      "gpt2_length_before": {
+        "mean": 948.5436666666667,
+        "n": 3,
+        "sample_sd": 1.8975284802430283,
+        "se": 1.0955385788632939,
+        "values": [
+          950.596,
+          946.853,
+          948.182
+        ]
+      },
+      "nonempty_count": 3000,
+      "outside_trained_range": false,
+      "repeated_4gram_fraction": {
+        "mean": 0.06370976409149018,
+        "n": 3,
+        "sample_sd": 0.0031491310726749905,
+        "se": 0.0018181516725223209,
+        "values": [
+          0.0656428610437886,
+          0.06007593635687401,
+          0.06541049487380794
+        ]
+      },
+      "requested_count": 3000,
+      "sampler": "primary",
+      "sc_cfg": 3.0,
+      "scoring_failure_count": 0,
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "stage": "confirmation",
+      "t5_retokenized_length": {
+        "mean": 1016.536,
+        "n": 3,
+        "sample_sd": 0.2694123234003807,
+        "se": 0.1555452774382123,
+        "values": [
+          1016.785,
+          1016.573,
+          1016.25
+        ]
+      }
+    },
+    {
+      "adjacent_repetition_fraction": {
+        "mean": 0.0005922626315037241,
+        "n": 3,
+        "sample_sd": 9.099422207068975e-05,
+        "se": 5.253553860721332e-05,
+        "values": [
+          0.0005828195613463515,
+          0.0005063581782029604,
+          0.0006876101549618604
+        ]
+      },
+      "arm": "A_measured_local",
+      "duplicate_text_rate": {
+        "mean": 0.0,
+        "n": 3,
+        "sample_sd": 0.0,
+        "se": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "empty_fraction": {
+        "mean": 0.0,
+        "n": 3,
+        "sample_sd": 0.0,
+        "se": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "entropy": {
+        "mean": 5.086764060258865,
+        "n": 3,
+        "sample_sd": 0.008533224489526092,
+        "se": 0.004926659456083397,
+        "values": [
+          5.081400369644165,
+          5.082287760734558,
+          5.096604050397873
+        ]
+      },
+      "gen_ppl": {
+        "mean": 19.196181354427548,
+        "n": 3,
+        "sample_sd": 0.35926477829026277,
+        "se": 0.20742161645623444,
+        "values": [
+          19.076432465732598,
+          18.912084384756074,
+          19.60002721279397
+        ]
+      },
+      "generated_count": 3000,
+      "gpt2_length_after": {
+        "mean": 941.7236666666666,
+        "n": 3,
+        "sample_sd": 1.1801831778725576,
+        "se": 0.6813790754377891,
+        "values": [
+          942.647,
+          940.394,
+          942.13
+        ]
+      },
+      "gpt2_length_before": {
+        "mean": 941.8366666666667,
+        "n": 3,
+        "sample_sd": 1.160790391644166,
+        "se": 0.6701826450884903,
+        "values": [
+          942.735,
+          940.526,
+          942.249
+        ]
+      },
+      "nonempty_count": 3000,
+      "outside_trained_range": false,
+      "repeated_4gram_fraction": {
+        "mean": 0.1266532340529864,
+        "n": 3,
+        "sample_sd": 0.005854391662063036,
+        "se": 0.0033800346020335945,
+        "values": [
+          0.12739345035973226,
+          0.1321023149837775,
+          0.12046393681544944
+        ]
+      },
+      "requested_count": 3000,
+      "sampler": "secondary",
+      "sc_cfg": 3.0,
+      "scoring_failure_count": 0,
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "stage": "confirmation",
+      "t5_retokenized_length": {
+        "mean": 1015.1036666666666,
+        "n": 3,
+        "sample_sd": 0.276507383867651,
+        "se": 0.1596416125089075,
+        "values": [
+          1015.22,
+          1015.303,
+          1014.788
+        ]
+      }
+    }
+  ],
+  "checkpoint": "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/anchor/checkpoint_95085",
+  "checkpoint_sha256": "52c21bfb7f920e785e0e780645c411c94e4541af4cee8f85b6f555f826d4c283",
+  "ema_state_hash": "7338c9b716a3bc597f10a1166f18cf0febb8dee94cd1e1c749b04509642043a5",
+  "evaluator": {
+    "content_hash": "d3c0fc4a59cb655ba9175cfedee8c2f0f0ec6780e84a6ef35dae2823e51f5150",
+    "path": "/home/toolkit/ELF/artifacts/shared/evaluator",
+    "source": {
+      "id": "openai-community/gpt2-large",
+      "revision": "32b71b12589c2f8d625668d2335a01cac3249519"
+    }
+  },
+  "metrics_files": {
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/primary/sc_3/seed_20/metrics.json": "28deff91231006d7a659b9bd24423cbbd1255e3cfed01458c642812f1fd7d863",
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/primary/sc_3/seed_21/metrics.json": "ac16d6e6cf82c50092a9bfaba3512708d45aa053a24927e0d2aa1768e5d2456a",
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/primary/sc_3/seed_22/metrics.json": "cf30e3acaa2b91d5d24a3c9fc204e1f6e9d0b5d08345fb7851a3d5e962bd3fd9",
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/secondary/sc_3/seed_20/metrics.json": "b318a80a7478454156f96ea7cd5231107f2dcf8ab53562410d865247bd27893e",
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/secondary/sc_3/seed_21/metrics.json": "55cf3c3746a86986136a051c699c4fb8673e14d30231ef5f726732163db67db9",
+    "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/secondary/sc_3/seed_22/metrics.json": "4d73b3e36c448ce1046d31c248e9ca76987fcfd8f95a5035549ef609880336f1"
+  },
+  "published_external_A": {
+    "entropy": 5.15,
+    "gen_ppl": 24.08,
+    "sampler": "primary",
+    "scope": "published reference; distinct from measured local A"
+  },
+  "sampler_model_and_scoring_source_unchanged": true,
+  "scope": "Two SC-CFG 3 sampler-matched anchors, inference seeds 20/21/22. Not a complete original-model frontier; no retraining or additional inference needed.",
+  "status": "verified for reuse"
+}
