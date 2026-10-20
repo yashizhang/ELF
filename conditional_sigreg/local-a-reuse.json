@@ -242,6 +242,21 @@
       "revision": "32b71b12589c2f8d625668d2335a01cac3249519"
     }
   },
+  "fixed_qualitative_review": {
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "path": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/local-a-qualitative-review.json",
+    "samplers": [
+      "primary",
+      "secondary"
+    ],
+    "scope": "Qualitative inspection of these six generated texts only, not a corpus-wide coherence estimate or fact-checked source material.",
+    "seed": 20,
+    "sha256": "0f72b92d209f3fee51c0786a21fc019cbce750936584a60ca6337a67836cfc06"
+  },
   "metrics_files": {
     "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/primary/sc_3/seed_20/metrics.json": "28deff91231006d7a659b9bd24423cbbd1255e3cfed01458c642812f1fd7d863",
     "/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation/primary/sc_3/seed_21/metrics.json": "ac16d6e6cf82c50092a9bfaba3512708d45aa053a24927e0d2aa1768e5d2456a",
@@ -256,7 +271,22 @@
     "sampler": "primary",
     "scope": "published reference; distinct from measured local A"
   },
+  "retained_anchor_training_provenance": {
+    "epoch": 5,
+    "latent_mean": 0.0,
+    "latent_std": 0.2,
+    "source": {
+      "files": {
+        "checkpoint_95085": "52c21bfb7f920e785e0e780645c411c94e4541af4cee8f85b6f555f826d4c283",
+        "config.yml": "cce48467f0a54b99d9512e2d0bc670f9cddcc211436c98a0076591f0be9ebfa8"
+      },
+      "repo": "embedded-language-flows/ELF-B-owt-torch",
+      "revision": "146f84133c1389bfd4ef47f14ec7a955da22faa7"
+    },
+    "step": 95085
+  },
   "sampler_model_and_scoring_source_unchanged": true,
   "scope": "Two SC-CFG 3 sampler-matched anchors, inference seeds 20/21/22. Not a complete original-model frontier; no retraining or additional inference needed.",
-  "status": "verified for reuse"
+  "status": "verified for reuse",
+  "training_comparison_scope": "A is the retained pretrained ELF checkpoint at step 95085 with latent mean 0 and std 0.2. G runs use 95090 updates and their separately calibrated OWT constants. Reuse establishes matched inference/scoring anchors; it does not establish identical training histories or isolate the regularizer."
 }
