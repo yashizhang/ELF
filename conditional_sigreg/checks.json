@@ -21,10 +21,61 @@
     "test_count": 44
   },
   "gpu": {
-    "status": "pending"
+    "actual_runner_stop_resume_updates": 3,
+    "actual_runner_trace_cursor_verified_all_ranks": true,
+    "all_24_rank_comparisons_pass": true,
+    "arms": {
+      "G1": {
+        "beta": 0.05,
+        "initial_full_t5_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
+        "max_allocated_memory_bytes": 26589891072,
+        "next_update_resume_bitwise": true,
+        "next_update_resume_verified": true,
+        "steady_update_seconds": 0.27921357154846194
+      },
+      "G2": {
+        "beta": 0.01,
+        "initial_full_t5_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
+        "max_allocated_memory_bytes": 26590441984,
+        "next_update_resume_bitwise": false,
+        "next_update_resume_verified": true,
+        "steady_update_seconds": 0.2693259060382843
+      },
+      "G3": {
+        "beta": 0.05,
+        "initial_full_t5_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
+        "max_allocated_memory_bytes": 26589994496,
+        "next_update_resume_bitwise": true,
+        "next_update_resume_verified": true,
+        "steady_update_seconds": 0.27576495707035065
+      }
+    },
+    "execution_commit": "9928aa81aafc5a8fc4f5853ca85edf093058dd2d",
+    "full_diagnostic_grid_verified": "/home/toolkit/ELF/artifacts/conditional_sigreg/smoke_attempts/9928aa81aafc5a8fc4f5853ca85edf093058dd2d/objective/diagnostic-path.json",
+    "job_id": "a7c3c4dd-3767-4dc8-9353-3fc3a802454e",
+    "prior_attempts": [
+      {
+        "id": "04d0fec5-e215-428b-a7c8-2beaec564dbb",
+        "reason": "Overly strict bitwise FP32 parameter assertion; measured difference 4.55e-13 in one coordinate."
+      },
+      {
+        "id": "bcf983bf-2b3a-479d-b30f-3d9f1e9ec868",
+        "reason": "Disposable runner trace sized to invocation stop instead of full smoke budget; corrected and retested."
+      }
+    ],
+    "report": "/home/toolkit/ELF/artifacts/conditional_sigreg/smoke/report.json",
+    "report_sha256": "a126e0acf9a7f6066989ad92e79cb3b4de076e4aae02ddb44fb1ae23b1a6be9b",
+    "resume_max_absolute_parameter_error": 4.547473508864641e-13,
+    "smoke_allocation_gpu_hours_all_attempts": 1.2822222222222224,
+    "status": "passed"
   },
   "production": {
     "not_completed_by_scaffolding": true,
     "status": "pending"
+  },
+  "trace_fix_cpu": {
+    "count": 26,
+    "output_sha256": "c2ff365792332129b1b9f808c98df47ab437861d2f34be441caa188491c74a23",
+    "status": "passed"
   }
 }

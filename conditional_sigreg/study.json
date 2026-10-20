@@ -227,7 +227,7 @@
   ],
   "shared_read_only": "/home/toolkit/ELF/artifacts/shared",
   "specification_sha256": "874289eb9500743f2762d2a7e88bdb5a86d02dc1dcdc1a736f960a1e1d73c28e",
-  "status": "implementation and CPU checks; GPU smoke and all production stages still pending",
+  "status": "CPU and GPU acceptance passed; production workflows ready for submission",
   "study": "Conditional corruption SIGReg for original T5-small to ELF-B",
   "training_trace": "adaptation/groups-rank{rank}.npy structured records: first example ID, all 64 eligible counts, selected parent ID, u/t, 32 mask counts, grouped loss, projected moments. Only records below checkpoint updates are committed; resume overwrites the same slots."
 }
