@@ -71,6 +71,20 @@
   },
   "production": {
     "execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
+    "initial_diagnostics": {
+      "common_heldout_lengths": [
+        569,
+        1024
+      ],
+      "diagnostics_sha256": {
+        "G1": "21768dc688e760d0836196ae49e956214773540310ca98c664e9a07d4761d12d",
+        "G2": "e1e1aba01a59fe1a7a464f0cd22ec516f5aa1da0d8b23fed7b790bbf3d0e55b8",
+        "G3": "21768dc688e760d0836196ae49e956214773540310ca98c664e9a07d4761d12d"
+      },
+      "identical_conditional_groups": 576,
+      "intended_difference": "weighted_sigreg uses each actual beta",
+      "status": "passed"
+    },
     "initial_full_t5_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
     "initial_hash_verified_all_three": true,
     "jobs": {
@@ -78,6 +92,27 @@
       "G2": "18fc8ad8-7895-451a-aa05-b96088a7efe7",
       "G3": "4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00"
     },
+    "paired_streams_2000": {
+      "G3_t_is_exact_affine_map_of_shared_u": true,
+      "all_rank_checkpoint_rng_states_match": true,
+      "checked_at": 1792465501.9752162,
+      "checkpoint_updates": {
+        "G1": 2000,
+        "G2": 2000,
+        "G3": 2000
+      },
+      "common_committed_prefix_updates": 2000,
+      "groups_compared": 16000,
+      "rng_checkpoint_updates": {
+        "G1": 2000,
+        "G2": 2000,
+        "G3": 2000
+      },
+      "source_eligibility_parent_u_match_all_three": true,
+      "status": "passed",
+      "t_and_masks_match_G1_G2": true
+    },
+    "paired_streams_evidence_sha256": "b796fae2ffa835ec786bb9bff683fb9d9054216cf7eea49045adffda61a88e82",
     "status": "running; budgets and downstream results remain unverified"
   },
   "trace_fix_cpu": {

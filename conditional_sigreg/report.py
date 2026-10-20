@@ -14,6 +14,49 @@ from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_has
 ARMS = ("G1", "G2", "G3")
 
 
+def audit_paired_training(root):
+    """Check the full recorded data/time/mask streams, separately from weights."""
+    for rank in range(8):
+        traces = {arm: np.load(root / arm / "adaptation" / f"groups-rank{rank}.npy", mmap_mode="r")
+                  for arm in ARMS}
+        for key in ("example_start", "eligible_counts", "parent_id", "u"):
+            assert all(np.array_equal(traces["G1"][key], traces[arm][key]) for arm in ARMS), (rank, key)
+        for key in ("t", "mask_counts"):
+            assert np.array_equal(traces["G1"][key], traces["G2"][key]), (rank, key)
+        expected_t = np.float32(.05) + np.float32(.9) * traces["G1"]["u"]
+        assert np.array_equal(traces["G3"]["t"], expected_t), rank
+    rngs = {}
+    for arm in ARMS:
+        payload = torch.load(root / arm / "adaptation/latest.pt", map_location="cpu", mmap=True, weights_only=False)
+        assert payload["counters"]["updates"] == 38147 and payload["final"]
+        rngs[arm] = payload["rank_rngs"]
+    for arm in ARMS[1:]:
+        for left, right in zip(rngs["G1"], rngs[arm]):
+            assert left["python"] == right["python"]
+            assert all(np.array_equal(x, y) for x, y in zip(left["numpy"], right["numpy"]))
+            assert torch.equal(left["torch"], right["torch"])
+            assert len(left["cuda"]) == len(right["cuda"])
+            assert all(torch.equal(x, y) for x, y in zip(left["cuda"], right["cuda"]))
+    return {"updates": 38147, "parent_groups": 38147 * 8,
+            "source_eligibility_parent_u_match_all_three": True, "t_and_masks_match_G1_G2": True,
+            "G3_t_is_exact_affine_map_of_shared_u": True, "final_rank_rngs_match_all_three": True}
+
+
+def diagnostic_tables(root):
+    conditional, representation = [], []
+    for arm in ARMS:
+        for update in (0, 3815, 11445, 38147):
+            diagnostic = read_json(root / arm / "adaptation" / f"diagnostics-{update:06d}.json")
+            common = {"arm": arm, "updates": update, "nominal_positions": update * 512 * 512}
+            conditional.extend({**common, "t": float(t), "parents": diagnostic["parent_count"],
+                                "views": diagnostic["diagnostic_views"], "directions": diagnostic["directions"],
+                                **values} for t, values in sorted(diagnostic["by_t"].items(), key=lambda p: float(p[0])))
+            representation.extend({**common, "length": int(length),
+                                   **{k: v for k, v in diagnostic[length].items() if k != "covariance_eigenvalues"}}
+                                  for length in ("569", "1024"))
+    return conditional, representation
+
+
 def audit_training(out):
     latest = read_json(out / "adaptation/latest.json")
     assert latest["final"] and not latest["identity"]["smoke"]
@@ -82,7 +125,8 @@ def audit_training(out):
     del payload
     probe = read_json(out / "readout.json")
     assert probe["status"] == "completed" and probe["identity"]["encoder_hash"] == export["content_hash"]
-    for name in ("encoder/manifest.json", "owt_normalization.json", "readout.json", "elf/initialization.json",
+    for name in ("runtime.json", "adaptation/runtime.json", "adaptation/initial_encoder.json",
+                 "encoder/manifest.json", "owt_normalization.json", "readout.json", "elf/initialization.json",
                  "elf_identity.json", "elf/completed.json", "evaluation-inputs.json", "frozen-selection.json"):
         keep(out / name)
     return {"counters": counters, "normalization": {k: norm[k] for k in ("mean", "std", "content_hash")},
@@ -127,6 +171,18 @@ def main():
             assert len(selection["arms"][arm][sampler]["selection"]["selected"]) <= 3
     assert len({r["initial_full_t5_hash"] for r in training.values()}) == 1
     assert len({r["initial_elf_hash"] for r in training.values()}) == 1
+    paired_training = audit_paired_training(root)
+    atomic_json(destination / "paired_training.json", paired_training)
+    conditional, representation = diagnostic_tables(root)
+    csv_rows(destination / "conditional_diagnostics.csv", conditional)
+    csv_rows(destination / "representation_diagnostics.csv", representation)
+    original_probe_path = ROOT / "artifacts/shared/original_probe.json"
+    original_probe = read_json(original_probe_path)
+    assert original_probe["status"] == "completed"
+    artifacts[str(original_probe_path)] = file_hash(original_probe_path)
+    probes = {"Original": original_probe["metrics"], **{arm: training[arm]["readout"] for arm in ARMS}}
+    csv_rows(destination / "readout.csv", [{"arm": arm, "condition": condition, **metrics}
+             for arm, probe in probes.items() for condition, metrics in probe.items()])
     # Reuse only the measured local A anchors with the unchanged protocols.
     old_inputs = read_json(ROOT / "guidance_sweep/inputs.json")
     old_selection = read_json(ROOT / "guidance_sweep/selection.json")
@@ -178,6 +234,8 @@ def main():
     csv_rows(destination / "compute.csv", [{"arm": job["arm"], "phase": job["phase"], "job_id": job["id"],
               "account": job["account"], "gpus": job["resources"]["gpu"], **run}
               for job in scheduler["jobs"] for run in job["runs"]])
+    csv_rows(destination / "stage_times.csv", [{"arm": arm, "accounting": "Contained in allocations; do not add",
+              **read_json(path)} for arm in ARMS for path in sorted((root / arm / "stage_attempts").glob("*.json"))])
     atomic_json(destination / "artifacts.json", artifacts)
     inventory = {arm: [{"path": str(p), "bytes": p.stat().st_size} for p in sorted((root / arm).rglob("*"))
                        if p.is_file() and not any(part in ("inductor", "triton", "__pycache__") for part in p.parts)]
