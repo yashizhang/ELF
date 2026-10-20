@@ -273,7 +273,7 @@ class Study:
         elif not anchor:
             frozen = read_json(self.args.selection)
             assert frozen["inputs_sha256"] == file_hash(self.args.inputs)
-            assert set(frozen["arms"]) == {"C", "D"}
+            assert set(frozen["arms"]) == set(self.inputs.get("study_arms", ["C", "D"]))
             for sampler in SAMPLERS:
                 selection = frozen["arms"][arm][sampler]["selection"]
                 for selected in selection["selected"]:
@@ -296,7 +296,7 @@ class Study:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--arm", required=True, choices=["C", "D"])
+    parser.add_argument("--arm", required=True, choices=["C", "D", "G1", "G2", "G3"])
     parser.add_argument("--phase", required=True, choices=["screening", "confirmation"])
     parser.add_argument("--root", required=True)
     parser.add_argument("--inputs", default="guidance_sweep/inputs.json")

@@ -1,0 +1,68 @@
+"""Independent G workflow, using the retained stage wrapper and implementations."""
+import argparse
+from pathlib import Path
+import sys
+
+import torch
+
+from t5_adaptation.common import ROOT, atomic_json, file_hash, preparation_lock, read_json, runtime_info
+from t5_adaptation.pipeline import make_elf_config, require_json, run_stage
+from .evaluation import prepare, freeze
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--arm", required=True, choices=["G1", "G2", "G3"])
+    parser.add_argument("--shared", required=True)
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+    shared, root = Path(args.shared).resolve(), Path(args.root).resolve()
+    out, arm = root / args.arm, args.arm
+    out.mkdir(parents=True, exist_ok=True)
+    assert torch.cuda.device_count() == 8 and all("H100" in torch.cuda.get_device_name(i) for i in range(8))
+    require_json(root / "shared-audit.json", "status", "passed")
+    require_json(shared / "original_probe.json", "status", "completed")
+    python = sys.executable
+    distributed = [python, "-m", "torch.distributed.run", "--standalone", "--nnodes=1", "--nproc-per-node=8"]
+    with preparation_lock(out / "pipeline.lock"):
+        atomic_json(out / "runtime.json", runtime_info())
+        adaptation = out / "adaptation"
+        run_stage("adaptation", distributed + ["-m", "t5_adaptation.train", "--config",
+                  str(ROOT / f"src/configs/t5_adaptation/{arm.lower()}.yml"), "--shared", str(shared),
+                  "--output", str(adaptation)], out,
+                  lambda: require_json(adaptation / "latest.json", "final", True))
+        run_stage("export", [python, "-m", "t5_adaptation.export", "--checkpoint", str(adaptation / "latest.pt"),
+                  "--shared", str(shared), "--output", str(out / "encoder")], out,
+                  lambda: require_json(out / "encoder/manifest.json"))
+        run_stage("owt_normalization", [python, "-m", "t5_adaptation.calibrate", "--shared", str(shared),
+                  "--kind", "owt", "--encoder", str(out / "encoder"), "--output", str(out / "owt_normalization.json")],
+                  out, lambda: require_json(out / "owt_normalization.json"))
+        run_stage("readout", [python, "-m", "t5_adaptation.probe", "--shared", str(shared),
+                  "--encoder", str(out / "encoder"), "--output", str(out / "readout.json")], out,
+                  lambda: require_json(out / "readout.json", "status", "completed"))
+        # make_elf_config preserves all existing ELF hyperparameters and derives
+        # full-epoch updates/padding from the retained dataset manifest.
+        cfg_path, cfg = make_elf_config(arm, shared, out)
+        identity = read_json(out / "elf_identity.json")
+        assert identity["updates_per_epoch"] * 5 == 95090
+        assert cfg["resume"] is None and cfg["output_dir"] == str(out / "elf")
+        run_stage("elf", distributed + [str(ROOT / "src/train.py"), "--config", str(cfg_path)], out,
+                  lambda: require_json(out / "elf/completed.json", "updates", 95090))
+        prepare(arm, shared, root)
+        evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),
+                                    "--inputs", str(out / "evaluation-inputs.json"), "--plan",
+                                    str(ROOT / "conditional_sigreg/guidance-plan.json"),
+                                    "--selection", str(out / "frozen-selection.json")]
+        run_stage("screening", evaluation + ["--phase", "screening"], out,
+                  lambda: require_json(out / "screening_job_completed.json", "state", "completed"))
+        freeze(arm, root)
+        run_stage("confirmation", evaluation + ["--phase", "confirmation"], out,
+                  lambda: require_json(out / "confirmation_job_completed.json", "state", "completed"))
+        atomic_json(out / "completed.json", {"arm": arm, "state": "completed", "adaptation_updates": 38147,
+                  "elf_updates": 95090, "final_t5_sha256": read_json(adaptation / "latest.json")["sha256"],
+                  "selection_sha256": file_hash(out / "frozen-selection.json"),
+                  "evaluation_inputs_sha256": file_hash(out / "evaluation-inputs.json")})
+
+
+if __name__ == "__main__":
+    main()

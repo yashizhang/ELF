@@ -1,352 +1,328 @@
-# GOAL: Adapt T5-small with SIGReg and retrain ELF-B — Arms C and D
+# GOAL — Conditional corruption SIGReg for T5 → ELF
 
-## 1. Objective and agreed scope
+## Objective and scope
 
-Implement and run two complete experiment pipelines in `https://github.com/yashizhang/ELF` to test whether adapting the pretrained T5-small representation improves ELF-B language generation:
+Implement and run three matched experiments in `yashizhang/ELF`. Continue pretraining the **original pretrained T5-small encoder–decoder** on the existing C4 stream with its native span-corruption loss, adding a conditional SIGReg loss over independently masked views of the same source block. Then freeze each final encoder, train a fresh ELF-B on the existing OpenWebText dataset, and evaluate generation with the existing guidance-study infrastructure.
 
-- **Arm C:** continue pretraining the original T5-small encoder–decoder on C4 with its span-corruption cross-entropy loss plus SIGReg on clean encoder token representations; freeze the adapted encoder; train a fresh ELF-B on the released OpenWebText token dataset; evaluate generation.
-- **Arm D:** adapt the same pretrained T5-small encoder on the same C4 examples with token-aligned consistency between clean and span-corrupted views plus SIGReg; freeze the adapted encoder; train a separate fresh ELF-B on the same OpenWebText data; run the same evaluation.
+The hypothesis is that discrete corruption should induce a noise-dependent Gaussian neighborhood in latent space. This is **not** the previous pooled clean-token SIGReg objective and **not** the previous cross-view consistency objective.
 
-The user has selected **10B nominal encoder input positions per adaptation arm**, as defined in Section 4, and **two independent scheduler jobs requesting eight H100 GPUs each**. Submit both pipelines independently. They may overlap when the scheduler allocates 16 H100s and otherwise queue. Do not reduce either job to four GPUs to manufacture concurrency.
+Keep the implementation simple: ordinary PyTorch operations, the existing model and training recipe, and one new grouped loss. Leave ordinary T5 dropout unchanged on every adaptation forward, including the clean reference. No special training/evaluation-mode switches inside the new objective.
 
-Use **SIGReg coefficient 0.05**, fixed throughout each adaptation run, with the exact additive loss definitions below. All T5 adaptation starts from pretrained weights. Each subsequent ELF-B starts from a fresh initialization.
+Run exactly these three configurations, with one training seed each:
 
-**Arm A is the published original ELF-B result, used as an external reference. Arm B is intentionally omitted to conserve compute.** The working assumption that ordinary continued pretraining would resemble A remains untested. Do not fabricate a B row, copy A into B, or claim that a C-versus-A difference isolates the causal effect of SIGReg. C-versus-D compares the complete adaptation recipes.
+| ID | Name | Additive SIGReg coefficient `beta` | Auxiliary time distribution | Corrupted views per parent | Training seed | Allocation |
+|---|---|---:|---|---:|---:|---|
+| G1 | Reference | 0.05 | Uniform(0.01, 0.99) | 32 | 42 | 8 H100s |
+| G2 | Weaker regularization | 0.01 | Uniform(0.01, 0.99) | 32 | 42 | 8 H100s |
+| G3 | Endpoint sensitivity | 0.05 | Uniform(0.05, 0.95) | 32 | 42 | 8 H100s |
 
-Implement both pipelines, run the necessary correctness checks, execute the authorized training and evaluation, and produce a factual results report. A negative result is a completed experiment. Finishing launch scripts or submitting jobs alone is not completion. If the executing environment lacks cluster access or resources, finish the runnable implementation and state the exact blocked stage; never invent job IDs, training progress, or results.
+Each configuration receives **10B nominal adaptation positions**, followed by its own five-epoch ELF-B run. The final fixed-budget encoder is used downstream; intermediate diagnostics are not a checkpoint-selection or promotion competition. This replaces the earlier four-configuration/two-promotion proposal.
 
-Out of scope: training T5 from random initialization, training A or B, additional regularization coefficients or learning-rate sweeps, EMA-teacher masked-latent prediction, extra learned projection heads, supervised-task mixtures, conditional-generation datasets, and retraining ELF for multiple intermediate T5 checkpoints.
+Do not add uniform-replacement variants, additional training seeds, Arm B, from-scratch T5, dropout ablations, an EMA teacher, a learned projector, pairwise consistency, or a fourth hyperparameter setting. A failed objective or negative generation result is an informative result, not authorization to expand the sweep.
 
-## 2. Repository starting point and T5 source integration
+## 1. Start from the completed study, not a new implementation
 
-Repository inspection on 2026-10-12 found:
+Repository: `https://github.com/yashizhang/ELF`.
 
-| Component | Inspected source |
-| --- | --- |
-| User fork | `yashizhang/ELF`, only `main`, commit `5098bf28b5e9b52c329970a7e4e1cc28251c76e6` |
-| Existing fork implementation | JAX/TPU |
-| Official GPU implementation | `lillian039/ELF`, branch `pytorch_elf`, commit `b29d8833609e9ab7f67cd9da39435ac5cea04837` |
-| Compatible T5 implementation | Hugging Face Transformers tag `v4.44.2` |
-| SIGReg implementation | `galilai-group/lejepa`, commit `c293d291ca87cd4fddee9d3fffe4e914c7272052` |
-
-Recheck the working tree and applicable repository instructions before editing. Preserve unrelated user changes. Create an experiment branch named `t5-sigreg-cd` in the user's fork, based on the pinned official PyTorch implementation. Fetch/import that upstream commit if necessary; **do not assume `origin/pytorch_elf` exists**. Preserve the fork's existing `main`; do not create a new PyTorch port of ELF.
-
-Provide modifiable T5 source through a pinned checkout or Git submodule at `third_party/transformers`, initially using `v4.44.2`, and install it editable. Resolve and record the tag's exact commit. The relevant file is `src/transformers/models/t5/modeling_t5.py` within that checkout. This satisfies the need for T5 source inside the project while using its maintained PyTorch implementation. The original Google T5 repository is the objective/preprocessing reference; its TensorFlow/Mesh training stack is not required for these GPU pipelines.
-
-Similarly pin SIGReg source at `third_party/lejepa`. Preserve upstream licenses and attribution. Put new data preparation, losses, training, and experiment configuration in project-owned files. Avoid changing T5 blocks when the new objective can be implemented around ordinary model outputs.
-
-The ELF PyTorch requirements specify `transformers>=4.41.2,<4.45.0`, `torch>=2.3.0`, and `numpy>=1.26.4,<2.0.0`. Lock a tested Python/PyTorch/CUDA/dependency environment compatible with these constraints. Record exact package versions and source commits; a version range alone is not the final environment specification.
-
-## 3. Run matrix, checkpoint selection, and compute boundary
-
-| Item | Arm C | Arm D |
-| --- | --- | --- |
-| Initial model | Original `google-t5/t5-small` encoder–decoder | Encoder from the identical checkpoint |
-| Adaptation data | Same pinned C4 English stream | Same examples, order, and corruption seeds |
-| Adaptation budget | 10B nominal positions | 10B nominal positions |
-| SIGReg coefficient | 0.05 | 0.05 |
-| GPU request | 8 H100s | 8 H100s |
-| Adaptation training seed | 42 | 42 |
-| Encoder selected for ELF | Final fixed-budget checkpoint | Final fixed-budget checkpoint |
-| ELF training | Fresh ELF-B, five OWT epochs | Fresh ELF-B, five OWT epochs |
-| ELF training seed | 42 | 42 |
-
-Use one training seed per arm. Intermediate adaptation checkpoints near 1B and 3B positions are for diagnostics and recovery; the final checkpoint near 10B is the preregistered input to ELF. Do not select a checkpoint by final generation results or launch an unrequested checkpoint sweep.
-
-An early numerical check is part of each run, not an additional independently trained arm. Continue healthy runs to the fixed budget even when an auxiliary metric is unpromising. Halt an affected stage for non-finite loss/gradients, corrupt data, an incorrect objective, or an invalid checkpoint, preserve evidence, and fix implementation errors. Do not silently change the coefficient, objective, training budget, or model variant to obtain a better result.
-
-## 4. Data, span corruption, and token accounting
-
-### 4.1 T5 adaptation data and initialization
-
-Use `allenai/c4`, English configuration `en`, training split. Reserve the official validation split for evaluation. Resolve and record dataset revision, source shard list, preprocessing version, tokenizer revision, and deterministic data order. This is C4 continuation; it is not a bit-for-bit recreation of every task and dataset version used in the original T5 checkpoint.
-
-Load the **original** `google-t5/t5-small` weights and tokenizer at pinned revisions. Keep vocabulary, token IDs, architecture, and final hidden width 512 unchanged. Do not substitute T5 v1.1, FLAN-T5, or an initialization constructed solely from a configuration.
-
-Prepare a shared immutable tokenized C4 dataset for the required prefix, using streaming/shards where useful. Download only what the run needs. Both jobs reuse the same prepared data and calibration artifacts. Use a preparation lock or explicit preparation dependency to prevent concurrent writers. Preserve example IDs and packing boundaries in the manifest; never let each GPU independently stream the same examples.
-
-Use deterministic token packing with documented EOS/document boundaries. Keep special tokens out of corruption and regularizer sampling. Derive corruption and token-sampling RNGs from separate, recorded seeds and stable example IDs so Arm C's decoder/dropout RNG consumption cannot change Arm D's masks or data order. The canonical fixed-length case below assumes an ordinary 568-token source segment; explicitly account for protected EOS boundaries when packing.
-
-### 4.2 Canonical T5 corruption
-
-Implement the original T5 random-span corruption with noise density `0.15` and mean noise-span length `3.0`. Each removed span is replaced by its unique sentinel. Decoder targets contain the removed spans with the corresponding sentinels and the prescribed EOS handling. Use the official preprocessing algorithm/reference collator, including its rounding and sentinel-order conventions.
-
-For a canonical boundary-free source segment of 568 ordinary tokens, corruption produces 512 encoder input tokens and 114 decoder target tokens, including EOS. The auxiliary clean encoder input contains the source plus EOS, hence 569 positions. Validate this case against the pinned reference implementation. Protecting internal EOS/document boundaries is an explicitly documented extension of the reference collator: construct spans within eligible regions, permit the resulting input/target lengths to vary, and use padding and attention/validity masks. Never truncate tokens, sentinels, or targets merely to force the canonical 512/114 lengths. Record the actual corruption rate and span lengths for boundary-containing examples.
-
-The collator must retain the original token-position map. For every surviving ordinary token, store the correspondence from its position in the clean source to its position in the compressed corrupted sequence. Repeated token identities must remain distinguishable by occurrence position. Sentinels do not stand in one-to-one correspondence with the tokens they replace.
-
-For Arm C, decoder labels on padding are `-100`, and CE is the global mean over valid target tokens. If per-rank target counts differ, an unweighted average of Hugging Face's rank-local mean losses is incorrect. Aggregate valid-token counts and use the appropriate local loss scaling for DDP's gradient average (for example, `world_size * local_CE_sum / global_valid_target_count`), while logging the global sum/count. Verify this scaling in the distributed gradient check. For Arm D, no decoder targets enter the training objective.
-
-### 4.3 Exact budget convention
-
-The agreed 10B budget retains the earlier planning convention: **512 nominal corrupted-encoder input positions per source example, counted once**. Do not double-count the clean view or count decoder targets as extra distinct training data. Use this same counter for D even though D has no vocabulary decoder.
-
-With global batch 512 and accumulation 1:
+The inspected completed-study base is `guidance-sweep-cd` at:
 
 ```text
-nominal_positions_per_update = 512 examples * 512 positions = 262,144
-updates = ceil(10,000,000,000 / 262,144) = 38,147
-actual_nominal_positions = 10,000,007,168
-source_examples = 19,531,264
-canonical_raw_source_tokens = source_examples * 568 = 11,093,757,952
+d2070e21e866ce6833ea02a8a891e5c3af8cc5a5
 ```
 
-The final full-batch overshoot of 7,168 nominal positions is intentional. Log actual non-padding source tokens, source examples, nominal positions, decoder target tokens, encoder passes, optimizer updates, and GPU hours separately. If boundary handling changes actual lengths, preserve the nominal stopping counter and report the real counts. This is approximately 11.09B raw source tokens in the canonical case, **not 10B raw tokens**.
+Create a new experiment branch, for example `conditional-sigreg`, from that base. First inspect the actual working tree and any newer user changes; preserve them rather than resetting or force-checking out over them. Record the actual base and execution commit. Leave `main`, the completed C/D branch, old results, old checkpoints, and the completed guidance study intact. Archive the previous root GOAL before installing this one; do not rewrite historical reports to describe the new experiment.
 
-### 4.4 ELF data
+Reuse the existing pinned T5/Transformers and LeJEPA source checkouts, C4/OWT data, original T5 checkpoint, normalization artifact, environment locks, compiler setup, encoder export, ELF integration, scheduler wrapper, and scoring utilities. Do not create another T5 implementation or another ELF port.
 
-Use the author-released `embedded-language-flows/openwebtext-t5` token dataset at a pinned revision. Keep the original tokenizer and existing 1024-position ELF training preprocessing. Reuse its token IDs; changed encoder weights do not require retokenization. Any latent cache must be tagged with the encoder hash and normalization, although the initial implementation should retain ELF's online encoding.
-
-## 5. Shared representation and fixed SIGReg normalization
-
-Let `h = E_theta(input_ids, attention_mask).last_hidden_state` denote the **final 512-dimensional token representation** that would feed ELF, including T5's final RMS normalization.
-
-Before adaptation, run the original frozen encoder with dropout disabled on a deterministic calibration set of 4,096 C4 training source sequences. Compute a single scalar population mean `mu0` and standard deviation `s0` over all coordinates of valid ordinary clean token representations, using streaming accumulators. Exclude padding, EOS, sentinels, and other special tokens. Record sequence IDs, counts, estimator, and checkpoint hash.
-
-For the adaptation losses define:
+Relevant existing files include:
 
 ```text
-z = (h - mu0) / s0
+src/configs/t5_adaptation/common.yml
+src/configs/t5_adaptation/sources.json
+src/t5_adaptation/train.py
+src/t5_adaptation/objectives.py
+src/t5_adaptation/corruption.py
+src/t5_adaptation/elf_integration.py
+guidance_sweep/
 ```
 
-Hold `mu0` and `s0` fixed and share them across C and D. They are not trainable, not recomputed per minibatch, and not updated during training. This is a scalar coordinate convention for the complete token vector, not a whitening transform or an added representation head. It avoids making the initial regularizer primarily compensate for the original encoder's overall output scale. Apply the same convention to D's consistency loss.
+Prefer a small new project-owned grouped-objective module and explicit configuration support in the existing runner. Preserve legacy C/D behavior. Do not refactor unrelated upstream code or replace the existing data/scheduler infrastructure with a new framework.
 
-Keep T5's architecture and final RMS normalization. Exact unrestricted Gaussianity is not an attainable acceptance requirement for these normalized vectors; treat SIGReg as a soft regularizer. Log both raw `h` statistics and normalized `z` statistics. Low SIGReg alone is not evidence that ELF's joint sequence distribution is easier to learn.
+**Legacy traps to avoid:** the old objective disables dropout for clean states, hardcodes `0.05`, pools token samples across ranks, and chooses the encoder-only model for non-C arms. Its production validator and component-gradient diagnostics also contain old fixed settings. All G1/G2/G3 runs must instead instantiate the full `T5ForConditionalGeneration`, use their actual `beta`, retain dropout everywhere during adaptation, and use the grouped estimator below. Do not call the old pooled `make_sigreg()` helper unchanged or globally monkey-patch it in a way that changes old experiments.
 
-This shared C4 normalization is only for **adaptation**. Section 9 separately defines per-encoder OWT normalization for the subsequent ELF runs. Export ordinary raw T5 encoder outputs; do not accidentally normalize twice.
+## 2. Preserve the data and ordinary T5 training branch
 
-## 6. Exact objectives
+Start every run from the same pinned original `google-t5/t5-small` weights and tokenizer, never from C, D, FLAN, T5-v1.1, or an ELF checkpoint. Train the full T5 encoder–decoder, including its shared embeddings and normal trainable scales.
 
-### 6.1 Arm C: span CE plus clean-token SIGReg
+Use the existing immutable C4 training prefix and existing C4 validation split. Preserve source order, packing, document-boundary handling, tokenizer, and native span-corruption implementation.
+
+- Source blocks contain **568 packed positions** before the final appended EOS.
+- Clean and length-preserving auxiliary inputs contain **569 positions**, including that EOS.
+- In the boundary-free canonical native T5 case, span corruption maps 568 source positions to 512 encoder positions and 114 decoder-target positions.
+- The existing boundary-aware native collator can have different actual lengths; retain its behavior and do not truncate labels or change packing to force the canonical lengths.
+- Internal EOS and other originally excluded special positions remain in the inputs. They are not eligible for auxiliary corruption or the grouped residual coordinates. Record each block's actual eligible count; do not claim it is always exactly 568.
+
+The ordinary reconstruction branch remains unchanged: native T5 span corruption at noise density 0.15 and mean span length 3; unique span sentinels and span compression; existing targets and valid-target CE reduction. Its corruption rate does **not** become `1-t`. The sampled `t` belongs only to the new auxiliary branch.
+
+No additional C4 download or new data preparation is needed when the existing pinned artifacts validate. Shared artifacts are read-only inputs to the three runs.
+
+## 3. The new grouped objective
+
+### 3.1 Parent selection and view construction
+
+Retain a global reconstruction batch of 512 examples: 64 on each of eight ranks, with one optimizer update per batch.
+
+For the auxiliary loss, uniformly select **one parent block from each rank's reconstruction batch**. This gives eight independent parent groups per update. Subsampling parents controls compute; it does not pool their distributions. Use the same parent-selection and corruption random streams across configurations, keyed independently of dropout/model RNG consumption.
+
+For each selected parent `x`:
+
+1. Sample one `u ~ Uniform(0,1)` and set `t = eps + (1 - 2*eps)*u`, using that run's `eps`.
+2. Generate **32 independently masked views**. At each originally eligible token position, independently replace the token with the tokenizer's existing `<extra_id_0>` with probability `1-t`.
+3. Keep all positions: no deletion, span compression, reordering, new vocabulary entry, or varying source length. Repeated sentinels are intentional.
+4. Preserve original EOS, padding, and other excluded special-token positions. Newly masked positions remain valid attention positions and remain included in the auxiliary residual; do not exclude them because their replacement is a sentinel.
+5. Do not force an exact mask count, reject all-clean/all-masked views, deduplicate masks, or resample collisions. Those operations would change the specified corruption channel.
+6. Form one auxiliary encoder batch consisting of the **one clean row plus its 32 corrupted rows**. Every row uses ordinary train-mode T5 behavior and dropout 0.1.
+
+One GPU therefore processes 33 auxiliary encoder rows, not 33 extra encoder–decoder rows. The decoder is needed only for the ordinary reconstruction branch. Do not run 32 auxiliary views for every reconstruction example.
+
+### 3.2 Shared stochastic clean reference
+
+Compute the clean embedding once in that auxiliary batch and reuse its realized value for all 32 residuals. The clean row is uncorrupted text, **not a dropout-free or deterministic reference**.
+
+Let `mu0` and `sigma0` be the existing fixed scalar C4 normalization measured using the original encoder. Validate and reuse that artifact for all three runs; do not recalibrate it during adaptation. Define normalized states:
 
 ```text
-L_C = mean_span_target_cross_entropy + 0.05 * R(Z_clean)
+H0 = (Enc_theta(x; ordinary dropout).float() - mu0) / sigma0
+Hk = (Enc_theta(masked_view[k]; ordinary dropout).float() - mu0) / sigma0
 ```
 
-`Z_clean` is the fixed-size sample of normalized final clean token vectors defined in Section 7. The span loss is produced by `T5ForConditionalGeneration` on the corrupted input and target spans.
-
-Train all encoder and decoder parameters. Keep the ordinary checkpoint dropout behavior for the corrupted encoder–decoder span-loss pass. Add a **dropout-disabled clean encoder pass with gradients enabled** for SIGReg. The clean pass must not use `no_grad`, `inference_mode`, or a detached output. CE gradients and SIGReg gradients both reach the encoder.
-
-For this small model, initially disable activation checkpointing. Temporarily switching to eval mode for the clean pass and restoring train mode before backward is unsafe if checkpoint recomputation uses the restored dropout mode; if checkpointing becomes necessary, explicitly preserve and verify the recomputation mode.
-
-### 6.2 Arm D: token-aligned consistency plus per-view SIGReg
-
-Use the same trainable `T5EncoderModel` for one clean view and one independently generated span-corrupted view of each source example. Both encoder passes have dropout disabled and gradients enabled. The span corruption supplies the view variation.
-
-Let `V` be all ordinary source token positions surviving corruption, `pi(i)` their locations in the corrupted sequence, and `d = 512`:
+Let `J(x)` be the original ordinary-token positions eligible for corruption. Keep all encoder feature coordinates at those positions. With `s = 2.0`, construct:
 
 ```text
-L_cons = sum_{examples, i in V, k in 1..d}
-           (z_clean[i,k] - z_corrupt[pi(i),k])^2
-         / (number_of_matched_tokens * d)
-
-R_D = 0.5 * (R(Z_clean) + R(Z_corrupt))
-L_D = L_cons + 0.05 * R_D
+R[k] = flatten((Hk[J(x)] - t * H0[J(x)]) / ((1 - t) * s))
 ```
 
-Average consistency across the global batch using valid-token counts; rank-local means are sufficient only when the counts are equal. Use all valid matched tokens for consistency. The smaller fixed sample is only for SIGReg.
+The shape is `[32, D_x]`, where `D_x = len(J(x)) * 512`. The flattening order is identical for all views and the reference. This specifies a **sequence-level random-projection test** over the selected valid coordinates, not a pool of token samples. Do not average tokens into a sentence vector or substitute per-token marginal Gaussian tests for this objective.
 
-Train every encoder parameter, including its shared input embedding and final RMS scale. Load the encoder directly; freezing the decoder of a full tied T5 can accidentally freeze the encoder's shared embedding. There is no vocabulary decoder, EMA teacher, stop-gradient branch, predictor, sentence pooling, or learned projection head in D.
+The intended approximate target, in normalized coordinates, is a Gaussian cloud with center `t*H0` and covariance `(1-t)^2*s^2*I`. Since H0 is stochastic and shared, interpret it as the center realized for this parent group. This is an empirical loss on the group, not a guarantee of exact conditional Gaussianity or independent joint sequence coordinates.
 
-Keep the two view distributions separate when evaluating SIGReg, then average their statistics. Do not flatten both views into a sample set twice as large. The clean branch is trainable and therefore is not a fixed information-preserving teacher.
+Gradients flow through **both** H0 and every Hk. No detach, stop-gradient target, teacher, stochasticity schedule, reference averaging, or special mode switching. No separately sampled Gaussian target batch is needed.
 
-### 6.3 Meaning of lambda
+Sample directly from the truncated uniform distribution rather than clamping samples from Uniform(0,1). Form t, normalization, residuals, projections, and SIGReg in FP32 with autocast disabled for those operations. The encoder forward retains the existing BF16 autocast. The specified ranges already keep the denominator positive; do not add active residual clipping, endpoint loss reweighting, or a denominator floor that changes the stated path.
 
-In both arms, `sigreg_lambda = 0.05` means the explicit **additive** coefficient above. Do not silently replace this with a convex mixture such as `0.95 * task_loss + 0.05 * R` or use LeJEPA's center-MSE normalization in place of the defined pairwise MSE. For two views, center MSE and pairwise MSE differ by a factor of four. D is a token-level LeJEPA-inspired adaptation, not a literal reproduction of the image recipe.
+### 3.3 SIGReg definition and reduction
 
-Keep lambda fixed from the first update; no automatic balancing, ramp, sweep, or fallback lambda. Log unweighted component losses, weighted contributions, and occasional encoder gradient norms from the task and SIGReg terms. A coefficient of 0.05 does not mean that SIGReg contributes 5% of the gradient.
+Use the pinned LeJEPA sliced Epps–Pulley statistic with these fixed numerical choices:
 
-## 7. SIGReg estimator and distributed semantics
+| Quantity | Value |
+|---|---:|
+| Corruption samples per conditional distribution | 32 |
+| Random unit projection directions | 256 |
+| Quadrature points | 17, uniformly spaced on [0,3] |
+| Integration | Upstream symmetric trapezoid convention |
+| Projection reduction | Mean |
+| Parent-group reduction | Mean |
 
-Use the pinned upstream `SlicingUnivariateTest` with `EppsPulley` and the following fixed definition:
+For one parent, project its residual matrix onto fresh unit Gaussian directions `A` of shape `[D_x,256]`. Each column is normalized in that parent's valid coordinate space. The result is `Y = R @ A`, shape `[32,256]`.
+
+For quadrature nodes `q_j`, define:
+
+```text
+c[p,j] = mean_k cos(q_j * Y[k,p])
+b[p,j] = mean_k sin(q_j * Y[k,p])
+phi[j] = exp(-q_j**2 / 2)
+```
+
+With `delta = 3/16`, use weights `w_j = 2*delta*phi[j]` internally and `w_j = delta*phi[j]` at the two endpoints, matching the pinned implementation. The group statistic is:
+
+```text
+S_parent = 32 * mean_p sum_j w_j * ((c[p,j] - phi[j])**2 + b[p,j]**2)
+```
+
+Preserve the **32-sample multiplier**. It is not 256 pooled token samples, 33 rows including the reference, or `32 * world_size`. Do not divide by sequence length a second time or normalize each group by its empirical moments. The fixed center and scale are part of the hypothesis.
+
+A short project-owned implementation of this calculation is appropriate. Retain source attribution and test it against the pinned upstream implementation in single-process mode with identical projected samples. No elaborate regularizer framework is needed.
+
+**Distributed grouping is essential.** Each rank owns a complete, different parent group. Do not all-reduce characteristic functions across ranks before computing their discrepancies. Compute the local parent statistic first. With one parent per rank and standard DDP gradient averaging, backpropagating the local group statistic gives the required mean over eight parents. All-reduce detached scalar values only for logging. Keep the ordinary CE's existing global valid-target-token weighting. Test this distinction explicitly.
+
+The full objective is exactly:
+
+```text
+loss = native_span_ce + beta * grouped_sigreg
+```
+
+`beta` is additive, not a convex-mixture coefficient. There is no clean-token SIGReg, pairwise MSE, or additional reconstruction branch for the auxiliary masked views.
+
+## 4. Fixed optimization, exposure, and reproducibility
+
+Reuse the inspected continuation settings:
 
 | Setting | Value |
-| --- | --- |
-| Representation width | 512 |
-| Samples per GPU per view per loss evaluation | 256 |
-| Global samples per view on eight GPUs | 2,048 |
-| Random unit projection directions | 256 |
-| Epps–Pulley quadrature | `t_max=3.0`, `n_points=17`, `integration="trapezoid"` |
-| Reduction over projections | Mean |
-| Statistic normalization | Upstream sample-scaled statistic, including global sample-count factor |
-| Arithmetic | FP32, with autocast explicitly disabled for SIGReg |
-
-At the default 64 source examples per GPU, sample four distinct eligible token positions per example, for 256 local samples. Sample clean and corrupted states separately for D, with the same per-view count. Sample across source sequences; exclude all padding and special tokens. If packing changes eligible counts, handle exceptional examples deterministically while keeping the exact per-rank sample count.
-
-The upstream Epps–Pulley implementation multiplies its characteristic-function discrepancy by `N_local * world_size`. Consequently the sample count is part of the meaning of lambda. Do not change it silently, divide the statistic by N, or substitute a locally averaged statistic.
-
-Initialize the process group before constructing state that captures `world_size`. All ranks use identical random projection directions for each loss evaluation. Aggregate characteristic-function sufficient statistics with correct autograd-aware distributed reductions before applying the nonlinear discrepancy. Averaging independent rank-local SIGReg losses is not equivalent.
-
-A view axis such as `[2, N_local, 512]` is acceptable for D if reductions preserve separate view statistics before averaging. Restore SIGReg counters/RNGs on resume. For repeated gradient-accumulation microsteps, document that averaging microstep statistics is different from one statistic over their concatenated samples; the initial run uses accumulation 1 to avoid changing this definition.
-
-Put all forward passes and losses of an arm inside a single project-owned module wrapped by DDP. Avoid bypassing DDP via `.module.encoder` for the auxiliary pass. Verify global loss and parameter-gradient scaling against a single-process reference before long training.
-
-## 8. Initial adaptation training configuration
-
-These are proposed fixed starting settings for this experiment, not a claimed published optimum:
-
-| Setting | Both arms unless stated otherwise |
-| --- | --- |
+|---|---|
 | Optimizer | AdamW |
-| Peak learning rate | `1e-4` |
-| Betas / epsilon | `(0.9, 0.999)` / `1e-8` |
-| Weight decay | `0.01`; exclude bias and normalization parameters |
-| Gradient clipping | Global parameter-gradient norm `1.0` |
-| Global source-example batch | 512 |
-| Local source-example batch | 64 on each of eight ranks |
-| Gradient accumulation | 1 |
+| Peak learning rate | 1e-4 |
+| Minimum learning rate | 1e-5 |
 | Warmup | 500 optimizer updates |
-| Schedule afterward | Cosine decay to `1e-5` at the final update |
-| Precision | BF16 model-forward autocast; FP32 model/master parameters, optimizer states, and SIGReg |
-| Seed | 42, with separate recorded data/corruption/sampling RNG streams |
-| Activation checkpointing | Off initially |
-| T5 encoder EMA | None |
-| Checkpoints | Latest resumable state, approximately 1B, 3B, and final 10B nominal positions |
-| Validation | Fixed held-out examples at initialization, saved diagnostic milestones, and final |
+| Schedule | Existing warmup followed by cosine decay |
+| Betas / epsilon | (0.9, 0.999) / 1e-8 |
+| Weight decay | 0.01, retaining existing bias/norm exclusions |
+| Gradient clipping | Existing global norm cap 1.0 |
+| Global / local reconstruction batch | 512 / 64 |
+| Gradient accumulation | 1 |
+| Parameters / optimizer state | FP32 |
+| Model forward | Existing BF16 autocast |
+| Training seed | 42, with existing rank-dependent stochastic streams |
+| Dropout | Original 0.1 on every adaptation forward |
 
-Measure complete-update throughput and memory after warmup on the actual eight-H100 allocation. Report the measured ETA for remaining adaptation and later ELF stages; do not present earlier planning ranges as measured results. Include data loading, clean passes, SIGReg, communication, and checkpoint/evaluation overhead in accounting.
+Preserve the existing data, corruption, and projection seed conventions where applicable. Use explicit reproducible auxiliary RNGs for parent choice, t, masks, and directions. G1/G2 use identical draws. G3 maps the same base uniform draws into its different time interval; masks consequently need not be identical. Do not reseed dropout before every view or reuse a dropout mask deliberately.
 
-If the initial microbatch does not fit, resolve the implementation or choose a documented memory configuration during the pilot, before committing both full runs. Preserve the agreed effective batch, data budget, lambda, sample-count definition, and global reductions; account explicitly for any accumulation semantics. Do not silently change the experiment mid-run.
+A nominal position is the existing accounting unit: 512 per reconstruction source example, counted once. Auxiliary views and the additional clean pass increase compute, not distinct-source exposure.
 
-Use separate output roots, manifests, logger identities, checkpoint names, and RNG states for C and D. Save model, optimizer, LR scheduler, data cursor/shard order, RNGs, SIGReg state, calibration constants, counters, and resolved config. Resume only a checkpoint whose arm, source hashes, objective, and manifest agree. An interrupted run must not repeat a large data prefix unnoticed.
+At global batch 512, each full adaptation run has:
 
-Suggested project-owned additions are `src/t5_adaptation/`, arm YAMLs under `src/configs/t5_adaptation/`, a data preparation entry point, a calibration/export entry point, and scheduler launch scripts. Names may follow the existing repository style, but the delivered commands must be real and documented.
+```text
+38,147 optimizer updates
+19,531,264 source-example visits
+10,000,007,168 nominal positions
+11,093,757,952 packed source positions before the appended EOS
+```
 
-## 9. Export adapted encoders and train fresh ELF-B models
+Actual ordinary tokens, decoder targets, auxiliary source groups, mask counts, encoder rows, and total encoder positions must be logged separately. Preserve raw-versus-nominal accounting rather than rounding away the final-update overshoot.
 
-For each arm, export the final encoder and unchanged tokenizer to a self-contained Hugging Face directory. Record an immutable content hash and source adaptation checkpoint. For C, retain its full encoder–decoder training checkpoint separately, while exporting an encoder that loads through `T5EncoderModel.from_pretrained`. For D, export its encoder directly.
+Retain checkpoints at initialization, update **3,815** (first reaching 1B), update **11,445** (first reaching 3B), and update **38,147** (10B). Keep the existing rolling recovery checkpoint cadence. All schedules are parameterized for the full 38,147 updates from the start; these are not successive short runs with reset schedules.
 
-Test a reload with the actual ELF encoder wrapper: a fixed clean input must give matching final token outputs, allowing only the documented precision tolerance. Confirm that the output has one 512-dimensional vector per input position and that adapted weights differ from the original checkpoint.
+All three runs start from identical original T5 weights. Checkpoint optimizer/scheduler state, data cursor, counters, and all relevant RNG states for faithful resume. Diagnostics and compile/smoke checks use saved/restored or disjoint RNG streams, so their scheduling does not alter training.
 
-For each final encoder, recompute scalar `latent_mean` and `latent_std` on the **same fixed 4,096 OWT training sequences** at ELF length 1024, with dropout disabled, BF16 forward behavior matching ELF, and stable accumulators. Use non-padding positions participating in the ELF objective, including EOS if the existing validity mask trains it. Record the mask convention, IDs, counts, mean, and population standard deviation. Keep the final exported encoder raw; ELF applies this normalization exactly once.
+## 5. Diagnostics: small, shared, and not another training scheme
 
-Use the pinned `src/configs/training_configs/train_owt_ELF-B.yml` as the training template:
+Run common diagnostics at initialization and the 1B/3B/10B milestones. Do not gate successful runs on arbitrary auxiliary-loss thresholds or select checkpoints using generation results.
 
-| ELF setting | Required behavior |
-| --- | --- |
-| Model | Original ELF-B, approximately 105M parameters; unchanged architecture |
-| Encoder | Final frozen C or D encoder, eval mode |
-| Dataset / length | Released OWT tokens / 1024 |
-| Training duration | Five full dataset epochs |
-| Effective global batch | 512 |
-| Optimizer | Muon |
-| Base LR / actual LR | `blr=0.001`, yielding `lr=0.002` at effective batch 512 |
-| Warmup / subsequent schedule | 0.5 epoch, then constant, matching the pinned configuration |
-| Weight decay | 0 |
-| ELF EMA decay | 0.9999 |
-| Decoder CE probability | 0.2 |
-| Self-conditioning probability | 0.5 |
-| Denoiser / decoder noise scales | 2.0 / 5.0 |
-| `t_eps` | 0.05 |
-| Seed | 42 |
-| Automatic intermediate sampling | `eval_freq: 0`; run the final evaluation stage explicitly |
+Use a fixed held-out C4 parent set and the same diagnostic grid for all three:
 
-Preserve all other architecture, denoising, conditioning, optimizer, and data settings from the pinned template unless a documented implementation correction is necessary. The explicit `eval_freq: 0` override avoids the template's otherwise automatic sampling after each epoch; retain recovery checkpoints. Derive exact updates from the actual dataset and effective batch; the paper's approximately 95K updates is not an exact hardcoded target. Changing gradient accumulation must retain both five-epoch data exposure and effective batch 512.
+```text
+t = [0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99]
+```
 
-**Integration details that must be checked:**
+For a concrete bounded diagnostic, use 64 held-out parent blocks, 128 fresh corrupted views per parent/t, and 512 fresh projection directions. Process groups sequentially or in small chunks without gradients. The grouped diagnostic retains ordinary dropout on all rows, including the one reference; it estimates the training objective's stochastic channel. This requires no special clean-reference handling. Save and restore diagnostic RNGs and training state. Standard held-out CE, frozen-encoder diagnostics, export, and downstream inference use their usual evaluation behavior.
 
-- Set `encoder_model_name` to the arm's immutable local encoder export. In the inspected PyTorch train/eval path, `encoder_checkpoint` is only logged and is not sufficient to load adapted weights.
-- Set `tokenizer_name` explicitly to the unchanged pinned tokenizer export.
-- Freeze every encoder parameter for ELF training. Verify no encoder gradients or optimizer updates occur.
-- In the existing ELF configuration, `global_batch_size` is the global microbatch; effective batch is `global_batch_size * grad_accum_steps`. If accumulation changes, adjust the microbatch and epoch/update accounting accordingly.
-- Use a fresh arm-specific ELF output directory. The existing trainer can auto-resume checkpoints found in `output_dir` even with `resume: null`; verify provenance before allowing this behavior.
-- Initialize both ELF models from the same seed and save initial weight hashes. Never initialize either from the published trained ELF checkpoint or from the other arm's trained ELF.
-- Keep automatic model uploads disabled (`hf_repo_id: null`). Store outputs locally on the designated experiment storage.
+Report per t:
 
-Keep recovery checkpoints during training and retain the final EMA/model states. Full sampling evaluation is required at the end; routine checkpointing must not create an unrequested expensive checkpoint-selection sweep.
+- Grouped SIGReg under the fixed evaluation sample count, alongside genuine Gaussian reference groups of the same size/dimension/projections. Do not equate a raw 128-view statistic with the raw 32-view training statistic or expect the finite-sample Gaussian statistic to be zero.
+- Projected residual mean/variance, clean/raw latent norms, finite-value checks, actual masking fractions, and duplicate-mask/all-clean/all-masked fractions.
+- Unweighted and weighted auxiliary-loss contributions. Retain occasional native-CE versus beta-scaled auxiliary encoder-gradient norms using the existing diagnostic machinery with the correct run-specific beta.
 
-## 10. Scheduler and execution behavior
+Measure native span CE and clean representation spectra/norms using the existing held-out protocol, including the existing 569- and 1024-position diagnostics where applicable. Reuse the matched frozen-encoder token-readout diagnostic for original/G1/G2/G3 at the final milestone; do not treat it as a new adaptation arm or as a generation metric. Preserve contextual/representation diagnostics already available without building a new benchmark suite.
 
-Discover the cluster's existing scheduler conventions, account, H100 resource spelling, partition/QoS, time limits, environment activation, and storage paths from the executing environment. Put these in a separate cluster configuration; do not invent working account or partition names.
+Keep logging compact: ordinary progress, native CE, group loss, weighted group loss, t-binned summaries, throughput, memory, and checkpoints. Do not add per-token W&B tables or a new logging framework.
 
-Provide a single submission entry point that submits **two independent eight-H100 pipelines** and records their job IDs, configurations, and status files. Prefer one eight-GPU node per active training stage where available. The physical device check must show eight H100s for each full training allocation.
+## 6. Downstream ELF-B for every completed setting
 
-Within each arm, execute in dependency order:
+For each final 10B encoder:
 
-1. Adapt T5 to the fixed budget, with resumable checkpoints.
-2. Export its final encoder and compute the arm-specific OWT normalization.
-3. Train its fresh ELF-B for five OWT epochs.
-4. Evaluate the final ELF checkpoint and write the arm report.
+1. Export the raw adapted encoder and unchanged tokenizer using the existing export/reload checks. Do not bake the fixed C4 normalization into the exported model.
+2. Compute its separate scalar OWT normalization on the same existing training-only calibration rows, at length 1024 with the same validity convention. These new per-encoder constants are used only downstream and are not retroactively applied to adaptation.
+3. Load the export through the validated `encoder_model_name` path, freeze it, and place it in evaluation mode for ELF. Keep the existing identity/frozen-weight checks. Do not rely on the unused legacy `encoder_checkpoint` field.
+4. Train a **fresh ELF-B**, seed 42, for the existing five OWT epochs with effective batch 512 and the unchanged learning rate, optimizer, architecture, decoder objective, noise scale, time distribution, EMA, and data loader.
+5. Use a new output root per setting. Verify identical initial ELF states across G1/G2/G3 and prevent accidental auto-resume from A/C/D or another G run.
 
-Shared data preparation and original-T5 calibration run once before the dependent jobs. C and D do not wait for one another. If cluster walltime requires separate stage jobs, use explicit success dependencies and resumable continuations. Never run ELF for an arm before its own final encoder and normalization are complete and verified. At most two eight-GPU training allocations are active for this experiment at a time.
+For the inspected OWT artifact/loader this is **95,090 ELF updates**. Derive and validate the count from the retained dataset and sampler rather than substituting the rounded paper count. Preserve the existing documented last-batch padding repeats; do not silently change the sampler in this study.
 
-Use the scheduler allocation's visible devices and independent rendezvous settings; do not hardcode both jobs onto the same GPU IDs or port. The two jobs can run simultaneously only with 16 concurrently allocated H100s. Queueing is expected when fewer are available and is not a reason to change the model or batch semantics.
+Do not update the T5 encoder during ELF training. No grouped SIGReg is run during ELF training or generation. Use the final epoch-5 ELF EMA state for evaluation. Disable expensive intermediate generation as in the previous full runs; do not conduct a checkpoint sweep.
 
-Avoid duplicate submissions on restart. A submission manifest must distinguish queued, running, failed, preempted, and completed stages. Monitor both pipelines to completion or a concrete external blocker, and report actual status. Honor walltime/preemption signals with safe checkpoint writes. Record GPU model, memory, topology, measured throughput, walltime, and GPU hours per stage.
+## 7. Generation evaluation and limited guidance search
 
-## 11. Required checks and inexpensive diagnostics
+Reuse the completed guidance study rather than introduce a new sampler or evaluator. Evaluate every completed G setting with:
 
-Keep verification focused on risks that could invalidate the experiment:
+```text
+Primary:   32 SDE steps, gamma = 1.5
+Secondary: 64 SDE steps, gamma = 1.0
+Both: latent length 1024, original logit-normal schedule,
+      denoiser noise scale 2, ordinary CFG = 1,
+      original final argmax/EOS handling and pinned GPT-2 Large scoring
+```
 
-1. **Corruption and correspondence:** compare sentinel order, input/target reconstruction, canonical lengths, protected special tokens, repeated-token handling, and position maps with the pinned T5 reference. On a toy example, every consistency pair must be the same original token occurrence.
-2. **Gradient routing:** show that C's SIGReg alone produces encoder gradients, C's CE trains encoder and decoder, and D trains all intended encoder parameters. Show that clean passes are deterministic with gradients enabled. Verify SIGReg arithmetic is FP32.
-3. **Distributed objective:** with identical synthetic inputs and projections, match an equivalent single-process loss and parameter gradients to the distributed implementation, including world-size and valid-token normalization. A small multi-process test is sufficient; one short eight-GPU update smoke check verifies the target launch path.
-4. **Resume and export:** verify continuation restores counters/RNG/data position without arm mixing, and exported encoders reproduce their source checkpoint outputs in ELF.
-5. **ELF initialization and freezing:** verify a fresh ELF model, the correct adapted encoder, correct latent normalization, and no encoder updates. Generate a small smoke sample batch before committing a full ELF run.
+The old study numerically established that ordinary CFG is inactive for these unconditional inputs. Keep it at 1; SC-CFG remains the active search dimension. Preserve SC-CFG's effect on both denoising and final decoding. Do not label SC-CFG 0 as disabling self-conditioning.
 
-At fixed milestones, measure clean-view SIGReg using the same sample count, raw/normalized feature mean and variance, a covariance spectrum/effective-rank summary, and valid/finite output statistics on a fixed held-out C4 set. Evaluate clean representations at both adaptation length and ELF length 1024. Log C's held-out span CE and D's held-out consistency separately; they are different objectives and must not be plotted as comparable language-model losses.
+Use the existing bounded screening/confirmation design, with no training feedback:
 
-Include one small, matched token-readout diagnostic for frozen original, C, and D encoders if feasible within the stage's diagnostic allowance: a fresh linear 512-to-vocabulary readout, fixed training/validation examples, identical initialization and optimizer, and a fixed short budget capped at 500 updates each. Test token CE/accuracy on clean latents and on latents with shared scalar normalization plus Gaussian noise of standard deviation 0.1. Reuse calibration data where appropriate and label this as a practical decodability probe, not an additional encoder-training arm. If omitted for budget or runtime reasons, report that explicitly and proceed to the primary ELF experiment.
+- Screen SC-CFG `[0.5,0.75,1,1.25,1.5,2,2.5,3,4,5]`, 250 texts per setting, seed 10, for both samplers and each model.
+- Reuse the existing predeclared trigger for the additional scales 0 and 0.25; label them out-of-training-range. No new SDE-gamma, time-grid, decoding-temperature, or checkpoint search.
+- Reuse the completed study's selection rule: preserve the SC-CFG 3 anchor, a highest-entropy nondominated point, and the best point in the predeclared A entropy neighborhood or its specified fallback. Deduplicate to at most three scales per model/sampler. Freeze the selections before confirmation and do not revise them after seeing confirmation results.
+- Confirm with 1,000 requested samples per scale for each of inference seeds 20, 21, and 22. These are inference seeds, not additional training seeds.
 
-Do not reject D merely because the original frozen T5 decoder no longer works: a coordinate change can impair that decoder without erasing information. Conversely, low consistency/SIGReg or good clean-token recovery is not sufficient to claim improved generation. Diagnostic quality is not an automatic early-stopping gate.
+Copy and retain the exact existing search rule and target interval in the new study manifest, rather than rewriting them implicitly. Keep published A and measured local A separate; use the sampler-matched local A anchor for comparisons. Reuse prior A evaluations when checkpoint, sampling, scoring, and seed protocols match. The two anchors are not a complete A frontier. If a comparable A replay is necessary after a justified implementation change, run only that inference check and label it separately; do not retrain A or B.
 
-## 12. Final generation evaluation and comparison with Arm A
+Retain all screened and confirmed outcomes, including dominated ones. Report GenPPL, mean per-sample unigram entropy, repeated 4-gram fraction, adjacent repetition, exact-text duplicate fraction, lengths before/after the scoring cap, empty-output counts, and fixed qualitative samples. Preserve the original metric definitions and GPT-2 evaluator revision.
 
-Use ELF's existing EMA generation path and metric implementation. Use identical C/D inference settings and inference seeds `0,1,2`, with 1,000 generated sequences per seed per configuration:
+Use aggregate-token NLL to compute each seed's GenPPL, not mean per-text PPL. Report mean, sample SD, and SE across the three seed-level metrics. Count every requested/generated text, retain empties in counts, and report any exclusions or scoring failures. Do not silently discard bad or repetitive outputs.
 
-| Configuration | SDE steps | SDE gamma | Self-conditioning CFG | CFG | Time schedule |
-| --- | --- | --- | --- | --- | --- |
-| Primary | 32 | 1.5 | 3.0 | 1.0 | logit-normal |
-| Secondary | 64 | 1.0 | 3.0 | 1.0 | logit-normal |
+Use the same recorded stochastic streams across comparable configurations, as in the completed sweep. Fixed qualitative examples are seed 20, IDs 0/1/2 for every confirmed setting, without quality selection. Report both matched-entropy comparisons when supported and repetition/coherence evidence; lower GenPPL alone is not success.
 
-Match all remaining default sampling settings and sequence length. Pin the evaluator model/tokenizer revision. Report the repository's frozen GPT-2 Large generative perplexity and mean per-sample unigram entropy after its GPT-2 retokenization. This entropy is not corpus-global entropy; generative perplexity is not ELF's held-out likelihood.
+## 8. Execution and resource discipline
 
-Save all generated JSONL samples and per-seed metrics. Report the mean and variation across the three inference seeds, while explicitly noting there is only one training seed per arm. Include empty-output fraction, requested/generated/scored counts, lengths, and a small qualitative sample set. The existing evaluator drops empty strings before calculating metrics; make those exclusions visible rather than silently improving the reported scores.
+Submit three independent workflows, each explicitly requesting **8 H100 GPUs** using the existing EAI launcher and account **`snow.research.er`**. Retain the known working CPU/RAM/container/compiler settings after checking current availability. Let the scheduler run them concurrently or queue them; simultaneous execution requires 24 H100s. Do not oversubscribe one eight-GPU allocation with three eight-rank jobs.
 
-For the primary 32-step configuration, the paper's Arm A reference is approximately **GenPPL 24.1 and entropy 5.15**. Preserve the exact source/table/figure, reported uncertainty, and inference protocol when entering the final A row. Paper v2, Appendix E.4, Table 9 reports GenPPL 24.08 +/- 0.16 and entropy 5.15 +/- 0.002, as mean +/- standard error over six evaluation seeds 0–5; those are published results, not measurements from these jobs. Verify the relevant paper version and configuration before filling any additional A rows.
+Each setting's adaptation, export/calibration, ELF training, and inference may run sequentially within its allocation or as dependent stages through the existing launcher. Do not keep idle GPUs allocated while waiting for another setting. Reuse shared CPU-prepared data, not three concurrent data writers.
 
-Use a results table separating `published_external` A from `measured_this_project` C/D. A lower GenPPL accompanied by lower entropy is a quality/diversity trade-off, not automatically an overall improvement. Without an additional matched-entropy sweep, report that trade-off rather than claiming frontier dominance. Do not add a guidance sweep automatically.
+Before production, run focused CPU checks and a short disposable GPU smoke/throughput check of the exact grouped path. This is a correctness check, not a fourth configuration or an adaptation-budget contribution. Start each production model and its RNG/schedule fresh from the original checkpoint afterward, or use a verified exact resume of that same production run.
 
-There is no A/B training or required baseline rerun in this scope. An inference-only check with the official released ELF checkpoint can be useful if an implementation mismatch emerges, but it is optional and must be reported separately from the paper row.
+Default to the existing local batch and activation-checkpointing setting. If actual memory prevents execution, first use ordinary memory management/recomputation while preserving the loss, group, dropout behavior, and effective batch. Document a common implementation adjustment across the three runs. Do not silently reduce view count, split one conditional statistic into independent smaller groups, detach the reference, disable dropout, or change beta to fit memory. Report a genuine blocker instead of substituting a different experiment.
 
-## 13. Deliverables and completion criteria
+Use idempotent submission and resume. Never submit a replacement for a live job. Resume terminal interrupted runs from their verified checkpoint rather than restarting their exposure or resetting the optimizer. Fail explicitly on identity/data/normalization mismatches or nonfinite model/loss states; do not conceal divergence with sample filtering, dynamic reweighting, or parameter changes.
 
-Deliver the experiment branch with modifiable pinned T5/SIGReg source, focused project-owned training code, exact environment setup, arm configurations, data/calibration manifests, scheduler submission/resume commands, encoder export/integration, and final evaluation commands. Document which files are new, which existing ELF files changed, and why.
+Measure complete-update throughput after warmup rather than reuse previous runtime guesses. Account for every allocation/attempt exactly once, including smoke checks and failures; report allocated GPU-hours separately from contained stage timings and exclude queue time. Do not add stage subtotals to their parent allocations a second time.
 
-For each arm, retain:
+This is an execution goal, not merely a request for scaffolding: complete the specified stages when the execution environment permits. Report incomplete stages and blockers honestly rather than treating script creation or job submission as completed experiments.
 
-- Resolved configs, code/dependency/data/model revisions, and job/stage manifests.
-- Adaptation logs, fixed normalization, selected checkpoint, raw encoder export, tokenizer, and content hashes.
-- OWT encoder normalization, initial ELF hash, final ELF/EMA checkpoint, training logs, and compute accounting.
-- Generated samples, per-seed metrics, aggregate results, diagnostic summaries, and limitations.
+## 9. Focused acceptance checks
 
-Write a concise `RESULTS.md` and machine-readable results/compute tables. Summarize C versus published A, D versus published A, and C versus D. State that B was omitted and that any C-versus-A change includes the effect of continued pretraining, the chosen data stream, and implementation differences as well as SIGReg. Report negative results directly.
+Keep tests readable and reuse existing fixtures. Before the long runs, establish:
 
-The task is complete when:
+1. **Corruption and grouping:** fixed input positions; original specials unchanged; 32 views plus one center; one shared t; independent Bernoulli masks; newly masked sites included in residuals; no collision resampling.
+2. **Loss math:** synthetic projected data agrees with the pinned single-process Epps–Pulley estimator; correct 32 multiplier and beta; clean reference excluded from samples; no empirical recentering/rescaling; scalar loss finite with finite gradients through both reference and corrupted states.
+3. **Dropout:** every adaptation forward, including clean, retains ordinary train-mode dropout 0.1; legacy `dropout_disabled` is not entered; no per-view reseeding. Repeating identical inputs can differ, and replaying the saved RNG reproduces the stochastic computation.
+4. **DDP:** the mean of eight independent parent-group losses/gradients agrees with a single-process reference over those same groups. An intentionally wrong pooled-characteristic-function implementation does not pass this test. Reconstruction CE retains its existing global token-count normalization.
+5. **Runtime and resume:** all ranks participate; no unused-head/DDP failure; initialization matches the original T5; save/resume preserves the next data/t/mask/projection/dropout stream and update within the documented numeric tolerance. Component-gradient logging uses 0.01 for G2, not a legacy hardcoded 0.05.
+6. **ELF integration:** exports reload correctly, per-encoder normalization is applied once, encoder weights stay frozen, ELF initialization is fresh and matched, expected budgets complete, and inference uses the final EMA state and requested scale.
 
-- [ ] Both objectives, the fixed lambda definition, token alignment, and distributed gradients have passed the focused checks.
-- [ ] Both arms started from the same pinned pretrained T5-small and reached the agreed nominal data budget, with actual counts recorded.
-- [ ] Each final encoder was exported, reloaded, and integrated through the field ELF actually uses.
-- [ ] Each frozen adapted encoder has a separately trained fresh ELF-B that completed five OWT epochs.
-- [ ] Both final ELF models were evaluated with the identical declared protocol and saved raw samples.
-- [ ] Results distinguish external A from measured C/D and include compute, uncertainty limitations, and skipped diagnostics.
-- [ ] Reproduction and resume commands work from the documented environment and manifests.
+A short loop, small ordinary tensors, and clear assertions are preferable to a generalized experiment-validation framework. Do not require Gaussianity or positive generation results as acceptance criteria.
 
-If a required item is externally blocked, leave it incomplete and identify the blocker and the last verified artifact. Completion does not require either arm to outperform A.
+## 10. Deliverables and interpretation
 
-## 14. Primary references
+Keep new artifacts in a separate root such as:
 
-- User fork: https://github.com/yashizhang/ELF
-- Official PyTorch ELF base: https://github.com/lillian039/ELF/tree/b29d8833609e9ab7f67cd9da39435ac5cea04837
-- ELF training configuration: https://github.com/lillian039/ELF/blob/b29d8833609e9ab7f67cd9da39435ac5cea04837/src/configs/training_configs/train_owt_ELF-B.yml
-- ELF encoder loading: https://github.com/lillian039/ELF/blob/b29d8833609e9ab7f67cd9da39435ac5cea04837/src/train.py
-- ELF normalization: https://github.com/lillian039/ELF/blob/b29d8833609e9ab7f67cd9da39435ac5cea04837/src/utils/encoder_utils.py
-- ELF paper: https://arxiv.org/html/2605.10938v2
-- PyTorch T5 source: https://github.com/huggingface/transformers/blob/v4.44.2/src/transformers/models/t5/modeling_t5.py
-- Reference T5 corruption collator: https://github.com/huggingface/transformers/blob/v4.44.2/examples/flax/language-modeling/run_t5_mlm_flax.py
-- Original T5 objective and preprocessing: https://github.com/google-research/text-to-text-transfer-transformer
-- T5 checkpoint: https://huggingface.co/google-t5/t5-small
-- C4 English: https://huggingface.co/datasets/allenai/c4
-- ELF OWT tokens: https://huggingface.co/datasets/embedded-language-flows/openwebtext-t5
-- Pinned SIGReg source: https://github.com/galilai-group/lejepa/tree/c293d291ca87cd4fddee9d3fffe4e914c7272052
-- LeJEPA paper: https://arxiv.org/html/2511.08544v3
+```text
+/home/toolkit/ELF/artifacts/conditional_sigreg/
+  G1/   # adaptation, export, normalization, ELF, evaluation
+  G2/
+  G3/
+  report/
+```
+
+Use a small study directory in Git for the resolved three configs, this specification, real run/resume commands, compact results tables, and an artifact manifest. Leave large checkpoints, raw outputs, and logs outside Git and do not upload them to Hugging Face. Do not rewrite the historical C/D or guidance-study tables.
+
+Deliver the adapted encoder exports, final T5 and ELF checkpoints, recovery checkpoints, complete generated texts/per-seed scores, source and weight identities, training counters, diagnostics, allocation records, and a concise final report. Summarize authored/modified files and why they changed. Keep any new README to setup and run/evaluation instructions, not a long tutorial.
+
+The final comparison must answer:
+
+- Does weaker beta preserve language learning or downstream generation better than G1?
+- Does restricting the time range improve stability or generation, and what happens on the common held-out endpoint grid?
+- Does any new encoder produce a better observed GenPPL–entropy/repetition operating point after guidance evaluation?
+
+G3 changes both endpoints; do not attribute its difference solely to high-t instability. A lower grouped statistic does not prove full conditional Gaussianity. Ordinary dropout contributes to the learned auxiliary distribution, and the clean center is stochastic. Report these as properties of the tested method, not implementation failures to be silently repaired.
+
+Arm B remains omitted: comparisons with original A do not isolate the regularizer from continued pretraining or other implementation differences. One training seed cannot establish training-seed robustness. A local A anchor is not a complete original-model frontier. Negative or mixed outcomes satisfy the experimental goal when reported accurately.
+
+## Source basis
+
+The experiment matrix, unchanged-dropout decision, shared stochastic reference, and full-budget protocol above come from the agreed study design. The exact reduction and bounded implementation defaults make that design executable; they are not claimed to be proven optimal hyperparameters.
+
+Inspected source anchors:
+
+- Existing study base: https://github.com/yashizhang/ELF/tree/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5
+- Continuation defaults: https://github.com/yashizhang/ELF/blob/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5/src/configs/t5_adaptation/common.yml
+- Existing training runner: https://github.com/yashizhang/ELF/blob/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5/src/t5_adaptation/train.py
+- Legacy C/D objective (do not copy its dropout/reduction behavior): https://github.com/yashizhang/ELF/blob/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5/src/t5_adaptation/objectives.py
+- Encoder/ELF integration: https://github.com/yashizhang/ELF/blob/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5/src/t5_adaptation/elf_integration.py
+- Pinned SIGReg statistic: https://github.com/galilai-group/lejepa/blob/c293d291ca87cd4fddee9d3fffe4e914c7272052/lejepa/univariate/epps_pulley.py
+- Guidance-study protocol and outputs: the retained `guidance_sweep/` directory and the user's completed C/D inference-only guidance-study report.

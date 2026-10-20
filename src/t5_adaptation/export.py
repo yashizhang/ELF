@@ -11,10 +11,11 @@ from modules.t5_encoder import get_encoder
 from .common import atomic_json, directory_manifest, file_hash, read_json, state_hash
 from .data import PackedC4
 from .objectives import AdaptationObjective, dropout_disabled
+from .grouped import ConditionalObjective
 
 
 def export_encoder(objective, tokenizer, destination):
-    if objective.arm == "C":
+    if isinstance(objective.model, T5ForConditionalGeneration):
         config = copy.deepcopy(objective.model.config)
         exported = T5EncoderModel(config)
         exported.shared.load_state_dict(objective.model.shared.state_dict())
@@ -65,10 +66,12 @@ def main():
             raise ValueError("Immutable encoder export changed")
         return
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model_cls = T5ForConditionalGeneration if identity["arm"] == "C" else T5EncoderModel
+    conditional = cfg.get("objective") == "conditional_sigreg"
+    model_cls = T5ForConditionalGeneration if identity["arm"] == "C" or conditional else T5EncoderModel
     model = model_cls.from_pretrained(shared / "t5")
     calibration = read_json(shared / "c4_normalization.json")
-    objective = AdaptationObjective(model, identity["arm"], calibration["mean"], calibration["std"])
+    objective = (ConditionalObjective(model, cfg, calibration["mean"], calibration["std"]) if conditional else
+                 AdaptationObjective(model, identity["arm"], calibration["mean"], calibration["std"]))
     objective.load_state_dict(payload["model"])
     objective.to(device).eval()
     del payload

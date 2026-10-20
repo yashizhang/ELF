@@ -1,0 +1,29 @@
+# Conditional corruption SIGReg
+
+The three registered settings and full protocol are in [SPEC.md](SPEC.md); resolved configurations and identities are in [study.json](study.json). Large artifacts stay under `artifacts/conditional_sigreg/`. The retained C/D and guidance results are historical inputs.
+
+Use the existing `.venv` CPU environment, `.venv-gpu` CUDA environment, pinned submodules, and compiler. Set `PYTHONDONTWRITEBYTECODE=1` because the pinned LeJEPA checkout includes tracked bytecode.
+
+From the repository root:
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+.venv/bin/python -m pytest -q tests/test_conditional_sigreg.py tests/test_adaptation.py tests/test_elf_reproducibility.py tests/test_guidance_sweep.py tests/test_generation_audit.py
+.venv/bin/python -m conditional_sigreg.prepare
+```
+
+Commit the implementation before the scheduler takes an immutable release. The launcher explicitly uses `--account snow.research.er`, eight H100s, 64 CPUs, and 512 GB RAM for every allocation:
+
+```bash
+.venv/bin/python -m conditional_sigreg.submit --phase smoke --dry-run
+.venv/bin/python -m conditional_sigreg.submit --phase smoke
+.venv/bin/python -m conditional_sigreg.submit --status
+.venv/bin/python -m conditional_sigreg.submit --phase production --dry-run
+.venv/bin/python -m conditional_sigreg.submit --phase production
+```
+
+Production requires the exact grouped runtime to pass the disposable GPU check. Each G workflow runs adaptation, export, OWT calibration, token readout, five ELF epochs, guidance screening, frozen selection, and confirmation. Both guidance samplers use the retained implementation and search rule in `guidance-plan.json`. Per-model selections freeze before that model's confirmation without waiting for other allocations.
+
+For an interrupted allocation, inspect its authoritative EAI state and stage logs first. Only after it is terminal, use `--phase production --resume`. The launcher refuses a second live allocation and retains the original execution release. Training resumes from its identity-checked optimizer, schedule, cursor, counters, and per-rank RNG checkpoint.
+
+`submission.json` and `scheduler.json` account for allocations and all attempts. Stage timings are contained in those allocations and must not be added again. `groups-rank*.npy` stores compact per-update auxiliary records and eligibility counts for every source block; only the checkpoint's completed update range is authoritative.

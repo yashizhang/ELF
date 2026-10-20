@@ -1,0 +1,30 @@
+{
+  "cpu": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_conditional_sigreg.py tests/test_adaptation.py tests/test_elf_reproducibility.py tests/test_guidance_sweep.py tests/test_generation_audit.py",
+    "coverage": [
+      "Bernoulli corruption and original specials",
+      "shared reference and FP32 residual gradients",
+      "pinned Epps-Pulley loss and gradient equivalence",
+      "ordinary dropout and RNG replay",
+      "eight-rank group gradients with unequal CE counts",
+      "G2 component gradient coefficient",
+      "exact next-update CPU resume",
+      "raw encoder export/reload",
+      "diagnostic mode/RNG restoration",
+      "unchanged guidance selection rule",
+      "legacy C/D and ELF regressions"
+    ],
+    "output": "/home/toolkit/ELF/artifacts/conditional_sigreg/cpu-checks.txt",
+    "output_sha256": "761f0effb11e5e7b163a76c930f0fe768e23b4c365aa4c5ac3a76f036fb880ab",
+    "seconds": 21.81,
+    "status": "passed",
+    "test_count": 44
+  },
+  "gpu": {
+    "status": "pending"
+  },
+  "production": {
+    "not_completed_by_scaffolding": true,
+    "status": "pending"
+  }
+}

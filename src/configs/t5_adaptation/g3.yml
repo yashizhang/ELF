@@ -1,0 +1,11 @@
+base_config: src/configs/t5_adaptation/common.yml
+arm: G3
+objective: conditional_sigreg
+beta: 0.05
+aux_time_eps: 0.05
+aux_views: 32
+aux_scale: 2.0
+diagnostic_parents: 64
+diagnostic_views: 128
+diagnostic_slices: 512
+diagnostic_times: [0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99]
