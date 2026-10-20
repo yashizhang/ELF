@@ -268,3 +268,47 @@ def test_reused_guidance_rule_and_sampler_code_are_preserved():
     for key in ("confirmation", "entropy_neighborhood", "extrapolation", "refinement", "fixed", "samplers", "rng",
                 "ordinary_cfg", "screening_samples", "screening_sc_cfg", "screening_seed", "diagnostics"):
         assert current[key] == previous[key]
+
+
+def test_final_elf_audit_rejects_nonfinite_states_and_incomplete_recovery(tmp_path):
+    from conditional_sigreg.report import audit_elf_state
+    from t5_adaptation.common import file_hash
+
+    optimizer = {"state": {0: {"momentum_buffer": torch.ones(2), "step": 95090}},
+                 "param_groups": [{"lr": 0.001}]}
+    records = []
+    for rank in range(8):
+        path = tmp_path / f"optimizer_95090_rank{rank}_test.pt"
+        torch.save(optimizer, path)
+        records.append({"optimizer_file": path.name, "optimizer_sha256": file_hash(path)})
+    payload = {"step": 95090, "epoch": 5, "lr_scheduler": {"last_epoch": 95090, "_last_lr": [0.001]},
+               "grad_accum_buffers": {}, "params": {"weight": torch.ones(2)},
+               "ema_params1": {"weight": torch.full((2,), 0.9)}, "rank_rngs": records,
+               "rank_optimizer_files": [r["optimizer_file"] for r in records]}
+
+    def keep(path, digest):
+        assert file_hash(path) == digest
+
+    result = audit_elf_state(payload, tmp_path, keep)
+    assert result["all_model_ema_and_rank_optimizer_tensors_finite"]
+    assert result["model_state_hash"] != result["ema_state_hash"]
+    for key in ("params", "ema_params1"):
+        broken = copy.deepcopy(payload)
+        broken[key]["weight"][0] = float("nan")
+        with pytest.raises(AssertionError):
+            audit_elf_state(broken, tmp_path, keep)
+    for key, value in (("step", 95089), ("epoch", 4.9), ("rank_rngs", records[:-1])):
+        with pytest.raises(AssertionError):
+            audit_elf_state(payload | {key: value}, tmp_path, keep)
+    broken = copy.deepcopy(payload)
+    broken["lr_scheduler"]["last_epoch"] -= 1
+    with pytest.raises(AssertionError):
+        audit_elf_state(broken, tmp_path, keep)
+
+    # A matching file hash alone cannot certify finite optimizer contents.
+    optimizer["state"][0]["momentum_buffer"][0] = float("inf")
+    path = tmp_path / records[-1]["optimizer_file"]
+    torch.save(optimizer, path)
+    records[-1]["optimizer_sha256"] = file_hash(path)
+    with pytest.raises(AssertionError, match="momentum_buffer"):
+        audit_elf_state(payload, tmp_path, keep)

@@ -9,7 +9,7 @@ import torch
 from guidance_sweep.common import METRICS, SAMPLERS, SCALES, summarize
 from guidance_sweep.report import aggregate, audit_setting, csv_rows, flat_statistics
 from guidance_sweep.submit import LIVE, statuses
-from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_hash, read_json
+from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_hash, read_json, state_hash
 
 ARMS = ("G1", "G2", "G3")
 
@@ -91,6 +91,40 @@ def diagnostic_tables(root):
     return conditional, representation
 
 
+def audit_elf_state(payload, directory, keep):
+    """Validate the final model, EMA, schedule, and all rank optimizer shards."""
+    assert payload["step"] == 95090 and payload["epoch"] == 5
+    assert payload["lr_scheduler"]["last_epoch"] == 95090
+    assert np.isfinite(payload["lr_scheduler"]["_last_lr"]).all()
+    assert not payload["grad_accum_buffers"]
+    assert payload["params"] and set(payload["params"]) == set(payload["ema_params1"])
+    for key in ("params", "ema_params1"):
+        for name, value in payload[key].items():
+            assert torch.isfinite(value).all(), (key, name)
+    assert len(payload["rank_rngs"]) == 8
+    optimizer_names = [record["optimizer_file"] for record in payload["rank_rngs"]]
+    assert payload["rank_optimizer_files"] == optimizer_names and len(set(optimizer_names)) == 8
+    for rank, record in enumerate(payload["rank_rngs"]):
+        name = record["optimizer_file"]
+        assert Path(name).name == name and name.startswith(f"optimizer_95090_rank{rank}_")
+        path = Path(directory) / name
+        keep(path, record["optimizer_sha256"])
+        optimizer = torch.load(path, map_location="cpu", mmap=True, weights_only=False)
+        assert optimizer["state"]
+        assert [group["lr"] for group in optimizer["param_groups"]] == payload["lr_scheduler"]["_last_lr"]
+        for parameter, values in optimizer["state"].items():
+            for key, value in values.items():
+                if torch.is_tensor(value):
+                    assert torch.isfinite(value).all(), (rank, parameter, key)
+                elif isinstance(value, (int, float)):
+                    assert np.isfinite(value), (rank, parameter, key)
+        del optimizer
+    return {"model_state_hash": state_hash(payload["params"]),
+            "ema_state_hash": state_hash(payload["ema_params1"]),
+            "all_model_ema_and_rank_optimizer_tensors_finite": True,
+            "final_schedule_and_eight_optimizer_shards_verified": True}
+
+
 def audit_training(out):
     latest = read_json(out / "adaptation/latest.json")
     assert latest["final"] and not latest["identity"]["smoke"]
@@ -152,10 +186,9 @@ def audit_training(out):
     assert Path(spec["checkpoint"]) == out / "elf" / elf["final_checkpoint"] and spec["step"] == 95090
     keep(Path(spec["checkpoint"]), spec["checkpoint_sha256"])
     payload = torch.load(spec["checkpoint"], map_location="cpu", mmap=True, weights_only=False)
-    assert payload["step"] == 95090 and payload["epoch"] == 5 and len(payload["rank_rngs"]) == 8
     assert payload["experiment_identity"] == read_json(out / "elf_identity.json")
-    for record in payload["rank_rngs"]:
-        keep(out / "elf" / record["optimizer_file"], record["optimizer_sha256"])
+    elf_state = audit_elf_state(payload, out / "elf", keep)
+    assert elf_state["ema_state_hash"] == spec["ema_state_hash"]
     del payload
     probe = read_json(out / "readout.json")
     assert probe["status"] == "completed" and probe["identity"]["encoder_hash"] == export["content_hash"]
@@ -164,7 +197,8 @@ def audit_training(out):
                  "elf_identity.json", "elf/completed.json", "evaluation-inputs.json", "frozen-selection.json"):
         keep(out / name)
     return {"counters": counters, "normalization": {k: norm[k] for k in ("mean", "std", "content_hash")},
-            "readout": probe["metrics"], "elf": elf, "encoder_hash": export["state_hash"],
+            "readout": probe["metrics"], "elf": elf, "elf_state": elf_state,
+            "encoder_hash": export["state_hash"],
             "initial_full_t5_hash": read_json(out / "adaptation/initial_encoder.json")["full_t5_state_hash"],
             "initial_elf_hash": read_json(out / "elf/initialization.json")["initial_elf_state_hash"]}, files
 
