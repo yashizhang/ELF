@@ -83,12 +83,13 @@ def flat_statistics(rows):
     return output
 
 
-def audit_setting(path, inputs, selection):
+def audit_setting(path, inputs, selection, *, inputs_path="guidance_sweep/inputs.json",
+                  plan_path="guidance_sweep/plan.json"):
     row = read_json(path)
     arm, sampler, scale, seed = [row[k] for k in ("arm", "sampler", "sc_cfg", "seed")]
     assert row["cfg"] == 1 and row["evaluator_hash"] == inputs["evaluator"]["content_hash"]
-    assert row["identity"]["inputs_sha256"] == file_hash("guidance_sweep/inputs.json")
-    assert row["identity"]["plan_sha256"] == file_hash("guidance_sweep/plan.json")
+    assert row["identity"]["inputs_sha256"] == file_hash(inputs_path)
+    assert row["identity"]["plan_sha256"] == file_hash(plan_path)
     for name, digest in row["artifact_hashes"].items():
         assert file_hash(path.parent / name) == digest
     samples = read_rows(path.parent / "samples.jsonl")

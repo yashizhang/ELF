@@ -27,3 +27,11 @@ Production requires the exact grouped runtime to pass the disposable GPU check. 
 For an interrupted allocation, inspect its authoritative EAI state and stage logs first. Only after it is terminal, use `--phase production --resume`. The launcher refuses a second live allocation and retains the original execution release. Training resumes from its identity-checked optimizer, schedule, cursor, counters, and per-rank RNG checkpoint.
 
 `submission.json` and `scheduler.json` account for allocations and all attempts. Stage timings are contained in those allocations and must not be added again. `groups-rank*.npy` stores compact per-update auxiliary records and eligibility counts for every source block; only the checkpoint's completed update range is authoritative.
+
+After every workflow finishes, audit checkpoint contents, generated texts, scores, frozen selections, and paired RNG streams before producing the final report:
+
+```bash
+.venv/bin/python -m conditional_sigreg.report
+```
+
+This writes compact tables under `conditional_sigreg/results/` and the complete fixed qualitative samples and artifact inventory under `artifacts/conditional_sigreg/report/`. It refuses to label an incomplete workflow as complete.
