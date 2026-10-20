@@ -42,15 +42,21 @@ def separate_labels(fig, labels):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--directory", default="guidance_sweep/results")
-    directory = Path(parser.parse_args().directory)
+    parser.add_argument("--arms", default="C,D")
+    parser.add_argument("--title", default="ELF C/D guidance study")
+    args = parser.parse_args()
+    directory = Path(args.directory)
+    arms = args.arms.split(",")
     rows = json.loads((directory / "per_seed.json").read_text())
     aggregates = json.loads((directory / "aggregate.json").read_text())
-    colors = {"C": "#2265a8", "D": "#bd4437", "A_measured_local": "#27805c"}
+    colors = {"C": "#2265a8", "D": "#bd4437", "G1": "#2265a8", "G2": "#c06b17", "G3": "#8555a2",
+              "A_measured_local": "#27805c"}
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none"})
     for sampler, title in [("primary", "32 SDE steps · gamma 1.5"), ("secondary", "64 SDE steps · gamma 1.0")]:
-        fig, axes = plt.subplots(2, 2, figsize=(14, 10), sharex="col", sharey="row", gridspec_kw={"height_ratios": [3, 1.15]})
+        fig, axes = plt.subplots(2, len(arms), figsize=(7 * len(arms), 10), sharex="col", sharey="row",
+                                 squeeze=False, gridspec_kw={"height_ratios": [3, 1.15]})
         labels = []
-        for column, arm in enumerate(("C", "D")):
+        for column, arm in enumerate(arms):
             ax, diag = axes[0, column], axes[1, column]
             screening = [r for r in rows if r["arm"] == arm and r["sampler"] == sampler and r["stage"] != "confirmation"]
             confirmation = [r for r in aggregates if r["arm"] in (arm, "A_measured_local") and r["sampler"] == sampler and r["stage"] == "confirmation"]
@@ -113,7 +119,7 @@ def main():
                   Line2D([], [], marker="D", color="gray", linestyle="none", label="Confirmation mean ± sample SD (3 seeds)"),
                   Line2D([], [], marker="^", color="gray", markerfacecolor="none", linestyle="none", label="Outside trained SC range [.5, 5]"),
                   Line2D([], [], marker="s", color=colors["A_measured_local"], linestyle="none", label="Local A anchor, SC=3")]
-        fig.suptitle(f"ELF C/D guidance study · {title}", fontsize=16)
+        fig.suptitle(f"{args.title} · {title}", fontsize=16)
         fig.legend(handles=legend, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.5, .045))
         fig.text(.5, .015, "Labels are SC-CFG scales. All measured points retained. Frontier segments are visual summaries; interpolation was not sampled.\n"
                  "Shading: predefined entropy neighborhood [5.10, 5.20]. Error bars reflect inference variation only; one training seed per model.",

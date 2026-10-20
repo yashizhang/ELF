@@ -34,6 +34,7 @@ After every workflow finishes, audit checkpoint contents, generated texts, score
 
 ```bash
 .venv/bin/python -m conditional_sigreg.report
+artifacts/guidance_sweep_20261015/report-env/bin/python guidance_sweep/plot.py --directory conditional_sigreg/results --arms G1,G2,G3 --title "Conditional corruption SIGReg"
 ```
 
 This writes compact tables under `conditional_sigreg/results/` and the complete fixed qualitative samples and artifact inventory under `artifacts/conditional_sigreg/report/`. It refuses to label an incomplete workflow as complete.
