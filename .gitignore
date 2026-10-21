@@ -1,0 +1,4 @@
+artifacts/
+evaluation-release/
+__pycache__/
+*.pyc

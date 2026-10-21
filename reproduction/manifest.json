@@ -1,0 +1,86 @@
+{
+  "study": "Original frozen-T5 ELF-B reproduction",
+  "upstream_url": "https://github.com/lillian039/ELF",
+  "upstream_commit": "b29d8833609e9ab7f67cd9da39435ac5cea04837",
+  "evaluation_commit": "b1180bbc3d0a91e99f0ccf4ebba110931a5507d9",
+  "upstream_source_sha256": {
+    "requirements.txt": "08de5c7cccbc1f540b8d4f7b9c1cf5c7d06091b88cc0f8d6e6533bbbe85031b7",
+    "scripts/eval_ppl.py": "9e2b6b2ba2ecaf6db88c5b590e9d6e682c96b9fcfdb6cd631e61e8e9ef76bd59",
+    "scripts/launch.sh": "bb0347276ecbf011924fd97422769c77afd7df9a9ee85936b2fe31e7e63a8028",
+    "src/configs/config.py": "8e75cf477d8d20130b46485e920bde39b5ee6d7d50619a018137067fa18a91ca",
+    "src/configs/sampling_configs/cond_sampling_configs.yml": "1fac9f418b5603a1e5548ef9d7e7b1f3ee97d02b77633b2321a76d93ad95c022",
+    "src/configs/sampling_configs/uncond_sampling_configs.yml": "7cc9ac0f8f368c11878107d0eb9c3e9cf2c4de775bdfdf4b1ad9f92353217831",
+    "src/configs/training_configs/train_de-en_ELF-B.yml": "a14e4c54acc47e3407011d60bd0634eb252386970c0f27143871a5f56a23116c",
+    "src/configs/training_configs/train_owt_ELF-B.yml": "6bbe69ad55e5d890affe61d5b89ae03ff4087c8933cdc36832ffeaa5e16375b5",
+    "src/configs/training_configs/train_owt_ELF-L.yml": "6dd886b6a691b136e6be5f638e47224029e7583bc2bd56a43890d046ad01b492",
+    "src/configs/training_configs/train_owt_ELF-M.yml": "859cba8b013d935879b5c73dab2e726fa4eea933c6b2afbd8784d589c4e0a02a",
+    "src/configs/training_configs/train_xsum_ELF-B.yml": "8ee817a563626df6f98bb96b91df378d3c459cc002923a5b4a28b3b17bf41ca5",
+    "src/eval.py": "87fa17e7ffc521038aaacf18d3f423cff42d9e7a08bf755f0bf46561af96520d",
+    "src/generation.py": "e7da572e40c3d4e1bb1bb9d80d8a3936fc38fb5de1a3a5f14ba2e266a598c6f6",
+    "src/modules/layers.py": "e19bf62ef5b0e0d6c3dd3f4cda8186471e5ed3ca61edc8a41c10e62b629bf8e9",
+    "src/modules/model.py": "d82809ed0934a2d63e87919bdfb0dc3330fd43a0f2bccf1c986de60b3ff77f30",
+    "src/modules/t5_encoder.py": "03bd8edc00d407da30504b1719e117a41cdb794cb2d0cd0808684bcec5778e02",
+    "src/train.py": "e40b81aafcb0cca384465b5a9287e9d9d98bb33f9b239bd36ae2ad4a2f3e14e6",
+    "src/train_step.py": "644ba137c55e685ab8e9652865b6723b633658f67acc4ee84a6a8e65bf9dac9c",
+    "src/utils/checkpoint_utils.py": "7125d400825dac27dfb18b11dda6d3959b4946f2b67e3702ad7cd46a9450e700",
+    "src/utils/data_utils.py": "6f05a0828958bc1113609ff5d276d38755145fa04ee21d983b371cb28e66185e",
+    "src/utils/encoder_utils.py": "3f2d2ca7efe7e2269094187cb1e982468a3303c5c3e28b0fe6609d8919e327f2",
+    "src/utils/generation_utils.py": "1329ab5e8352cec3050c41933cdc755aaacb56005fd26205a403791e97efbfd2",
+    "src/utils/logging_utils.py": "94427e79649907c86cb9d8c274b377ded97b30048e45805c4784f082d4ca16c4",
+    "src/utils/metrics_utils.py": "a933a15d1c0ec7ed4c141af76fe93fced1d2f2e68f8e9280c1710304380c2a31",
+    "src/utils/muon_utils.py": "101adbf866dc38ce29c8d8168fd5995fd3b834367275e03682660f2179998b46",
+    "src/utils/sampling_utils.py": "bf54962af0b9bde8f8684bea38fd410881f75918179fbd5f0cef2f4b19d6d953",
+    "src/utils/train_utils.py": "2f77700b0021271142e96529f36205caf904feb97c82daf76e2d8782490e6a20"
+  },
+  "assets": {
+    "t5": {
+      "manifest": "/home/toolkit/ELF/artifacts/shared/t5/manifest.json",
+      "manifest_sha256": "26229f61c0166fc05010e8787b40a51457a593065ab5c8aa0b1aa73dfa2dbd20",
+      "source": {
+        "id": "google-t5/t5-small",
+        "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+      },
+      "content_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581"
+    },
+    "owt": {
+      "manifest": "/home/toolkit/ELF/artifacts/shared/owt_manifest.json",
+      "manifest_sha256": "114d25c6ca5d2811e8406d3b427feca1cca7266d12af0d435aeb7de68e03a643",
+      "source": {
+        "id": "embedded-language-flows/openwebtext-t5",
+        "revision": "0a8443e847ee6206e4737a6b9a93218347eabc08"
+      },
+      "content_hash": "172a5687c47edc730b0eaf29ba527c9ed9f55580dabebbde2eff19e80868c61e"
+    },
+    "evaluator": {
+      "manifest": "/home/toolkit/ELF/artifacts/shared/evaluator/manifest.json",
+      "manifest_sha256": "5b193f7bc68094e4090ea9ac15797682a8492ad23292705fa6e2a4df1701b2cb",
+      "source": {
+        "id": "openai-community/gpt2-large",
+        "revision": "32b71b12589c2f8d625668d2335a01cac3249519"
+      },
+      "content_hash": "d3c0fc4a59cb655ba9175cfedee8c2f0f0ec6780e84a6ef35dae2823e51f5150"
+    }
+  },
+  "training_signature": "2b7ffc208f40828525a8d72bd0e0d7bf727b911c408e0fe6f3922773d18c02da",
+  "training_seed": 42,
+  "epochs": 5,
+  "updates_per_epoch": 19017,
+  "total_updates": 95085,
+  "nominal_token_positions": 49851924480,
+  "account": "snow.research.er",
+  "resources": {
+    "gpus": 8,
+    "model": "H100",
+    "cpus": 64,
+    "ram_gb": 512
+  },
+  "comparison": "Final EMA, fixed SC=3, 32/64-step SDE, 1000 texts per inference seed 20/21/22 per sampler; compare to retained local released A. Published A is separate. No performance tuning or training-seed replication.",
+  "operational_changes": [
+    "Pin existing original T5, OWT and evaluator files",
+    "Save and restore every optimizer shard and RNG stream; atomic commit markers and fail-closed recovery",
+    "Separate data-worker initialization RNG from model-training RNG",
+    "Finite-state/frozen-encoder checks and progress receipts",
+    "Disable WandB and uploads; evaluate once after training in an independent process",
+    "Use four data-loader workers per rank"
+  ]
+}
