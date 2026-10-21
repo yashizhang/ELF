@@ -1,0 +1,205 @@
+{
+  "accounting": "Includes all run attempts; stage timing is nested within these allocations and is not added again. Queued time excluded.",
+  "allocated_gpu_hours": 605.3422222222223,
+  "jobs": [
+    {
+      "account": "snow.research.er",
+      "arm": "smoke",
+      "id": "04d0fec5-e215-428b-a7c8-2beaec564dbb",
+      "name": "elf_conditional_sigreg_smoke_20261020",
+      "phase": "smoke",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 0.23333333333333334,
+          "endedOn": "2026-10-20T02:42:25Z",
+          "exitCode": 1,
+          "id": "37d4e4cf-c9a5-4b58-be69-f6d7abd8bbcf",
+          "nodeName": "dgx-12",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:40:40Z",
+          "state": "FAILED",
+          "stateInfo": "Job main process exited with 1"
+        }
+      ],
+      "state": "FAILED"
+    },
+    {
+      "account": "snow.research.er",
+      "arm": "smoke",
+      "id": "bcf983bf-2b3a-479d-b30f-3d9f1e9ec868",
+      "name": "elf_conditional_sigreg_smoke_20261020_attempt2",
+      "phase": "smoke",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 0.5711111111111111,
+          "endedOn": "2026-10-20T02:49:07Z",
+          "exitCode": 1,
+          "id": "e3cdaa6d-074a-4a9a-be29-b022f7af59c1",
+          "nodeName": "dgx-12",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:44:50Z",
+          "state": "FAILED",
+          "stateInfo": "Job main process exited with 1"
+        }
+      ],
+      "state": "FAILED"
+    },
+    {
+      "account": "snow.research.er",
+      "arm": "smoke",
+      "id": "a7c3c4dd-3767-4dc8-9353-3fc3a802454e",
+      "name": "elf_conditional_sigreg_smoke_20261020_attempt3",
+      "phase": "smoke",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 0.4777777777777778,
+          "endedOn": "2026-10-20T02:53:59Z",
+          "exitCode": 0,
+          "id": "3fe5a6ee-1cb7-44e8-84cc-8b7756d04768",
+          "nodeName": "dgx-12",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:50:24Z",
+          "state": "SUCCEEDED",
+          "stateInfo": ""
+        }
+      ],
+      "state": "SUCCEEDED"
+    },
+    {
+      "account": "snow.research.er",
+      "arm": "G1",
+      "id": "23f034ed-0d1d-47e6-9ccd-7b3f251de6b7",
+      "name": "elf_conditional_sigreg_g1_20261020",
+      "phase": "production",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 202.3488888888889,
+          "endedOn": "2026-10-21T04:14:32Z",
+          "exitCode": 0,
+          "id": "5162b711-e20c-4ef7-9fd3-bc5a0f29ed68",
+          "nodeName": "dgx-12",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:56:55Z",
+          "state": "SUCCEEDED",
+          "stateInfo": ""
+        }
+      ],
+      "state": "SUCCEEDED"
+    },
+    {
+      "account": "snow.research.er",
+      "arm": "G2",
+      "id": "18fc8ad8-7895-451a-aa05-b96088a7efe7",
+      "name": "elf_conditional_sigreg_g2_20261020",
+      "phase": "production",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 201.61777777777777,
+          "endedOn": "2026-10-21T04:09:08Z",
+          "exitCode": 0,
+          "id": "df6afc32-9ed1-4393-8afb-edf5dba2c18e",
+          "nodeName": "dgx-13",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:57:00Z",
+          "state": "SUCCEEDED",
+          "stateInfo": ""
+        }
+      ],
+      "state": "SUCCEEDED"
+    },
+    {
+      "account": "snow.research.er",
+      "arm": "G3",
+      "id": "4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00",
+      "name": "elf_conditional_sigreg_g3_20261020",
+      "phase": "production",
+      "resources": {
+        "cpu": 64,
+        "cpuModel": "",
+        "gpu": 8,
+        "gpuCudaVersion": 0,
+        "gpuMem": 0,
+        "gpuModel": "H100",
+        "gpuTensorCores": false,
+        "inference": false,
+        "mem": 512,
+        "replicas": 0
+      },
+      "runs": [
+        {
+          "allocated_gpu_hours": 200.09333333333333,
+          "endedOn": "2026-10-21T03:57:38Z",
+          "exitCode": 0,
+          "id": "b69c1b0c-7cf2-44fc-b5b0-66ff845cc5c6",
+          "nodeName": "dgx-14",
+          "provisional": false,
+          "startedOn": "2026-10-20T02:56:56Z",
+          "state": "SUCCEEDED",
+          "stateInfo": ""
+        }
+      ],
+      "state": "SUCCEEDED"
+    }
+  ],
+  "observed_at_utc": "2026-10-21T16:27:40.794952+00:00"
+}

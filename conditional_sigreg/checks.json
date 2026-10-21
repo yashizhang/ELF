@@ -118,7 +118,7 @@
       "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/elf-postwarmup-throughput.json",
       "evidence_sha256": "b87cac63352e1833c49188756dc29871d672e5af2f0b348cdbc0f307f23db1b0",
       "measured_updates_per_arm": 400,
-      "scope": "Complete updates 9601–10000 after the 9509-update warmup; includes ordinary logging and excludes compilation and scheduled checkpoint writes. This is an early measurement window, not completion of the 95090-update ELF budget.",
+      "scope": "Complete updates 9601\u201310000 after the 9509-update warmup; includes ordinary logging and excludes compilation and scheduled checkpoint writes. This is an early measurement window, not completion of the 95090-update ELF budget.",
       "status": "passed",
       "updates_per_second": {
         "G1": 1.1540328064604617,
@@ -127,6 +127,45 @@
       }
     },
     "execution_commit": "bb421d8ac162ad85747c718c02246f6d0f3485e5",
+    "final_audits": {
+      "elf_recovery": {
+        "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/final-elf-recovery.json",
+        "evidence_sha256": "e1543cace95de61ee7909a261178f9d218fb227e4b85419cfefef03dc753cfa7",
+        "status": "passed"
+      },
+      "full_study": {
+        "evidence": "/home/toolkit/ELF/conditional_sigreg/results/audit.json",
+        "evidence_sha256": "b99e5961eac297ed22f3cc10f52cf46ce4ff8ac7ada570547f82b75fb107a885",
+        "status": "passed"
+      },
+      "guidance_protocol": {
+        "evidence": "/home/toolkit/ELF/artifacts/conditional_sigreg/report/final-guidance-protocol.json",
+        "evidence_sha256": "9061c7560b64ae8c4a6e4c0f26510723afb7a09a82d1cfac114c796f8c55e23b",
+        "status": "passed"
+      },
+      "requirements": {
+        "evidence": "/home/toolkit/ELF/conditional_sigreg/results/completion_audit.json",
+        "evidence_sha256": "4f583251515e24aa37b534b80f58aea7b4a851ff87ae09b0a07881644e8d92cf",
+        "status": "passed"
+      }
+    },
+    "final_summary": {
+      "adaptation_updates_per_setting": 38147,
+      "all_requested_texts_retained": true,
+      "allocated_H100_gpu_hours_all_attempts": 605.3422222222223,
+      "elf_updates_per_setting": 95090,
+      "empty_outputs": 0,
+      "fixed_qualitative_examples": 57,
+      "new_generated_texts": 69000,
+      "production_job_states": {
+        "G1": "SUCCEEDED",
+        "G2": "SUCCEEDED",
+        "G3": "SUCCEEDED"
+      },
+      "reused_A_texts": 6000,
+      "scoring_failures": 0
+    },
+    "final_verification_at_utc": "2026-10-21T16:41:56.564517+00:00",
     "initial_diagnostics": {
       "common_heldout_lengths": [
         569,
@@ -242,7 +281,7 @@
       "t_and_masks_match_G1_G2": true
     },
     "paired_streams_evidence_sha256": "b796fae2ffa835ec786bb9bff683fb9d9054216cf7eea49045adffda61a88e82",
-    "status": "All final 10B adaptation checkpoints and downstream handoffs verified; fresh five-epoch ELF training active; generation and final full-study audit remain incomplete."
+    "status": "passed: all three full adaptation and five-epoch ELF budgets, bounded guidance evaluations and final audits completed"
   },
   "trace_fix_cpu": {
     "count": 26,

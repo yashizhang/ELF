@@ -1,0 +1,12 @@
+{
+  "all_generation_counts_and_hashes_verified": true,
+  "all_training_budgets_complete": true,
+  "allocated_gpu_hours": 605.3422222222223,
+  "checked_at_utc": "2026-10-21T16:28:10.802143+00:00",
+  "paired_streams_match_local_A": true,
+  "readout_protocol_initialization_and_token_counts_match_original": true,
+  "shared_initial_T5_and_ELF_states": true,
+  "stage_times_not_added_to_allocations": true,
+  "statistics": "Mean, sample SD and SE of three seed-level metrics. GenPPL uses aggregate-token NLL within each seed.",
+  "status": "passed"
+}

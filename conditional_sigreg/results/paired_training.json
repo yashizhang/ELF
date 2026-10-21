@@ -1,0 +1,8 @@
+{
+  "G3_t_is_exact_affine_map_of_shared_u": true,
+  "final_rank_rngs_match_all_three": true,
+  "parent_groups": 305176,
+  "source_eligibility_parent_u_match_all_three": true,
+  "t_and_masks_match_G1_G2": true,
+  "updates": 38147
+}

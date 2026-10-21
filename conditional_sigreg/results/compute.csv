@@ -1,0 +1,7 @@
+arm,phase,job_id,account,gpus,id,state,nodeName,startedOn,endedOn,exitCode,stateInfo,allocated_gpu_hours,provisional
+smoke,smoke,04d0fec5-e215-428b-a7c8-2beaec564dbb,snow.research.er,8,37d4e4cf-c9a5-4b58-be69-f6d7abd8bbcf,FAILED,dgx-12,2026-10-20T02:40:40Z,2026-10-20T02:42:25Z,1,Job main process exited with 1,0.23333333333333334,False
+smoke,smoke,bcf983bf-2b3a-479d-b30f-3d9f1e9ec868,snow.research.er,8,e3cdaa6d-074a-4a9a-be29-b022f7af59c1,FAILED,dgx-12,2026-10-20T02:44:50Z,2026-10-20T02:49:07Z,1,Job main process exited with 1,0.5711111111111111,False
+smoke,smoke,a7c3c4dd-3767-4dc8-9353-3fc3a802454e,snow.research.er,8,3fe5a6ee-1cb7-44e8-84cc-8b7756d04768,SUCCEEDED,dgx-12,2026-10-20T02:50:24Z,2026-10-20T02:53:59Z,0,,0.4777777777777778,False
+G1,production,23f034ed-0d1d-47e6-9ccd-7b3f251de6b7,snow.research.er,8,5162b711-e20c-4ef7-9fd3-bc5a0f29ed68,SUCCEEDED,dgx-12,2026-10-20T02:56:55Z,2026-10-21T04:14:32Z,0,,202.3488888888889,False
+G2,production,18fc8ad8-7895-451a-aa05-b96088a7efe7,snow.research.er,8,df6afc32-9ed1-4393-8afb-edf5dba2c18e,SUCCEEDED,dgx-13,2026-10-20T02:57:00Z,2026-10-21T04:09:08Z,0,,201.61777777777777,False
+G3,production,4fcaf78a-562f-4ba6-82df-f8fa8dbd6a00,snow.research.er,8,b69c1b0c-7cf2-44fc-b5b0-66ff845cc5c6,SUCCEEDED,dgx-14,2026-10-20T02:56:56Z,2026-10-21T03:57:38Z,0,,200.09333333333333,False

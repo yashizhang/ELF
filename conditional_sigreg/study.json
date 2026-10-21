@@ -18,6 +18,7 @@
   "base_commit": "d2070e21e866ce6833ea02a8a891e5c3af8cc5a5",
   "base_worktree": "clean; no newer user changes at start",
   "branch": "conditional-sigreg",
+  "completed_at_utc": "2026-10-21T04:14:32Z",
   "configs": {
     "G1": {
       "activation_checkpointing": false,
@@ -213,6 +214,28 @@
     }
   },
   "execution_commits": "Per-allocation submission.json and release.json; production retains its release on resume.",
+  "final_results": {
+    "adaptation_updates_per_setting": 38147,
+    "allocated_H100_gpu_hours_all_attempts": 605.3422222222223,
+    "artifact_inventory": "artifacts/conditional_sigreg/report/artifact_inventory.json",
+    "artifact_manifest": "conditional_sigreg/results/artifacts.json",
+    "completion_audit": "conditional_sigreg/results/completion_audit.json",
+    "confirmed_G_operating_points": 17,
+    "elf_epochs_per_setting": 5,
+    "elf_updates_per_setting": 95090,
+    "generation_audit": "conditional_sigreg/results/audit.json",
+    "new_generated_texts": 69000,
+    "production_job_states": {
+      "G1": "SUCCEEDED",
+      "G2": "SUCCEEDED",
+      "G3": "SUCCEEDED"
+    },
+    "report": "conditional_sigreg/REPORT.md",
+    "reused_A_texts": 6000,
+    "scientific_outcome": "No confirmed G setting reached the predeclared entropy neighborhood. Every confirmed G point has lower entropy and more repeated4-grams than the sampler-matched local A anchor; lower GenPPL alone does not establish improved generation.",
+    "training_audit": "conditional_sigreg/results/training.json"
+  },
+  "final_verification_at_utc": "2026-10-21T16:41:56.564517+00:00",
   "guidance_bounded_refinements": "Retain the completed study rule exactly: at most two in-range scales only when adjacent screening points bracket 5.15, plus the existing 0/0.25 extrapolation trigger.",
   "guidance_plan": "conditional_sigreg/guidance-plan.json",
   "guidance_rule_source": "guidance_sweep/plan.json at d2070e21e866ce6833ea02a8a891e5c3af8cc5a5",
@@ -233,7 +256,7 @@
   },
   "shared_read_only": "/home/toolkit/ELF/artifacts/shared",
   "specification_sha256": "874289eb9500743f2762d2a7e88bdb5a86d02dc1dcdc1a736f960a1e1d73c28e",
-  "status": "All three 10B adaptation budgets, exports, OWT calibrations, and matched readouts complete and audited. Fresh matched ELF-B training active; 95090-update budgets and guidance evaluation remain incomplete.",
+  "status": "complete",
   "study": "Conditional corruption SIGReg for original T5-small to ELF-B",
   "training_trace": "adaptation/groups-rank{rank}.npy structured records: first example ID, all 64 eligible counts, selected parent ID, u/t, 32 mask counts, grouped loss, projected moments. Only records below checkpoint updates are committed; resume overwrites the same slots."
 }
