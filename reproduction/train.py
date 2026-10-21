@@ -13,11 +13,11 @@ from utils.train_utils import unwrap_model
 parser=argparse.ArgumentParser()
 parser.add_argument("--mode",choices=["smoke","replay","production"],required=True)
 args=parser.parse_args()
-out=OUTPUT/args.mode
+out=OUTPUT/(args.mode+"-v2" if args.mode!="production" else args.mode)
 out.mkdir(parents=True,exist_ok=True)
 cfg=load_config_from_yaml(str(ROOT/"reproduction/train.yml"))
 cfg.output_dir=str(out)
-if args.mode=="replay": cfg.resume=str(OUTPUT/"smoke/checkpoint_4")
+if args.mode=="replay": cfg.resume=str(OUTPUT/"smoke-v2/checkpoint_4")
 rank=int(os.environ["LOCAL_RANK"])
 torch.cuda.set_device(rank)
 assert torch.cuda.device_count()==8
@@ -86,6 +86,21 @@ def load(path,state):
         device=next(model.parameters()).device
         state.ema_params1={k:v.to(device) for k,v in payload["ema_params1"].items()}
         state.optimizer.load_state_dict(shard["optimizer"]);state.lr_scheduler.load_state_dict(shard["scheduler"])
+        def exact(x,y):
+            if isinstance(x,torch.Tensor):assert torch.equal(x.detach().cpu(),y.detach().cpu())
+            elif isinstance(x,dict):
+                assert x.keys()==y.keys()
+                for k in x:exact(x[k],y[k])
+            elif isinstance(x,(tuple,list)):
+                assert len(x)==len(y)
+                for a,b in zip(x,y):exact(a,b)
+            else:assert x==y
+        exact(model.state_dict(),payload["params"])
+        exact(state.ema_params1,payload["ema_params1"])
+        exact(state.optimizer.state_dict(),shard["optimizer"])
+        exact(state.lr_scheduler.state_dict(),shard["scheduler"])
+        write_json(out/f"restored-rank-{rank}.json",{"source":str(path),"step":payload["step"],
+            "parameters_exact":True,"ema_exact":True,"optimizer_exact":True,"scheduler_exact":True})
         state.step=payload["step"];state.epoch=payload["epoch"]
         deferred_rng=shard["rng"]
         last_log_step=state.step;last_log=time.time()

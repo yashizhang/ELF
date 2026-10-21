@@ -3,13 +3,15 @@ import argparse,fcntl,io,json,os,subprocess,tarfile,time
 from pathlib import Path
 import yaml
 from reproduction.common import ROOT,OUTPUT,digest,write_json,read_json
-a=argparse.ArgumentParser();a.add_argument("--submit",action="store_true");args=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument("--submit",action="store_true");a.add_argument("--attempt",type=int,default=1);args=a.parse_args()
 assert read_json(OUTPUT/"asset-audit.json")["status"]=="passed"
-account="snow.research.er";name="elf_reproduction_original_t5_20261021"
+account="snow.research.er";base_name="elf_reproduction_original_t5_20261021";name=base_name if args.attempt==1 else base_name+f"_attempt{args.attempt}"
 lock=open(OUTPUT/"submit.lock","w");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-raw=subprocess.check_output(["eai","job","ls","--account",account,"--name",name,"--state","all","--format","json"],text=True)
+raw=subprocess.check_output(["eai","job","ls","--account",account,"--name",base_name,"--state","all","--format","json"],text=True)
 jobs=[json.loads(l) for l in raw.splitlines() if l.strip().startswith("{")]
-jobs=[j for j in jobs if j["name"]==name]
+related=[j for j in jobs if j["name"]==base_name or j["name"].startswith(base_name+"_attempt")]
+assert not any(j["state"] in ["QUEUING","QUEUED","RUNNING","CANCELLING"] for j in related),"Existing live reproduction job; refuse duplicate"
+jobs=[j for j in related if j["name"]==name]
 if jobs:
     print(json.dumps({"existing":[{k:j[k] for k in ["id","name","state","account"]} for j in jobs],"submitted":False}))
     raise SystemExit(0)
@@ -45,5 +47,11 @@ else:
     assert job["account"]==account and job["resources"]["gpu"]==8
     receipt={k:job[k] for k in ["id","name","account","state","resources","created"]}
     receipt.update(commit=commit,release=str(release),spec_sha256=digest(OUTPUT/"job.yml"))
+    history=read_json(OUTPUT/"submission-history.json") if (OUTPUT/"submission-history.json").exists() else []
+    if (OUTPUT/"submission.json").exists():
+        prior=read_json(OUTPUT/"submission.json")
+        if not any(x["id"]==prior["id"] for x in history):history.append(prior)
+    if not any(x["id"]==receipt["id"] for x in history):history.append(receipt)
+    write_json(OUTPUT/"submission-history.json",history)
     write_json(OUTPUT/"submission.json",receipt)
     print(json.dumps(receipt))
