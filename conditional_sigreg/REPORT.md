@@ -1,6 +1,6 @@
 # Conditional corruption SIGReg: interim findings
 
-**Status, 2026-10-20:** all three adaptation budgets, raw encoder exports, OWT calibrations, and matched token readouts are complete and audited. The three fresh ELF-B runs are still training. Guidance screening, confirmation, generation comparisons, final allocation accounting, and the completion audit remain pending.
+**Status, 2026-10-21:** all three adaptation budgets, raw encoder exports, OWT calibrations, and matched token readouts are complete and audited. The three fresh ELF-B runs have completed four epochs and are training their final epoch. Guidance screening, confirmation, generation comparisons, final allocation accounting, and the completion audit remain pending.
 
 Each setting completed 38,147 updates: 19,531,264 source-example visits, 10,000,007,168 nominal positions, and 11,093,757,952 packed source positions. The auxiliary branch added 305,176 parent groups and 10,070,808 encoder rows per setting. The [final adaptation audit](../artifacts/conditional_sigreg/report/milestone-038147.json) verifies checkpoint hashes, counters, finite parameters and optimizer state, schedules, full recorded auxiliary traces, and matched random streams.
 
@@ -41,4 +41,15 @@ The exports reload exactly. The downstream OWT scalar standard deviations are 0.
 
 Generation conclusions await the full bounded guidance evaluation. The retained sampler-matched local A anchors and their provenance are in [local-a-reuse.json](local-a-reuse.json); published A is separate. A used 95,085 ELF updates and latent standard deviation 0.2, whereas these runs use the validated 95,090-update loader budget and their own OWT calibration. The A anchors do not define its full frontier. With Arm B omitted, A comparisons cannot isolate the regularizer from continued pretraining and other recipe differences. One training seed cannot establish training-seed robustness.
 
-The base is `d2070e21e866ce6833ea02a8a891e5c3af8cc5a5`; the immutable production execution release is `bb421d8ac162ad85747c718c02246f6d0f3485e5`. [study.json](study.json) records the three configurations, jobs, and identities; [README.md](README.md) gives the run and audit commands. Final reporting will add every screened and confirmed outcome, seed-level uncertainty, fixed qualitative examples, allocation totals, and the complete artifact inventory before this report is marked complete.
+The authored and modified files serve these purposes:
+
+| Files | Purpose |
+|---|---|
+| [grouped.py](../src/t5_adaptation/grouped.py), [G1](../src/configs/t5_adaptation/g1.yml)/[G2](../src/configs/t5_adaptation/g2.yml)/[G3](../src/configs/t5_adaptation/g3.yml) configs | Define the grouped conditional loss, explicit auxiliary random streams, and three full-T5 configurations. |
+| [train.py](../src/t5_adaptation/train.py), [grouped_diagnostics.py](../src/t5_adaptation/grouped_diagnostics.py), [export.py](../src/t5_adaptation/export.py) | Integrate the objective, exposure counters, auxiliary traces, resume state, common held-out diagnostics, and raw encoder exports. |
+| [prepare.py](prepare.py), [smoke.py](smoke.py), [smoke_pipeline.py](smoke_pipeline.py), [submit.py](submit.py), [pipeline.py](pipeline.py), [evaluation.py](evaluation.py) | Validate shared inputs; check the real training and resume path; run independent, idempotent eight-GPU `snow.research.er` workflows; freeze both sampler selections before confirmation. |
+| Guidance [run.py](../guidance_sweep/run.py), [report.py](../guidance_sweep/report.py), [plot.py](../guidance_sweep/plot.py) | Support the new arms and manifest paths while retaining the original C/D defaults, selection rule, samplers, and scorers. |
+| [report.py](report.py), [plot_diagnostics.py](plot_diagnostics.py), [test_conditional_sigreg.py](../tests/test_conditional_sigreg.py) | Audit budgets, identities, states, traces, and scores; produce tables, figures, and the artifact inventory; test loss math, dropout, DDP, resume, export, and final-checkpoint rejection cases. |
+| [GOAL.md](../GOAL.md), [SPEC.md](SPEC.md), [archived goal](history/GOAL-guidance-sweep-cd.md), [study manifests and documentation](.) | Retain the design, previous goal, source/weight/job identities, predeclared guidance rule, A-anchor provenance, check results, and run commands. |
+
+The base is `d2070e21e866ce6833ea02a8a891e5c3af8cc5a5`; the immutable production execution release is `bb421d8ac162ad85747c718c02246f6d0f3485e5`. Later commits add reporting and verification without changing the running workers. [study.json](study.json) records the three configurations, jobs, and identities; [README.md](README.md) gives the run and audit commands. Final reporting will add every screened and confirmed outcome, seed-level uncertainty, fixed qualitative examples, allocation totals, and the complete artifact inventory before this report is marked complete.
