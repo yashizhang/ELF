@@ -2,7 +2,7 @@ import hashlib, json, os, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "artifacts/reproduction"
+OUTPUT = Path("/home/toolkit/ELF-reproduction-20261021/artifacts/reproduction")
 SHARED = Path("/home/toolkit/ELF/artifacts/shared")
 UPSTREAM = "b29d8833609e9ab7f67cd9da39435ac5cea04837"
 STEPS = 95085

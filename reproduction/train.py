@@ -72,7 +72,7 @@ def save(state, output_dir, step, hf_repo_id=None):
     barrier();last_save=step
 
 def load(path,state):
-    global deferred_rng,trace
+    global deferred_rng,trace,last_log_step,last_log
     try:
         path=Path(path); meta=read_json(path.parent/"recovery"/path.name/"commit.json")
         assert meta["world"]==8 and meta["training_signature"]==training_signature
@@ -88,6 +88,7 @@ def load(path,state):
         state.optimizer.load_state_dict(shard["optimizer"]);state.lr_scheduler.load_state_dict(shard["scheduler"])
         state.step=payload["step"];state.epoch=payload["epoch"]
         deferred_rng=shard["rng"]
+        last_log_step=state.step;last_log=time.time()
         trace=[x for x in trace if x["step"]<=state.step]
         return state,state.step
     except Exception as e:

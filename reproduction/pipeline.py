@@ -98,7 +98,7 @@ try:
     for path,h in manifest["upstream_source_sha256"].items():assert digest(ROOT/path)==h,path
     write_json(OUTPUT/"runtime.json",{"torch":torch.__version__,"cuda":torch.version.cuda,
       "gpus":[torch.cuda.get_device_name(i) for i in range(8)],"account":os.environ["REPRO_ACCOUNT"],
-      "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"started":time.time()})
+      "source_commit":os.environ["REPRO_RELEASE"],"started":time.time()})
     if not (OUTPUT/"smoke-passed.json").exists():
         stage("smoke",distributed+["-m","reproduction.train","--mode","smoke"])
         stage("replay",distributed+["-m","reproduction.train","--mode","replay"])
