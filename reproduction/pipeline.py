@@ -1,4 +1,4 @@
-import fcntl, hashlib, json, os, shutil, subprocess, sys, time, traceback
+import fcntl, hashlib, json, math, os, shutil, subprocess, sys, time, traceback
 from pathlib import Path
 import numpy as np
 import torch
@@ -28,14 +28,21 @@ def verify_replay():
                 assert np.isclose(x[k],y[k],rtol=1e-5,atol=1e-6),(rank,k,x[k],y[k])
     a=torch.load(OUTPUT/"smoke-v2/checkpoint_8",map_location="cpu",mmap=True,weights_only=False)
     b=torch.load(OUTPUT/"replay-v2/checkpoint_8",map_location="cpu",mmap=True,weights_only=False)
-    maximum=0.
+    maximum=0.;model_relative={};optimizer_relative=[]
     for kind in ["params","ema_params1"]:
+        square_error=reference_norm=0.
         for k,x in a[kind].items():
             y=b[kind][k];torch.testing.assert_close(x,y,rtol=1e-5,atol=1e-6)
             maximum=max(maximum,float((x-y).abs().max()))
+            square_error+=float((x.double()-y.double()).square().sum())
+            reference_norm+=float(x.double().square().sum())
+        model_relative[kind]=math.sqrt(square_error/max(reference_norm,1e-30))
+        assert model_relative[kind]<1e-6,(kind,model_relative[kind])
+    opt_norms=[]
     def compare(x,y):
         if isinstance(x,torch.Tensor):
             torch.testing.assert_close(x,y,rtol=1e-3,atol=1e-5)
+            opt_norms.append((float((x.double()-y.double()).square().sum()),float(x.double().square().sum())))
         elif isinstance(x,dict):
             assert x.keys()==y.keys()
             for k in x:compare(x[k],y[k])
@@ -44,17 +51,21 @@ def verify_replay():
             for a,b in zip(x,y):compare(a,b)
         else:assert x==y
     for rank in range(8):
+        opt_norms.clear()
         x=torch.load(OUTPUT/f"smoke-v2/recovery/checkpoint_8/rank-{rank}.pt",map_location="cpu",weights_only=False)
         y=torch.load(OUTPUT/f"replay-v2/recovery/checkpoint_8/rank-{rank}.pt",map_location="cpu",weights_only=False)
         compare(x["optimizer"],y["optimizer"]);compare(x["scheduler"],y["scheduler"])
         restored=read_json(OUTPUT/f"replay-v2/restored-rank-{rank}.json")
         assert all(restored[k] for k in ["parameters_exact","ema_exact","optimizer_exact","scheduler_exact"])
+        relative=math.sqrt(sum(v[0] for v in opt_norms)/max(sum(v[1] for v in opt_norms),1e-30))
+        assert relative<1e-3,(rank,relative)
+        optimizer_relative.append(relative)
         del x,y
     initials=[read_json(OUTPUT/f"smoke-v2/initial-rank-{i}.json") for i in range(8)]
     assert len({x["model"] for x in initials})==1 and len({x["encoder"] for x in initials})==1
     write_json(OUTPUT/"smoke-passed.json",{"state":"passed","updates":8,"resumed_from":4,
         "all_rank_data_rng_match":True,"all_optimizer_shards_replay_match":True,"loss_rtol":1e-5,"loss_atol":1e-6,"parameter_rtol":1e-5,
-        "parameter_atol":1e-6,"optimizer_rtol":1e-3,"optimizer_atol":1e-5,"exact_state_after_load_all_ranks":True,"scope":"Exact restoration and RNG/data streams; bounded numerical replay, not bitwise GPU replay","max_parameter_abs_difference":maximum,"same_initialization_all_ranks":True})
+        "parameter_atol":1e-6,"optimizer_rtol":1e-3,"optimizer_atol":1e-5,"exact_state_after_load_all_ranks":True,"scope":"Exact restoration and RNG/data streams; bounded numerical replay, not bitwise GPU replay","max_parameter_abs_difference":maximum,"model_relative_l2":model_relative,"optimizer_relative_l2_by_rank":optimizer_relative,"model_relative_l2_limit":1e-6,"optimizer_relative_l2_limit":1e-3,"same_initialization_all_ranks":True})
 def prepare_eval():
     release=ROOT/"evaluation-release"
     sys.path.insert(0,str(release));sys.path.insert(0,str(release/"src"))
