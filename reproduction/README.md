@@ -15,3 +15,14 @@ All allocation requests must explicitly use --account snow.research.er. This run
 The first disposable smoke/replay matched all data and RNG streams but failed an overly strict per-element FP32 threshold. The complete diagnosis is retained at artifacts/reproduction/replay-diagnostic.json: maximum parameter discrepancy 2.3842e-7, model relative L2 difference 3.15e-8, EMA relative L2 8.23e-12, and per-rank optimizer relative L2 below 1.46e-4. This is consistent with BF16/compiled/distributed numerical variation; bitwise trajectory identity is not claimed.
 
 The second disposable smoke/replay additionally requires exact model, EMA, optimizer and scheduler restoration immediately after loading each rank's checkpoint. Continued replay requires exact data/RNG and integer metadata; loss rtol 1e-5/atol 1e-6; parameter rtol 1e-5/atol 1e-6; optimizer tensor rtol 1e-3/atol 1e-5. Both attempts and their compute remain in the receipts. No training hyperparameter, model, optimizer implementation, input data, seed, or production budget was changed.
+
+## Reporting finalization
+
+Execution snapshot c3713354305df23c0bbcfdc3aa76f0cc256ce14d contains a reporting-only mismatch: the evaluator exposes scoring_failures as an empty list, while its report function reads scoring_failure_count. This occurs after training and all six evaluations; the running snapshot and recipe remain unchanged. Its parent process already loaded the function, so changing source would not repair that process.
+
+After the job reaches a terminal state, the completion monitor runs the prepared CPU finalizer from this working repository:
+
+    cd /home/toolkit/ELF-reproduction-20261021
+    /home/toolkit/ELF/.venv-gpu/bin/python -m reproduction.finalize
+
+The finalizer refuses an active pipeline or any different failure. It requires completed training/evaluation, all eight finite/frozen-encoder checks, the passing recovery test, final checkpoint and optimizer-shard hashes, six exact sample inventories, scoring hashes and recomputed aggregates, and terminal scheduler receipts for every attempt. It repairs only the report, preserves the original failure and scheduler FAILED state, records all allocated GPU-hours including the first smoke attempt, and writes a separate final audit and completion receipt. It never launches, cancels, restarts, or changes a job.
