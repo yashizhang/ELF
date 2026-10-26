@@ -227,6 +227,8 @@
     63
   ],
   "guidance_plan_sha256": "36eb34b40030b16646acf5fd508d683c025973c3f98a34bde1e144ac60528409",
+  "heldout_infilling_source_length": 1023,
+  "heldout_length_basis": "Existing pinned C4 validation manifest; all 64 predetermined blocks retained across arms and milestones. Intact diagnostics separately cover 568/1023 source positions.",
   "heldout_sources_sha256": "163dc21e0a4c73a7be6073b23e5a5202637dd3dbd7813c6c53f7f65151fb1e8d",
   "infilling_diagnostic_seed": "55000 + id*100 + round(sigma*100)",
   "original_checkout_preserved": "/home/toolkit/ELF",

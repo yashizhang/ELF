@@ -77,7 +77,18 @@
     "status": "passed",
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
-  "production": "not_started",
+  "production": {
+    "initialization_audit": "/home/toolkit/ELF/artifacts/pa_fluency/initialization-audit.json",
+    "initialization_audit_sha256": "fcac9d8c1acdf8122c2211b7366389d25c1dc720421a33df7506bb0c53bb96e4",
+    "jobs": {
+      "PA-E2E": "e9cab029-c5d5-47b9-87f8-e53cfe1c082e",
+      "PA-R": "bb750417-656a-4ebd-9721-64b16aac7947",
+      "PA-SG": "5e3324e7-bd20-46c2-a4fa-ae2bdbc8f3ea"
+    },
+    "observed_utc": "2026-10-26T10:10:06.397607+00:00",
+    "release": "74d3d7e8d5b5d5e5fea20ef3bd86c76653e78367",
+    "state": "running"
+  },
   "real_teacher": {
     "path": "/home/toolkit/ELF/artifacts/pa_fluency/real-teacher-check.json",
     "sha256": "807911b36e4573984bf7a965a9afa1e2b774a40c84300b4d51b9d195f9166d91",

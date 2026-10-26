@@ -29,6 +29,8 @@ Each production allocation runs 38,147 adaptation updates, final export, OWT cal
 
 Initialization and 1B/3B/10B infilling diagnostics retain every selected held-out example. Intermediate exports are only for readouts; the final fixed-budget encoder feeds ELF. Training teacher and evaluation GPT-2 Large have distinct pinned weights; both remain frozen. PA-SG stops only the policy's latent interface and keeps T5's shared embeddings tied.
 
+Infilling diagnostics use the first 64 blocks from the retained validation manifest, whose source blocks have 1,023 positions. Adaptation uses 568-position source packing. Intact-text diagnostics cover both source lengths; the existing frozen readout uses its original 568-position protocol. The infilling source length is a diagnostic choice, not a training-setting change.
+
 After an interruption, inspect the recorded job's authoritative scheduler state and stage log. Only a terminal unsuccessful allocation can be replaced with `--resume`; never replace a live job. Production resume retains its original release and restores optimizer, scheduler, baseline, cursor, counters, and each rank's RNG state.
 
 `submission.json` and `scheduler.json` retain every allocation and attempt. Stage timings are contained within those allocations and must not be added again. Passing preflight or submitting jobs does not mean this study is complete; final results require all training and evaluation artifacts and their audits.
