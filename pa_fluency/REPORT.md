@@ -1,6 +1,6 @@
 # Native infilling fluency study interim report
 
-This study is incomplete. The audited evidence below covers initialization, 1B, and 3B adaptation positions as of 2026-10-26 11:08 UTC. Full 10B adaptation, fresh ELF training, and generation confirmation remain required. These interim results do not establish improved encoder transfer.
+This study is incomplete. As of 2026-10-26 11:45 UTC, PA-R has completed all 38,147 adaptation updates and its final checkpoint, encoder export, tokenizer preservation, OWT calibration, and fresh ELF initialization have passed their audits. Its ELF model is training; the two fluency arms are still adapting. The matched table below covers initialization through 3B in all arms. Full ELF training and generation confirmation remain required, and these interim results do not establish improved encoder transfer.
 
 The [registered specification](SPEC.md) compares three independent continuations of original T5-small, each with seed 42, the same C4 stream, and the same optimizer schedule. All retain native span reconstruction and add noisy reconstruction with coefficient 1, using one parent per rank per update. The global native batch is 512 across eight H100s. Noise is added in raw coordinates as `h + s0 * 0.1 * epsilon`, using the fixed original-T5 C4 scalar calibration and valid encoder positions, including sentinels. Ordinary student dropout remains 0.1 during training.
 

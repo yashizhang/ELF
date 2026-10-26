@@ -7,6 +7,7 @@ from transformers import AutoTokenizer
 
 from pa_fluency.audit import diagnostic
 from pa_fluency.report import paired
+import pa_fluency.report as reporting
 from pa_fluency.submit import verify_training_release
 from t5_adaptation.common import ROOT, atomic_json, read_json
 
@@ -59,3 +60,23 @@ def test_paired_summary_keeps_entropy_and_repetition_and_excludes_history():
     for r in result:
         for k in metrics:
             assert r[k]["mean"] == 1 and r[k]["sample_sd"] == r[k]["se"] == 0
+
+
+def test_readout_rejects_a_different_encoder_identity(monkeypatch):
+    root, shared = ROOT / "artifacts/pa_fluency", ROOT / "artifacts/shared"
+    final_readout = root / "PA-R/readout.json"
+    if not final_readout.exists():
+        pytest.skip("Requires the first completed adaptation/readout workflow")
+    audits = {arm: {step: read_json(path) for step in (3815, 11445, 38147)
+        if (path := root / "report" / f"{arm}-adaptation-{step:06d}.json").exists()}
+        for arm in ("PA-R", "PA-SG", "PA-E2E")}
+    rows = reporting.readout_rows(root, shared, audits, complete=True)
+    assert len([r for r in rows if r["arm"] == "PA-R"]) == 8
+    def wrong_encoder(path):
+        record = read_json(path)
+        if path == final_readout:
+            record["identity"]["encoder_hash"] = read_json(shared / "t5/manifest.json")["content_hash"]
+        return record
+    monkeypatch.setattr(reporting, "read_json", wrong_encoder)
+    with pytest.raises(AssertionError):
+        reporting.readout_rows(root, shared, audits)

@@ -78,6 +78,23 @@
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
   "production": {
+    "PA-R_handoff": {
+      "elf_initialization": {
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-elf-initialization-audit.json",
+        "sha256": "2dc99482859dd6fdfaf0fb4481902ac05b8f26cc0f4157d6cb6e1651d6a9f2f6",
+        "status": "passed"
+      },
+      "encoder_export": {
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-final-export.json",
+        "sha256": "8a136c7cf6fdd9926ed132c0cc6a327bb0cfe72e5a8fdaa8ef941aa49eead0ca",
+        "status": "passed"
+      },
+      "final_adaptation": {
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-038147.json",
+        "sha256": "8412e9bab142cf5b0bd538f9e7b530df34666e65034931a78fb1e51ac71b9543",
+        "status": "passed"
+      }
+    },
     "audited_milestones": {
       "PA-E2E": {
         "11445": {
@@ -93,6 +110,11 @@
         "11445": {
           "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-011445.json",
           "sha256": "08dae48a790a8fe3b5a0f7c0acb5142ed932fbf12cddd6dccfae9ec18fdcf46e"
+        },
+        "38147": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-038147.json",
+          "sha256": "8412e9bab142cf5b0bd538f9e7b530df34666e65034931a78fb1e51ac71b9543",
+          "status": "passed"
         },
         "3815": {
           "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-003815.json",
@@ -122,9 +144,17 @@
       "PA-R": "bb750417-656a-4ebd-9721-64b16aac7947",
       "PA-SG": "5e3324e7-bd20-46c2-a4fa-ae2bdbc8f3ea"
     },
-    "observed_utc": "2026-10-26T11:08:41.621168+00:00",
+    "observed_utc": "2026-10-26T11:44:37.494310+00:00",
     "release": "74d3d7e8d5b5d5e5fea20ef3bd86c76653e78367",
-    "state": "running"
+    "state": "PA-R ELF running; PA-SG and PA-E2E adaptation running"
+  },
+  "readout_provenance": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_report.py",
+    "log": "/home/toolkit/ELF/artifacts/pa_fluency/readout-audit-checks.log",
+    "log_sha256": "8fffa9ada947560515c42751ac5b45bbfa0997c1300412a6b1aecdf3c3c1623b",
+    "passed": 4,
+    "scope": "Real original/1B/3B/10B PA-R readout-to-encoder/checkpoint chains accepted; an original-encoder identity substituted for the final adapted encoder is rejected.",
+    "status": "passed"
   },
   "real_teacher": {
     "path": "/home/toolkit/ELF/artifacts/pa_fluency/real-teacher-check.json",

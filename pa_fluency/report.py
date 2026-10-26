@@ -11,7 +11,7 @@ from transformers import AutoTokenizer
 from guidance_sweep.common import METRICS, SAMPLERS, SCALES, mean_defined, select_confirmation, summarize
 from guidance_sweep.report import aggregate, audit_setting, csv_rows, flat_statistics
 from guidance_sweep.submit import LIVE, statuses
-from t5_adaptation.common import ROOT, atomic_json, file_hash, read_json
+from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_hash, read_json
 from t5_adaptation.data import PackedC4
 from .audit import ARMS, MILESTONES, adaptation, diagnostic, elf_final, shared_inputs
 from .fidelity import fixed_examples
@@ -82,7 +82,7 @@ def progress(root, scheduler):
     return result
 
 
-def readout_rows(root, shared):
+def readout_rows(root, shared, adaptation_audits, *, complete=False):
     rows = []
     original = read_json(shared / "original_probe.json")
     for arm in ARMS:
@@ -91,10 +91,22 @@ def readout_rows(root, shared):
             if not path.exists():
                 continue
             record = read_json(path)
+            encoder = shared / "t5" if step == 0 else root / arm / (
+                "encoder" if step == 38147 else f"readout_milestones/{step}/encoder")
+            manifest = read_json(encoder / "manifest.json")
+            assert record["identity"]["encoder_hash"] == manifest["content_hash"]
+            if step:
+                expected = adaptation_audits[arm][step]
+                assert manifest["state_hash"] == expected["encoder_state_hash"]
+                assert manifest["provenance"]["source_checkpoint_sha256"] == expected["sha256"]
+                assert manifest["provenance"]["diagnostic_only"] == (step != 38147)
+            if complete:
+                assert directory_manifest(encoder)["content_hash"] == manifest["content_hash"]
             assert record["status"] == "completed" and record["initial_readout_hash"] == original["initial_readout_hash"]
             assert {k: v for k, v in record["identity"].items() if k != "encoder_hash"} == {
                     k: v for k, v in original["identity"].items() if k != "encoder_hash"}
-            rows.extend({"arm": arm, "updates": step, "condition": name, **metrics, "source": str(path)}
+            rows.extend({"arm": arm, "updates": step, "condition": name, **metrics, "source": str(path),
+                         "source_sha256": file_hash(path), "encoder_export_hash": manifest["content_hash"]}
                         for name, metrics in record["metrics"].items())
     return rows
 
@@ -326,7 +338,7 @@ def main():
     gradients, gradient_counts = gradient_rows(root, checkpoint_rows)
     tables(destination, "gradient_components", gradients)
     tables(destination, "diagnostic_counts", extra_counts + gradient_counts)
-    readouts = readout_rows(root, shared)
+    readouts = readout_rows(root, shared, available_audits, complete=args.complete)
     tables(destination, "readout", readouts)
     if not args.complete:
         print({"state": "incomplete", "live_jobs": [j for j in live["jobs"] if j["state"] in LIVE],

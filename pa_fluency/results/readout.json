@@ -2,8 +2,10 @@
   {
     "arm": "PA-R",
     "condition": "clean",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.7952880859375,
     "token_ce": 2.0647381246089935,
     "updates": 0
@@ -11,17 +13,87 @@
   {
     "arm": "PA-R",
     "condition": "noise_0.1",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.79595947265625,
     "token_ce": 2.066250851377845,
     "updates": 0
   },
   {
+    "arm": "PA-R",
+    "condition": "clean",
+    "encoder_export_hash": "9ff51613c9a9757d9cbe05c3307cc951e41eae032f20ea52c26644baabfe0ddd",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout_milestones/3815/readout.json",
+    "source_sha256": "8c3f6a88391a08374bb359eb04051d314851f6e186bcce96fbd53cbdbf5deb62",
+    "token_accuracy": 0.78912353515625,
+    "token_ce": 2.152690092101693,
+    "updates": 3815
+  },
+  {
+    "arm": "PA-R",
+    "condition": "noise_0.1",
+    "encoder_export_hash": "9ff51613c9a9757d9cbe05c3307cc951e41eae032f20ea52c26644baabfe0ddd",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout_milestones/3815/readout.json",
+    "source_sha256": "8c3f6a88391a08374bb359eb04051d314851f6e186bcce96fbd53cbdbf5deb62",
+    "token_accuracy": 0.7894287109375,
+    "token_ce": 2.1545781437307596,
+    "updates": 3815
+  },
+  {
+    "arm": "PA-R",
+    "condition": "clean",
+    "encoder_export_hash": "c4850f331f8d080f2e2b727afc3577e2983498698849c4f7fe3bfc6e0add4e3c",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout_milestones/11445/readout.json",
+    "source_sha256": "3e7be8ead5cdc3a06653b1ea49c6f8067870a0c05b8f450567bcd7202b27ef51",
+    "token_accuracy": 0.794189453125,
+    "token_ce": 2.1062267255038023,
+    "updates": 11445
+  },
+  {
+    "arm": "PA-R",
+    "condition": "noise_0.1",
+    "encoder_export_hash": "c4850f331f8d080f2e2b727afc3577e2983498698849c4f7fe3bfc6e0add4e3c",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout_milestones/11445/readout.json",
+    "source_sha256": "3e7be8ead5cdc3a06653b1ea49c6f8067870a0c05b8f450567bcd7202b27ef51",
+    "token_accuracy": 0.79437255859375,
+    "token_ce": 2.1078532077372074,
+    "updates": 11445
+  },
+  {
+    "arm": "PA-R",
+    "condition": "clean",
+    "encoder_export_hash": "5bc72c51499a2a8286a43b8e2f434c0274d9d388b8847323347ee0dacb1098a3",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout.json",
+    "source_sha256": "80a2418ede26c8acdfe5d3c03f3ab618ffc196921efd6634b32d081b5ab7dbd4",
+    "token_accuracy": 0.7933349609375,
+    "token_ce": 2.1002822555601597,
+    "updates": 38147
+  },
+  {
+    "arm": "PA-R",
+    "condition": "noise_0.1",
+    "encoder_export_hash": "5bc72c51499a2a8286a43b8e2f434c0274d9d388b8847323347ee0dacb1098a3",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/readout.json",
+    "source_sha256": "80a2418ede26c8acdfe5d3c03f3ab618ffc196921efd6634b32d081b5ab7dbd4",
+    "token_accuracy": 0.79296875,
+    "token_ce": 2.10206151381135,
+    "updates": 38147
+  },
+  {
     "arm": "PA-SG",
     "condition": "clean",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.7952880859375,
     "token_ce": 2.0647381246089935,
     "updates": 0
@@ -29,8 +101,10 @@
   {
     "arm": "PA-SG",
     "condition": "noise_0.1",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.79595947265625,
     "token_ce": 2.066250851377845,
     "updates": 0
@@ -38,8 +112,10 @@
   {
     "arm": "PA-E2E",
     "condition": "clean",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.7952880859375,
     "token_ce": 2.0647381246089935,
     "updates": 0
@@ -47,8 +123,10 @@
   {
     "arm": "PA-E2E",
     "condition": "noise_0.1",
+    "encoder_export_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
     "scored_tokens": 16384,
     "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "source_sha256": "4e1791e440c7e81a6d304aff9c83f72e3c33cf8e8c5464564721b5a086a0595d",
     "token_accuracy": 0.79595947265625,
     "token_ce": 2.066250851377845,
     "updates": 0

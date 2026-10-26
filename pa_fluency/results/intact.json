@@ -72,6 +72,30 @@
     "updates": 11445
   },
   {
+    "arm": "PA-R",
+    "effective_rank": 269.17115489105754,
+    "finite_fraction": 1.0,
+    "length": "1024",
+    "normalized_std": 1.0484663141276878,
+    "raw_mean": -0.002015181401837408,
+    "raw_rms": 0.1815715484817682,
+    "raw_std": 0.1815603653388726,
+    "sampled_states": 2048,
+    "updates": 38147
+  },
+  {
+    "arm": "PA-R",
+    "effective_rank": 272.9510877157486,
+    "finite_fraction": 1.0,
+    "length": "569",
+    "normalized_std": 1.047216290402416,
+    "raw_mean": -0.0022312035475877978,
+    "raw_rms": 0.18135762729215277,
+    "raw_std": 0.18134390176614285,
+    "sampled_states": 2048,
+    "updates": 38147
+  },
+  {
     "arm": "PA-SG",
     "effective_rank": 271.26699953784964,
     "finite_fraction": 1.0,
