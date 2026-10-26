@@ -47,7 +47,7 @@ def main():
             for relative, digest in smoke["implementation"].items():
                 assert file_hash(ROOT / relative) == digest, f"Retest changed runtime: {relative}"
         for arm in (["smoke"] if args.phase == "smoke" else ["PA-R", "PA-SG", "PA-E2E"]):
-            base_name = f"elf_pa_fluency_{arm.lower()}_20261026"
+            base_name = f"elf_pa_fluency_{arm.lower().replace('-', '_')}_20261026"
             if args.phase == "confirmation":
                 base_name += "_confirmation"
             existing = [j for j in query(["ls", "--account", ACCOUNT, "--name", base_name, "--state", "all"])
