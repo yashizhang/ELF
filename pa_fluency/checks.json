@@ -79,6 +79,12 @@
   },
   "production": {
     "PA-R_handoff": {
+      "early_elf_recovery": {
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-elf-checkpoint-500-audit.json",
+        "scope": "Saved recovery state at step 500; final budget remains 95090.",
+        "sha256": "c1b833f36d4f4ec20850cba822f10a6d4836a75b87d6e2ccc8839a58af652fdf",
+        "status": "passed"
+      },
       "elf_initialization": {
         "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-elf-initialization-audit.json",
         "sha256": "2dc99482859dd6fdfaf0fb4481902ac05b8f26cc0f4157d6cb6e1651d6a9f2f6",
