@@ -77,6 +77,13 @@
     "status": "passed",
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
+  "elf_handoff": {
+    "final_training_complete": false,
+    "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/elf-handoff-audit-20261026.json",
+    "same_fresh_initialization": true,
+    "sha256": "cb3d83c6f0de1d82412cba78b54c441fdcf23c04f804c14414b2da67453d89d8",
+    "status": "passed"
+  },
   "final_adaptation": {
     "audits": {
       "PA-E2E": {
