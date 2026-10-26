@@ -120,6 +120,30 @@
     "updates": 3815
   },
   {
+    "arm": "PA-SG",
+    "effective_rank": 269.48130511576085,
+    "finite_fraction": 1.0,
+    "length": "1024",
+    "normalized_std": 1.0173779131934915,
+    "raw_mean": -0.002181584743441289,
+    "raw_rms": 0.17619036913116737,
+    "raw_std": 0.17617686244959774,
+    "sampled_states": 2048,
+    "updates": 11445
+  },
+  {
+    "arm": "PA-SG",
+    "effective_rank": 273.1482480730706,
+    "finite_fraction": 1.0,
+    "length": "569",
+    "normalized_std": 1.0162452987752162,
+    "raw_mean": -0.0023989411205657214,
+    "raw_rms": 0.17599708059237662,
+    "raw_std": 0.1759807303614218,
+    "sampled_states": 2048,
+    "updates": 11445
+  },
+  {
     "arm": "PA-E2E",
     "effective_rank": 271.26699953784964,
     "finite_fraction": 1.0,
@@ -166,5 +190,29 @@
     "raw_std": 0.17407808893058058,
     "sampled_states": 2048,
     "updates": 3815
+  },
+  {
+    "arm": "PA-E2E",
+    "effective_rank": 269.20110737623287,
+    "finite_fraction": 1.0,
+    "length": "1024",
+    "normalized_std": 1.0187534307508965,
+    "raw_mean": -0.0019901805078127695,
+    "raw_rms": 0.17642628297875948,
+    "raw_std": 0.176415057484466,
+    "sampled_states": 2048,
+    "updates": 11445
+  },
+  {
+    "arm": "PA-E2E",
+    "effective_rank": 272.3156297289453,
+    "finite_fraction": 1.0,
+    "length": "569",
+    "normalized_std": 1.0170309884051851,
+    "raw_mean": -0.0022168168974839404,
+    "raw_rms": 0.1761307375308034,
+    "raw_std": 0.17611678632653874,
+    "sampled_states": 2048,
+    "updates": 11445
   }
 ]

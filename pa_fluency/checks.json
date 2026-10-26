@@ -78,6 +78,43 @@
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
   "production": {
+    "audited_milestones": {
+      "PA-E2E": {
+        "11445": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-E2E-adaptation-011445.json",
+          "sha256": "f299c453de29195af75e144ade0a67aebc387df947adccaf4d268c293e6ec716"
+        },
+        "3815": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-E2E-adaptation-003815.json",
+          "sha256": "840d7a370cf18ca2c2a4b3884f2ee5377ec898314e446b914acbabdc8dfe2811"
+        }
+      },
+      "PA-R": {
+        "11445": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-011445.json",
+          "sha256": "08dae48a790a8fe3b5a0f7c0acb5142ed932fbf12cddd6dccfae9ec18fdcf46e"
+        },
+        "3815": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-003815.json",
+          "sha256": "0ea623c482ad73b305305002d9d056b0f39746a6efca52e13b08158fcf058375"
+        }
+      },
+      "PA-SG": {
+        "11445": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-SG-adaptation-011445.json",
+          "sha256": "6c500633db8da601a4775ffefc1e3e70ba248392cdc01e706e913fa6977f81d9"
+        },
+        "3815": {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-SG-adaptation-003815.json",
+          "sha256": "6ff23f4134dd714c30018dbf56419aa115666be1e64aa81d8bc0d6f4bf690a24"
+        }
+      }
+    },
+    "gradient_route_audit": {
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/gradient-audit-20261026T1106.json",
+      "sha256": "04c740dd050357d33e451835feff2f739c36792e9aac3800c72f49894d793902",
+      "status": "passed"
+    },
     "initialization_audit": "/home/toolkit/ELF/artifacts/pa_fluency/initialization-audit.json",
     "initialization_audit_sha256": "fcac9d8c1acdf8122c2211b7366389d25c1dc720421a33df7506bb0c53bb96e4",
     "jobs": {
@@ -85,7 +122,7 @@
       "PA-R": "bb750417-656a-4ebd-9721-64b16aac7947",
       "PA-SG": "5e3324e7-bd20-46c2-a4fa-ae2bdbc8f3ea"
     },
-    "observed_utc": "2026-10-26T10:10:06.397607+00:00",
+    "observed_utc": "2026-10-26T11:08:41.621168+00:00",
     "release": "74d3d7e8d5b5d5e5fea20ef3bd86c76653e78367",
     "state": "running"
   },
