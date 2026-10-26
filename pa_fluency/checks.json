@@ -1,0 +1,15 @@
+{
+  "cpu": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_fluency.py tests/test_adaptation.py tests/test_guidance_sweep.py tests/test_elf_reproducibility.py tests/test_generation_audit.py",
+    "log": "/home/toolkit/ELF/artifacts/pa_fluency/cpu-checks.log",
+    "log_sha256": "b6ffd95a20b7c8d0715962cda86fe0caffe2dcfe89482ac0edf1257f3f7f9b82",
+    "passed": 43,
+    "status": "passed"
+  },
+  "eight_gpu_pilot": "pending",
+  "production": "not_started",
+  "shared_inputs": {
+    "manifest": "/home/toolkit/ELF/artifacts/pa_fluency/shared-audit.json",
+    "status": "passed"
+  }
+}

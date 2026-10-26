@@ -73,7 +73,7 @@ def corrupt_source(source, tokenizer, rng, noise_density=0.15, mean_span=3.0):
     mask = protected_mask(ordinary, rng, noise_density, mean_span)
     sentinel_ids = [tokenizer.convert_tokens_to_ids(f"<extra_id_{i}>") for i in range(100)]
     clean = np.r_[source, tokenizer.eos_token_id]
-    corrupt, labels, pairs, span_lengths = [], [], [], []
+    corrupt, labels, pairs, span_lengths, span_map = [], [], [], [], []
     i = 0
     while i < len(source):
         if mask[i]:
@@ -84,6 +84,7 @@ def corrupt_source(source, tokenizer, rng, noise_density=0.15, mean_span=3.0):
                 raise ValueError("More noise spans than original T5 sentinels")
             sentinel = sentinel_ids[len(span_lengths)]
             corrupt.append(sentinel)
+            span_map.extend((len(labels) + 1 + j - i, j) for j in range(i, end))
             labels.extend([sentinel, *source[i:end].tolist()])
             span_lengths.append(end - i)
             i = end
@@ -96,7 +97,8 @@ def corrupt_source(source, tokenizer, rng, noise_density=0.15, mean_span=3.0):
     labels.append(tokenizer.eos_token_id)
     return {"clean": clean, "corrupt": np.asarray(corrupt), "labels": np.asarray(labels),
             "pairs": pairs, "noise_tokens": int(mask.sum()), "eligible_tokens": int(ordinary.sum()),
-            "source_tokens": len(source), "span_count": len(span_lengths), "span_lengths": span_lengths}
+            "source_tokens": len(source), "span_count": len(span_lengths), "span_lengths": span_lengths,
+            "span_map": span_map}
 
 
 def sample_positions(sequences, example_ids, tokenizer, seed, stream, total):
@@ -126,6 +128,7 @@ class SpanCollator:
     samples_per_rank: int = 256
     noise_density: float = 0.15
     mean_span: float = 3.0
+    retain_span_map: bool = False
 
     def __call__(self, examples):
         ids = [int(e["id"]) for e in examples]
@@ -143,6 +146,13 @@ class SpanCollator:
                 attention[i, :n] = 1
             batch[view] = values
             batch[view + "_mask"] = attention
+        if self.retain_span_map:
+            batch["source"] = batch["clean"][:, :-1].clone()
+            batch["source_lengths"] = torch.tensor([r["source_tokens"] for r in rows])
+            batch["target_to_source"] = torch.full_like(batch["labels"], -1)
+            for b, row in enumerate(rows):
+                for target_position, source_position in row["span_map"]:
+                    batch["target_to_source"][b, target_position] = source_position
         pairs = [(b, c, k) for b, r in enumerate(rows) for c, k in r["pairs"]]
         batch["pairs"] = torch.tensor(pairs, dtype=torch.long).reshape(-1, 3)
         for view in ("clean", "corrupt"):

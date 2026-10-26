@@ -14,7 +14,7 @@ from .objectives import AdaptationObjective, dropout_disabled
 
 
 def export_encoder(objective, tokenizer, destination):
-    if objective.arm == "C":
+    if isinstance(objective.model, T5ForConditionalGeneration):
         config = copy.deepcopy(objective.model.config)
         exported = T5EncoderModel(config)
         exported.shared.load_state_dict(objective.model.shared.state_dict())

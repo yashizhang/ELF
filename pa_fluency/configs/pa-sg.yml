@@ -1,0 +1,4 @@
+base_config: pa_fluency/configs/common.yml
+arm: PA-SG
+fluency_lambda: 0.05
+stop_latent: true
