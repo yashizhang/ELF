@@ -10,6 +10,11 @@ from guidance_sweep.submit import ACCOUNT, LIVE, query, snapshot, statuses
 from t5_adaptation.common import ROOT, append_json, atomic_json, file_hash, preparation_lock, read_json
 
 
+def verify_training_release(release, smoke):
+    for relative, digest in smoke["implementation"].items():
+        assert file_hash(release / relative) == digest, f"Retest changed runtime: {relative}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--phase", choices=["smoke", "production", "confirmation"], default="smoke")
@@ -43,9 +48,6 @@ def main():
             smoke = read_json(root / "smoke/report.json")
             assert smoke["status"] == "passed" and set(smoke["arms"]) == {"PA-R", "PA-SG", "PA-E2E"}
             assert len({a["initial_full_t5_hash"] for a in smoke["arms"].values()}) == 1
-            # Production must execute precisely the tested training path.
-            for relative, digest in smoke["implementation"].items():
-                assert file_hash(ROOT / relative) == digest, f"Retest changed runtime: {relative}"
         for arm in (["smoke"] if args.phase == "smoke" else ["PA-R", "PA-SG", "PA-E2E"]):
             base_name = f"elf_pa_fluency_{arm.lower().replace('-', '_')}_20261026"
             if args.phase == "confirmation":
@@ -67,12 +69,17 @@ def main():
             if existing and not args.resume:
                 raise ValueError("Inspect terminal attempt, then explicitly use --resume")
             prior = [r for r in manifest["jobs"] if r["arm"] == arm and r["phase"] == args.phase and "commit" in r]
+            assert not existing or arm == "smoke" or prior, "Cannot resolve the recovered job's original release"
             attempt = max([1 if j["name"] == base_name else int(j["name"].split("_attempt")[-1])
                            for j in existing], default=0) + 1
             name = base_name if attempt == 1 else f"{base_name}_attempt{attempt}"
             # Production recovery retains the original execution release. A
             # failed disposable smoke may test a corrected implementation.
             commit, release = snapshot(ROOT, root, prior[-1]["commit"] if existing and arm != "smoke" else None)
+            if args.phase == "production":
+                # Check the code that will actually execute. A recovery uses
+                # its immutable original release, even after reporting edits.
+                verify_training_release(release, smoke)
             command = ["eai", "job", "new", "--account", ACCOUNT, "--restartable", "--name", name,
                        "--image", cluster["image"], "--cpu", "64", "--mem", "512", "--gpu", "8",
                        "--gpu-model-filter", "H100", "--max-run-time", "0", "--data", cluster["data"], "--workdir", str(release)]

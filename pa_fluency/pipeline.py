@@ -10,10 +10,13 @@ from t5_adaptation.pipeline import make_elf_config, require_json, run_stage
 from .evaluation import prepare, freeze_all
 
 
-def confirm(arm, root, distributed):
+def confirm(arm, shared, root, distributed):
     out = root / arm
     assert (root / "all-frozen-selections.json").exists()
     freeze_all(root)  # Verify retained hashes; never select after confirmation.
+    run_stage("native_infilling", distributed + ["-m", "pa_fluency.checkpoint_diagnostics", "--arm", arm,
+              "--shared", str(shared), "--root", str(root)], out,
+              lambda: require_json(out / "native568/completed.json", "state", "completed"))
     evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),
         "--inputs", str(out / "evaluation-inputs.json"), "--plan", str(ROOT / "pa_fluency/guidance-plan.json"),
         "--selection", str(out / "frozen-selection.json"), "--phase", "confirmation"]
@@ -43,7 +46,7 @@ def main():
     with preparation_lock(out / "pipeline.lock"):
         atomic_json(out / "runtime.json", runtime_info())
         if args.phase == "confirmation":
-            confirm(arm, root, distributed)
+            confirm(arm, shared, root, distributed)
             return
         adaptation = out / "adaptation"
         run_stage("adaptation", distributed + ["-m", "pa_fluency.train", "--config",

@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "PA-R",
+    "condition": "clean",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.7952880859375,
+    "token_ce": 2.0647381246089935,
+    "updates": 0
+  },
+  {
+    "arm": "PA-R",
+    "condition": "noise_0.1",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.79595947265625,
+    "token_ce": 2.066250851377845,
+    "updates": 0
+  },
+  {
+    "arm": "PA-SG",
+    "condition": "clean",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.7952880859375,
+    "token_ce": 2.0647381246089935,
+    "updates": 0
+  },
+  {
+    "arm": "PA-SG",
+    "condition": "noise_0.1",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.79595947265625,
+    "token_ce": 2.066250851377845,
+    "updates": 0
+  },
+  {
+    "arm": "PA-E2E",
+    "condition": "clean",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.7952880859375,
+    "token_ce": 2.0647381246089935,
+    "updates": 0
+  },
+  {
+    "arm": "PA-E2E",
+    "condition": "noise_0.1",
+    "scored_tokens": 16384,
+    "source": "/home/toolkit/ELF/artifacts/shared/original_probe.json",
+    "token_accuracy": 0.79595947265625,
+    "token_ce": 2.066250851377845,
+    "updates": 0
+  }
+]

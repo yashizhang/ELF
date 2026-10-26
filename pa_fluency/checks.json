@@ -94,6 +94,21 @@
     "sha256": "807911b36e4573984bf7a965a9afa1e2b774a40c84300b4d51b9d195f9166d91",
     "status": "passed"
   },
+  "reporting": {
+    "checks": [
+      "Retained real diagnostic accepted and altered completion rejected",
+      "Production recovery validates its original immutable release",
+      "Treatment/control paired summary retains entropy and repetition",
+      "Actual saved 3B checkpoint contents audited",
+      "Retained 1000-sample guidance result aggregates verified"
+    ],
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_report.py tests/test_pa_fluency.py tests/test_adaptation.py tests/test_guidance_sweep.py tests/test_elf_reproducibility.py tests/test_generation_audit.py",
+    "log": "/home/toolkit/ELF/artifacts/pa_fluency/report-checks.log",
+    "log_sha256": "9fe38674613cd50e0834b659b78fe2eb6c0e61506d56e8e708e6775b70b3f498",
+    "passed": 46,
+    "pending": "Full native568 GPU diagnostic execution and final artifact audit require completed production workflows.",
+    "status": "passed"
+  },
   "shared_inputs": {
     "manifest": "/home/toolkit/ELF/artifacts/pa_fluency/shared-audit.json",
     "status": "passed"

@@ -1,0 +1,7 @@
+arm,updates,condition,scored_tokens,token_accuracy,token_ce,source
+PA-R,0,clean,16384,0.7952880859375,2.0647381246089935,/home/toolkit/ELF/artifacts/shared/original_probe.json
+PA-R,0,noise_0.1,16384,0.79595947265625,2.066250851377845,/home/toolkit/ELF/artifacts/shared/original_probe.json
+PA-SG,0,clean,16384,0.7952880859375,2.0647381246089935,/home/toolkit/ELF/artifacts/shared/original_probe.json
+PA-SG,0,noise_0.1,16384,0.79595947265625,2.066250851377845,/home/toolkit/ELF/artifacts/shared/original_probe.json
+PA-E2E,0,clean,16384,0.7952880859375,2.0647381246089935,/home/toolkit/ELF/artifacts/shared/original_probe.json
+PA-E2E,0,noise_0.1,16384,0.79595947265625,2.066250851377845,/home/toolkit/ELF/artifacts/shared/original_probe.json

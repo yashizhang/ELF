@@ -1,0 +1,322 @@
+[
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.1272202730178833,
+    "encoder_only": 0.16277088224887848,
+    "loss": "native",
+    "shared": 0.0012707465793937445,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.9297127723693848,
+    "encoder_only": 7.418461322784424,
+    "loss": "noisy",
+    "shared": 0.020216720178723335,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.11783374845981598,
+    "encoder_only": 0.1386440247297287,
+    "loss": "native",
+    "shared": 0.0014927739975973964,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 1.0223231315612793,
+    "encoder_only": 0.8252323865890503,
+    "loss": "noisy",
+    "shared": 0.009582515805959702,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.15519827604293823,
+    "encoder_only": 0.18201269209384918,
+    "loss": "native",
+    "shared": 0.0019400675082579255,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 1.025872826576233,
+    "encoder_only": 0.9919676780700684,
+    "loss": "noisy",
+    "shared": 0.009166929870843887,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.1415267139673233,
+    "encoder_only": 0.21744512021541595,
+    "loss": "native",
+    "shared": 0.002122217556461692,
+    "updates": 4000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.8071368336677551,
+    "encoder_only": 0.7981669902801514,
+    "loss": "noisy",
+    "shared": 0.009187959134578705,
+    "updates": 4000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.12544386088848114,
+    "encoder_only": 0.11913180351257324,
+    "loss": "native",
+    "shared": 0.0019302652217447758,
+    "updates": 5000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 1.0457966327667236,
+    "encoder_only": 0.852379560470581,
+    "loss": "noisy",
+    "shared": 0.009864364750683308,
+    "updates": 5000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.11505743861198425,
+    "encoder_only": 0.16957403719425201,
+    "loss": "native",
+    "shared": 0.0017562080174684525,
+    "updates": 6000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.9003380537033081,
+    "encoder_only": 1.0214099884033203,
+    "loss": "noisy",
+    "shared": 0.011002783663570881,
+    "updates": 6000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.1366257667541504,
+    "encoder_only": 0.1221243217587471,
+    "loss": "native",
+    "shared": 0.0016201651887968183,
+    "updates": 7000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.9216076135635376,
+    "encoder_only": 0.8081158995628357,
+    "loss": "noisy",
+    "shared": 0.00980276521295309,
+    "updates": 7000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.11320033669471741,
+    "encoder_only": 0.1455470323562622,
+    "loss": "native",
+    "shared": 0.001455970574170351,
+    "updates": 8000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.7992364764213562,
+    "encoder_only": 0.7064028978347778,
+    "loss": "noisy",
+    "shared": 0.010626822710037231,
+    "updates": 8000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.11012864112854004,
+    "encoder_only": 0.16220837831497192,
+    "loss": "native",
+    "shared": 0.0014952208148315549,
+    "updates": 9000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.9764626622200012,
+    "encoder_only": 1.2967337369918823,
+    "loss": "noisy",
+    "shared": 0.011287939734756947,
+    "updates": 9000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.11257927864789963,
+    "encoder_only": 0.11356499046087265,
+    "loss": "native",
+    "shared": 0.001396019826643169,
+    "updates": 10000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.759400486946106,
+    "encoder_only": 0.9927739500999451,
+    "loss": "noisy",
+    "shared": 0.011142795905470848,
+    "updates": 10000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 0.12341564148664474,
+    "encoder_only": 0.13894100487232208,
+    "loss": "native",
+    "shared": 0.0015169009566307068,
+    "updates": 11000
+  },
+  {
+    "arm": "PA-R",
+    "decoder_only": 1.0601729154586792,
+    "encoder_only": 0.9011730551719666,
+    "loss": "noisy",
+    "shared": 0.011356392875313759,
+    "updates": 11000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.13904036581516266,
+    "encoder_only": 0.1234833151102066,
+    "loss": "native",
+    "shared": 0.001220806734636426,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.8224506378173828,
+    "encoder_only": 0.7572808265686035,
+    "loss": "noisy",
+    "shared": 0.009295344352722168,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 6.347436428070068,
+    "encoder_only": 0.0,
+    "loss": "pg",
+    "shared": 0.07547645270824432,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.12322907894849777,
+    "encoder_only": 0.14428426325321198,
+    "loss": "native",
+    "shared": 0.0014959562104195356,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.91034996509552,
+    "encoder_only": 0.9303297400474548,
+    "loss": "noisy",
+    "shared": 0.009757161140441895,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 8.52951717376709,
+    "encoder_only": 0.0,
+    "loss": "pg",
+    "shared": 0.09818266332149506,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.14576855301856995,
+    "encoder_only": 0.15133458375930786,
+    "loss": "native",
+    "shared": 0.001825988874770701,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 0.9612012505531311,
+    "encoder_only": 1.0259848833084106,
+    "loss": "noisy",
+    "shared": 0.009723571129143238,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-SG",
+    "decoder_only": 6.030454635620117,
+    "encoder_only": 0.0,
+    "loss": "pg",
+    "shared": 0.07363523542881012,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.13491681218147278,
+    "encoder_only": 0.11611601710319519,
+    "loss": "native",
+    "shared": 0.0012169486144557595,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.8464952111244202,
+    "encoder_only": 0.9757067561149597,
+    "loss": "noisy",
+    "shared": 0.009346048347651958,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 5.907970428466797,
+    "encoder_only": 6.042550086975098,
+    "loss": "pg",
+    "shared": 0.06996457278728485,
+    "updates": 1000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.1237335354089737,
+    "encoder_only": 0.14189741015434265,
+    "loss": "native",
+    "shared": 0.0015076855197548866,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.873918354511261,
+    "encoder_only": 1.0145913362503052,
+    "loss": "noisy",
+    "shared": 0.009776023216545582,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 7.434325218200684,
+    "encoder_only": 8.729154586791992,
+    "loss": "pg",
+    "shared": 0.08336368203163147,
+    "updates": 2000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.152210533618927,
+    "encoder_only": 0.13241180777549744,
+    "loss": "native",
+    "shared": 0.0018473599338904023,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 0.9730361104011536,
+    "encoder_only": 0.9200125932693481,
+    "loss": "noisy",
+    "shared": 0.009701116941869259,
+    "updates": 3000
+  },
+  {
+    "arm": "PA-E2E",
+    "decoder_only": 6.01949405670166,
+    "encoder_only": 5.913208961486816,
+    "loss": "pg",
+    "shared": 0.07772437483072281,
+    "updates": 3000
+  }
+]

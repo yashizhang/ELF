@@ -21,7 +21,7 @@ def text_metrics(ids):
 
 
 @torch.no_grad()
-def diagnose(objective, shared, teacher_path, cfg, device, out, step, scorer=None):
+def diagnose(objective, shared, teacher_path, cfg, device, out, step, scorer=None, *, source_length=None):
     saved, modes = rng_state(), [(m, m.training) for m in objective.modules()]
     start = time.monotonic()
     result = {"update": step, "heldout_ids": list(range(cfg["diagnostic_examples"])),
@@ -57,7 +57,8 @@ def diagnose(objective, shared, teacher_path, cfg, device, out, step, scorer=Non
                     "finite_fraction": torch.isfinite(raw).double().mean().item()}
         medium = scorer or FrozenScorer.load(teacher_path, device)
         large = FrozenScorer.load(shared / "evaluator", device)
-        data = PackedC4(shared / "c4/validation", count=cfg["diagnostic_examples"])
+        data = PackedC4(shared / "c4/validation", source_length=source_length, count=cfg["diagnostic_examples"])
+        result["infilling_source_length"] = data.length
         collator = SpanCollator(tokenizer, cfg["corruption_seed"], cfg["sampling_seed"], 0, retain_span_map=True)
         # Equal per-rank row counts ensure the global CE reductions line up.
         assert cfg["diagnostic_examples"] % world_size() == 0

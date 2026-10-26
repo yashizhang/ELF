@@ -146,6 +146,64 @@
       "world_size": 8
     }
   },
+  "fixed_fidelity_span_annotation": {
+    "annotated_at_utc": "2026-10-26T10:46:22.762431+00:00",
+    "basis": "Source-only annotations within already fixed qualitative IDs 0/1/2. All three spans in source 0 include masked tokens. Same source positions in both retained length views.",
+    "scope": "Descriptive exact-token checks on these examples; not a population semantic-fidelity metric."
+  },
+  "fixed_fidelity_spans": [
+    {
+      "category": "name",
+      "id": 0,
+      "masked_positions": [
+        139,
+        141
+      ],
+      "source_positions": [
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "source_token_ids": [
+        2194,
+        26,
+        23,
+        1336,
+        6321
+      ]
+    },
+    {
+      "category": "number",
+      "id": 0,
+      "masked_positions": [
+        46
+      ],
+      "source_positions": [
+        46
+      ],
+      "source_token_ids": [
+        9997
+      ]
+    },
+    {
+      "category": "negation",
+      "id": 0,
+      "masked_positions": [
+        158,
+        159
+      ],
+      "source_positions": [
+        158,
+        159
+      ],
+      "source_token_ids": [
+        410,
+        59
+      ]
+    }
+  ],
   "fixed_generation_samples": {
     "ids": [
       0,
@@ -231,6 +289,7 @@
   "heldout_length_basis": "Existing pinned C4 validation manifest; all 64 predetermined blocks retained across arms and milestones. Intact diagnostics separately cover 568/1023 source positions.",
   "heldout_sources_sha256": "163dc21e0a4c73a7be6073b23e5a5202637dd3dbd7813c6c53f7f65151fb1e8d",
   "infilling_diagnostic_seed": "55000 + id*100 + round(sigma*100)",
+  "native_diagnostic_protocol_sha256": "9f5aa19e5718f478843117c81d45fb1b631313ef6f6067bac26766f3b92274d5",
   "original_checkout_preserved": "/home/toolkit/ELF",
   "reporting_limits": [
     "Native corrupted-input infilling, not clean-input full-text autoencoding",
