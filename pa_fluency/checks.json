@@ -77,6 +77,34 @@
     "status": "passed",
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
+  "final_adaptation": {
+    "audits": {
+      "PA-E2E": {
+        "checkpoint_sha256": "12f05e106e392072e0b89652615b671966b9a4eaa4a69a52a3d080ce296c33c1",
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-E2E-adaptation-038147.json",
+        "sha256": "8ceb82463dd6f6fe241b92bc05bad703c877a588a8c6e71323ed7292046cde26"
+      },
+      "PA-R": {
+        "checkpoint_sha256": "f29b0d838b39f1d7e1ca60dff12974e298e20d3614852ca3b459c85b44711f0c",
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-R-adaptation-038147.json",
+        "sha256": "8412e9bab142cf5b0bd538f9e7b530df34666e65034931a78fb1e51ac71b9543"
+      },
+      "PA-SG": {
+        "checkpoint_sha256": "b3fa4a8f1217be94231b8cbc2d4d2fc7c9c67d14b1a6aedf226bced98fa89359",
+        "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/PA-SG-adaptation-038147.json",
+        "sha256": "6a66b29596b51600f86cecef62dd515a8c71860913014e463b9e74723a328e30"
+      }
+    },
+    "long_source_infilling_settings": 48,
+    "nominal_positions_per_arm": 10000007168,
+    "observed_utc": "2026-10-26T13:44:59.004382+00:00",
+    "readout_export_hashes_rechecked": true,
+    "readout_rows": 24,
+    "retained_milestones": 9,
+    "scope": "Completed adaptation and readouts; ELF training, native-568 diagnostics, generation, and final interpretation remain incomplete.",
+    "status": "passed",
+    "updates_per_arm": 38147
+  },
   "production": {
     "PA-R_handoff": {
       "early_elf_recovery": {

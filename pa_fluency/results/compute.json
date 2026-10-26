@@ -18,7 +18,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 14.170884515555557,
+    "allocated_gpu_hours": 29.898988715555554,
     "arm": "PA-R",
     "endedOn": null,
     "exitCode": null,
@@ -35,7 +35,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 14.227117475555556,
+    "allocated_gpu_hours": 29.95561772888889,
     "arm": "PA-SG",
     "endedOn": null,
     "exitCode": null,
@@ -52,7 +52,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 14.112209535555555,
+    "allocated_gpu_hours": 29.840702755555554,
     "arm": "PA-E2E",
     "endedOn": null,
     "exitCode": null,
