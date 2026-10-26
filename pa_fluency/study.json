@@ -154,6 +154,12 @@
     ],
     "seed": 20
   },
+  "fixed_infilling_qualitative_basis": "First three predetermined sources include names, numbers, and negation; no generated-output selection.",
+  "fixed_infilling_qualitative_ids": [
+    0,
+    1,
+    2
+  ],
   "fixed_validation_ids": [
     0,
     1,
@@ -220,7 +226,8 @@
     62,
     63
   ],
-  "guidance_plan_sha256": "32e30375b10476418b6ae8bdb49291380c5e3cdaa89388b56d357f778d2a19f7",
+  "guidance_plan_sha256": "36eb34b40030b16646acf5fd508d683c025973c3f98a34bde1e144ac60528409",
+  "heldout_sources_sha256": "163dc21e0a4c73a7be6073b23e5a5202637dd3dbd7813c6c53f7f65151fb1e8d",
   "infilling_diagnostic_seed": "55000 + id*100 + round(sigma*100)",
   "original_checkout_preserved": "/home/toolkit/ELF",
   "reporting_limits": [

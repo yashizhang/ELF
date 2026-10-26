@@ -7,7 +7,22 @@ import torch
 
 from t5_adaptation.common import ROOT, atomic_json, file_hash, preparation_lock, read_json, runtime_info
 from t5_adaptation.pipeline import make_elf_config, require_json, run_stage
-from .evaluation import prepare, freeze
+from .evaluation import prepare, freeze_all
+
+
+def confirm(arm, root, distributed):
+    out = root / arm
+    assert (root / "all-frozen-selections.json").exists()
+    freeze_all(root)  # Verify retained hashes; never select after confirmation.
+    evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),
+        "--inputs", str(out / "evaluation-inputs.json"), "--plan", str(ROOT / "pa_fluency/guidance-plan.json"),
+        "--selection", str(out / "frozen-selection.json"), "--phase", "confirmation"]
+    run_stage("confirmation", evaluation, out,
+              lambda: require_json(out / "confirmation_job_completed.json", "state", "completed"))
+    atomic_json(out / "completed.json", {"arm": arm, "state": "completed", "adaptation_updates": 38147,
+        "elf_updates": 95090, "final_t5_sha256": read_json(out / "adaptation/latest.json")["sha256"],
+        "selection_sha256": file_hash(out / "frozen-selection.json"),
+        "evaluation_inputs_sha256": file_hash(out / "evaluation-inputs.json")})
 
 
 def main():
@@ -15,6 +30,7 @@ def main():
     parser.add_argument("--arm", required=True, choices=["PA-R", "PA-SG", "PA-E2E"])
     parser.add_argument("--shared", required=True)
     parser.add_argument("--root", required=True)
+    parser.add_argument("--phase", choices=["production", "confirmation"], default="production")
     args = parser.parse_args()
     shared, root = Path(args.shared).resolve(), Path(args.root).resolve()
     out, arm = root / args.arm, args.arm
@@ -26,6 +42,9 @@ def main():
     distributed = [python, "-m", "torch.distributed.run", "--standalone", "--nnodes=1", "--nproc-per-node=8"]
     with preparation_lock(out / "pipeline.lock"):
         atomic_json(out / "runtime.json", runtime_info())
+        if args.phase == "confirmation":
+            confirm(arm, root, distributed)
+            return
         adaptation = out / "adaptation"
         run_stage("adaptation", distributed + ["-m", "pa_fluency.train", "--config",
                   str(ROOT / f"pa_fluency/configs/{arm.lower()}.yml"), "--shared", str(shared),
@@ -65,12 +84,10 @@ def main():
                                     "--selection", str(out / "frozen-selection.json")]
         run_stage("screening", evaluation + ["--phase", "screening"], out,
                   lambda: require_json(out / "screening_job_completed.json", "state", "completed"))
-        freeze(arm, root)
-        run_stage("confirmation", evaluation + ["--phase", "confirmation"], out,
-                  lambda: require_json(out / "confirmation_job_completed.json", "state", "completed"))
-        atomic_json(out / "completed.json", {"arm": arm, "state": "completed", "adaptation_updates": 38147,
+        # Release this allocation while other arms finish. Confirmation gets
+        # its own allocation only after all six selections have been frozen.
+        atomic_json(out / "screening_workflow_completed.json", {"arm": arm, "state": "completed", "adaptation_updates": 38147,
                   "elf_updates": 95090, "final_t5_sha256": read_json(adaptation / "latest.json")["sha256"],
-                  "selection_sha256": file_hash(out / "frozen-selection.json"),
                   "evaluation_inputs_sha256": file_hash(out / "evaluation-inputs.json")})
 
 

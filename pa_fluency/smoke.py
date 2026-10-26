@@ -148,7 +148,7 @@ def main():
             report["arms"][arm] = {"initial_full_t5_hash": identity["initial_full_t5_hash"],
                 "steps": steps + [expected_result], "gradient_components": gradients, "teacher_unchanged": True,
                 "max_memory_bytes": peak.item(), "resume_verified": True, "export_reload": reload,
-                "complete_cadence_mean_seconds": sum(x["seconds"] for x in steps[7:] + [expected_result]) / 9}
+                "complete_cadence_mean_seconds": sum(x["seconds"] for x in steps[8:] + [expected_result]) / 8}
             atomic_json(out / "report.json", report)
         dist.barrier()
         if arm == "PA-E2E":

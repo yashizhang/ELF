@@ -1,6 +1,11 @@
 {
   "a_anchor": "Reuse verified sampler-matched local A anchors; report separately, without pooling inference seeds.",
   "account": "snow.research.er",
+  "arms": [
+    "PA-R",
+    "PA-SG",
+    "PA-E2E"
+  ],
   "artifact_root": "/home/toolkit/ELF/artifacts/pa_fluency",
   "confirmation": {
     "max_selections_per_arm_sampler": 3,
@@ -82,10 +87,5 @@
     5
   ],
   "screening_seed": 10,
-  "submission_phases": "Three independent eight-H100 workflows: adaptation, diagnostics/export/calibration, ELF, screening, frozen selection, confirmation.",
-  "arms": [
-    "PA-R",
-    "PA-SG",
-    "PA-E2E"
-  ]
+  "submission_phases": "Three independent eight-H100 adaptation/ELF/screening jobs; release GPUs, freeze all six selections, then three independent eight-H100 confirmation jobs."
 }

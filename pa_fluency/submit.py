@@ -12,7 +12,7 @@ from t5_adaptation.common import ROOT, append_json, atomic_json, file_hash, prep
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", choices=["smoke", "production"], default="smoke")
+    parser.add_argument("--phase", choices=["smoke", "production", "confirmation"], default="smoke")
     parser.add_argument("--root", default="artifacts/pa_fluency")
     parser.add_argument("--shared", default="artifacts/shared")
     parser.add_argument("--status", action="store_true")
@@ -32,6 +32,13 @@ def main():
                    "jobs": [{k: j[k] for k in ("arm", "phase", "id", "state")} for j in result["jobs"]]})
             return
         assert read_json(root / "shared-audit.json")["status"] == "passed"
+        if args.phase == "confirmation":
+            result = statuses(root, manifest)
+            assert not any(j["phase"] == "production" and j["state"] in LIVE for j in result["jobs"])
+            for arm in ("PA-R", "PA-SG", "PA-E2E"):
+                assert any(j["arm"] == arm and j["phase"] == "production" and j["state"] == "SUCCEEDED" for j in result["jobs"])
+            from .evaluation import freeze_all
+            freeze_all(root)
         if args.phase == "production":
             smoke = read_json(root / "smoke/report.json")
             assert smoke["status"] == "passed" and set(smoke["arms"]) == {"PA-R", "PA-SG", "PA-E2E"}
@@ -41,6 +48,8 @@ def main():
                 assert file_hash(ROOT / relative) == digest, f"Retest changed runtime: {relative}"
         for arm in (["smoke"] if args.phase == "smoke" else ["PA-R", "PA-SG", "PA-E2E"]):
             base_name = f"elf_pa_fluency_{arm.lower()}_20261026"
+            if args.phase == "confirmation":
+                base_name += "_confirmation"
             existing = [j for j in query(["ls", "--account", ACCOUNT, "--name", base_name, "--state", "all"])
                         if j["name"] == base_name or (j["name"].startswith(base_name + "_attempt") and
                                                       j["name"][len(base_name + "_attempt"):].isdigit())]
@@ -50,13 +59,14 @@ def main():
                 if not any(r["id"] == job["id"] for r in manifest["jobs"]):
                     manifest["jobs"].append({"id": job["id"], "arm": arm, "phase": args.phase, "recovered": True})
             atomic_json(manifest_path, manifest)
-            completed = root / arm / ("report.json" if arm == "smoke" else "completed.json")
+            completed = root / arm / ("report.json" if arm == "smoke" else
+                "screening_workflow_completed.json" if args.phase == "production" else "completed.json")
             if live or (completed.exists() and read_json(completed).get("state", read_json(completed).get("status")) in ("completed", "passed")):
                 print(arm, "existing live or completed job; no replacement")
                 continue
             if existing and not args.resume:
                 raise ValueError("Inspect terminal attempt, then explicitly use --resume")
-            prior = [r for r in manifest["jobs"] if r["arm"] == arm and "commit" in r]
+            prior = [r for r in manifest["jobs"] if r["arm"] == arm and r["phase"] == args.phase and "commit" in r]
             attempt = max([1 if j["name"] == base_name else int(j["name"].split("_attempt")[-1])
                            for j in existing], default=0) + 1
             name = base_name if attempt == 1 else f"{base_name}_attempt{attempt}"
@@ -79,10 +89,10 @@ def main():
                          "--output", str(smoke_output), "--teacher", str(root / "teacher"), "--publish", str(root / "smoke/report.json")]
             else:
                 entry = [python, "-u", "-m", "pa_fluency.pipeline", "--arm", arm,
-                         "--shared", str(shared), "--root", str(root)]
+                         "--shared", str(shared), "--root", str(root), "--phase", args.phase]
             assert command[command.index("--account") + 1] == "snow.research.er"
             spec = subprocess.check_output(command + ["--dry-run", "--", *entry], text=True)
-            spec_path = root / f"{arm}-{commit[:12]}-job.yml"
+            spec_path = root / f"{arm}-{args.phase}-{commit[:12]}-job.yml"
             spec_path.write_text(spec)
             if args.dry_run:
                 print({"arm": arm, "account": ACCOUNT, "gpus": 8, "cpu": 64, "mem": 512, "spec": str(spec_path)})

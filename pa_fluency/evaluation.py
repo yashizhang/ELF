@@ -68,6 +68,28 @@ def freeze(arm, root):
                          "confirmation_started": False})
 
 
+def freeze_all(root):
+    """Retain the original study's freeze-before-any-confirmation boundary."""
+    arms = ("PA-R", "PA-SG", "PA-E2E")
+    path = root / "all-frozen-selections.json"
+    if path.exists():
+        record = read_json(path)
+        assert set(record["arms"]) == set(arms)
+        for arm in arms:
+            assert file_hash(root / arm / "frozen-selection.json") == record["arms"][arm]
+        return record
+    for arm in arms:
+        assert read_json(root / arm / "screening_workflow_completed.json")["state"] == "completed"
+        assert not (root / arm / "confirmation").exists(), "Cannot freeze after any confirmation"
+    for arm in arms:
+        freeze(arm, root)
+    record = {"arms": {arm: file_hash(root / arm / "frozen-selection.json") for arm in arms},
+              "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
+              "scope": "All six arm/sampler selections frozen before any confirmation job"}
+    atomic_json(path, record)
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--arm", required=True, choices=["PA-R", "PA-SG", "PA-E2E"])

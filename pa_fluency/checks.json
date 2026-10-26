@@ -6,8 +6,83 @@
     "passed": 43,
     "status": "passed"
   },
-  "eight_gpu_pilot": "pending",
+  "eight_gpu_pilot": {
+    "allocated_gpu_hours": 0.6622222222222223,
+    "arms": {
+      "PA-E2E": {
+        "complete_cadence_seconds_updates_9_through_16": 0.4170158002525568,
+        "gradient_components": {
+          "native": {
+            "decoder_only": 0.4801698625087738,
+            "encoder_only": 1.5957293510437012,
+            "shared": 0.006803072523325682
+          },
+          "noisy": {
+            "decoder_only": 0.9871826767921448,
+            "encoder_only": 1.979437232017517,
+            "shared": 0.012134630233049393
+          },
+          "pg": {
+            "decoder_only": 28.644611358642578,
+            "encoder_only": 26.526233673095703,
+            "shared": 0.38454797863960266
+          }
+        },
+        "peak_memory_bytes": 24127192064,
+        "resume_verified": true
+      },
+      "PA-R": {
+        "complete_cadence_seconds_updates_9_through_16": 0.23305781744420528,
+        "gradient_components": {
+          "native": {
+            "decoder_only": 0.4801698625087738,
+            "encoder_only": 1.5957293510437012,
+            "shared": 0.006803072523325682
+          },
+          "noisy": {
+            "decoder_only": 0.9871826767921448,
+            "encoder_only": 1.979437232017517,
+            "shared": 0.012134629301726818
+          }
+        },
+        "peak_memory_bytes": 22616268800,
+        "resume_verified": true
+      },
+      "PA-SG": {
+        "complete_cadence_seconds_updates_9_through_16": 0.4550413489341736,
+        "gradient_components": {
+          "native": {
+            "decoder_only": 0.4801698625087738,
+            "encoder_only": 1.5957293510437012,
+            "shared": 0.006803072523325682
+          },
+          "noisy": {
+            "decoder_only": 0.9871826767921448,
+            "encoder_only": 1.979437232017517,
+            "shared": 0.012134630233049393
+          },
+          "pg": {
+            "decoder_only": 28.644611358642578,
+            "encoder_only": 0.0,
+            "shared": 0.3804261386394501
+          }
+        },
+        "peak_memory_bytes": 24127192064,
+        "resume_verified": true
+      }
+    },
+    "job_id": "5d9f09c6-a2ce-4ba0-ba3d-8399955ea5b6",
+    "report": "/home/toolkit/ELF/artifacts/pa_fluency/smoke/report.json",
+    "sha256": "24a3e13344b62fc0cfc4a184b88d661a2cead5d975382ffab9cdec415832bb2a",
+    "status": "passed",
+    "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
+  },
   "production": "not_started",
+  "real_teacher": {
+    "path": "/home/toolkit/ELF/artifacts/pa_fluency/real-teacher-check.json",
+    "sha256": "807911b36e4573984bf7a965a9afa1e2b774a40c84300b4d51b9d195f9166d91",
+    "status": "passed"
+  },
   "shared_inputs": {
     "manifest": "/home/toolkit/ELF/artifacts/pa_fluency/shared-audit.json",
     "status": "passed"
