@@ -54,3 +54,22 @@ Generate standalone PNG/SVG/PDF figures with the retained plotting environment. 
 ```bash
 PYTHONPATH=. artifacts/guidance_sweep_20261015/report-env/bin/python -m pa_fluency.plot
 ```
+
+Artifact paths below are relative to `/home/toolkit/ELF/artifacts/pa_fluency/`, unless marked as repository paths. Replace `<arm>` with `PA-R`, `PA-SG`, or `PA-E2E`. These are the workflow's destinations; outputs from unfinished stages are still pending. Consult `pa_fluency/results/status.json` and the scheduler before treating them as final results.
+
+| Deliverable | Location and identity evidence |
+| --- | --- |
+| Registered design and runnable configurations | Repository: `pa_fluency/SPEC.md`, `pa_fluency/study.json`, `pa_fluency/configs/`, `pa_fluency/teacher.json`, `pa_fluency/guidance-plan.json`, and `sources.json` |
+| Executed source and environment | `releases/<commit>/`, each job's YAML, `<arm>/runtime.json`, and `submission.json`; production uses commit `74d3d7e8d5b5d5e5fea20ef3bd86c76653e78367` |
+| Input pins and preflight | `shared-audit.json`, `teacher/manifest.json`, `real-teacher-check.json`, `smoke/report.json`, and repository `pa_fluency/checks.json`; reused original inputs live in `../shared/` |
+| Final full T5 and adaptation recovery state | `<arm>/adaptation/milestone-038147.pt` and its `.json` hash record; `latest.pt`/`latest.json` resolve the final fixed-budget state |
+| Intermediate T5 checkpoints and diagnostics | `<arm>/adaptation/milestone-{003815,011445}.pt`; `diagnostics-{000000,003815,011445,038147}.json` in `adaptation/` and `native568/` retain every infilling example |
+| Frozen encoder and unchanged tokenizer | `<arm>/encoder/`, with file hashes, source-checkpoint provenance, and reload evidence in `manifest.json` |
+| OWT calibration and matched readouts | `<arm>/owt_normalization.json`, `<arm>/readout.json`, `<arm>/readout_milestones/{3815,11445}/readout.json`, and original readout `../shared/original_probe.json` |
+| Final ELF model, EMA, and recovery state | `<arm>/elf/checkpoint_95090` plus the eight optimizer shards named in its payload; `elf/completed.json`, `elf/initialization.json`, `elf_identity.json`, and `elf.yml` record exposure and encoder identity |
+| Frozen evaluation inputs and selections | `<arm>/evaluation-inputs.json`, `<arm>/frozen-selection.json`, and `all-frozen-selections.json` |
+| Generated text and per-sample/per-seed metrics | `<arm>/<phase>/<sampler>/sc_<scale>/seed_<seed>/` contains `samples.jsonl`, `per_sample_scores.jsonl`, `metrics.json`, and `generation.json`; phases are screening, extrapolation, refinement, and confirmation; samplers are `primary` (32 steps, gamma 1.5) and `secondary` (64 steps, gamma 1.0) |
+| Allocation and attempt accounting | `submission.json`, `submission_errors.jsonl`, `scheduler.json`, and `<arm>/stage_attempts/`; compact compute tables retain allocation time separately from nested stage time |
+| Audits, fixed examples, tables, figures, and interpretation | `report/` contains detailed audits and fixed qualitative records; repository `pa_fluency/results/` contains compact CSV/JSON tables and figures, and `pa_fluency/REPORT.md` contains the interpretation |
+
+The final artifact audit rehashes these model and evaluation inputs. Its `verified_artifacts` status covers artifact integrity; the fixed qualitative review and scientific interpretation must also be completed before the study is finished. Historical A/C/D evidence remains at the locations recorded by repository `guidance_sweep/inputs.json`, in separate reference tables.
