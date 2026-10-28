@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-10-26T13:42:35.316258+00:00",
-  "scope": "Available audited evidence only; training, evaluation, and scientific interpretation must all finish.",
-  "state": "incomplete"
+  "observed_utc": "2026-10-28T22:55:52.714428+00:00",
+  "scope": "All specified model/evaluation artifacts audited; final qualitative review and interpretation are separate.",
+  "state": "artifacts_verified"
 }

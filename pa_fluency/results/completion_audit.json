@@ -1,0 +1,376 @@
+{
+  "allocated_gpu_hours": 635.2622222222221,
+  "analysis_source": {
+    "plot.py": "1e5616227b1c2068989bf716b20ceaa04157cf73e4686568f84980da3aff61fb",
+    "report.py": "cad0abcc028ffbcd5be3510d53bdaaa3c694cf00478380516c9dc5b8a1add0a4"
+  },
+  "goal_budget_changed": false,
+  "goal_replaced": false,
+  "original_checkout": {
+    "goal_sha256": "3e14c0a04425e08405d3f59ba440a2415f67cd2a3547f3b49fdb47824a1a2936",
+    "head": "b1180bbc3d0a91e99f0ccf4ebba110931a5507d9",
+    "path": "/home/toolkit/ELF",
+    "status_porcelain": " M GOAL.md\n"
+  },
+  "qualitative_review_counts": {
+    "PA_generated": 54,
+    "final_infilling": 18,
+    "local_A_generated": 6
+  },
+  "remaining_required_work": [],
+  "requested_goal_id": "be3be214-837a-4dad-bb8e-7251a1315400",
+  "requirements": [
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/SPEC.md",
+          "sha256": "3e14c0a04425e08405d3f59ba440a2415f67cd2a3547f3b49fdb47824a1a2936"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/study.json",
+          "sha256": "dd9b4bd2ccd04492846bb7a99a1ecb2149cfb69fba26fc7da715324dff4724c1"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/src/configs/t5_adaptation/sources.json",
+          "sha256": "f47625dd89f17062b5e4b7babd045b80bb493aa88d9f652f8f5761a56c3d7579"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/reference-reuse.json",
+          "sha256": "e6231c0102ebf7d07e1e910e42257a459df3f09dae196c34fc86d268322d8611"
+        }
+      ],
+      "finding": "Separate pa-fluency branch descends from the prescribed base. Original checkout retains only the pre-existing GOAL.md modification. Prior C/D and grouped-SIGReg entrypoints/artifacts are preserved; no SIGReg is used by PA.",
+      "goal_section": 1,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/initialization-audit.json",
+          "sha256": "fcac9d8c1acdf8122c2211b7366389d25c1dc720421a33df7506bb0c53bb96e4"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/artifact_audit.json",
+          "sha256": "0ece38e298864412ee9113370c9542de8d77e62cfa4f5187a43a0c7e75d3aabd"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/gradient_components.json",
+          "sha256": "f9cb6828cb1eeb76228abd80e44c04b031011ff02ba64ee5a6b8397c5bbab22a"
+        }
+      ],
+      "finding": "All three independent original-T5 seed-42 arms completed. Same original initialization and fresh ELF initialization verified; stopped-latent qualification preserves tied embeddings.",
+      "goal_section": 2,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/configs/common.yml",
+          "sha256": "60edfc075304d9a429a19c3195ddc611ba273496736192342cf81081a0d7d275"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/configs/pa-r.yml",
+          "sha256": "61c3a340ed7d85f4de32e1e373fd22ba497eb09cd3094587bb7a1c37a0b97cd2"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/configs/pa-sg.yml",
+          "sha256": "72c00b80f0c5fc75c6ce72019ce2e1ccd896084d9601c065cd33a1e998295b33"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/configs/pa-e2e.yml",
+          "sha256": "aed913eb8167c78cf9ea35add7ea7b837c505b95d7e8ec8d7c020bf81b124386"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/adaptation.json",
+          "sha256": "072b60e2324e415e94897ab5b65f21b995f77412dbf97df7ad07b75dc0738074"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/scheduler.json",
+          "sha256": "20468fd2906596e2f2bbd550932b11f0182887b870cad446cce9e05cf4fc47df"
+        }
+      ],
+      "finding": "Fixed configurations and the full 38,147-update, 10,000,007,168-nominal-position budget passed checkpoint audits. Eight H100s/64 CPUs/512 GB for every study allocation under snow.research.er. No settings sweep or repeated training on resume.",
+      "goal_section": 3,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/objective.py",
+          "sha256": "aeb3f777274a96414fb4852218981b1573aa93a4f59a907712aaed9fb89177e4"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/smoke/report.json",
+          "sha256": "24a3e13344b62fc0cfc4a184b88d661a2cead5d975382ffab9cdec415832bb2a"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/infilling.json",
+          "sha256": "21077b5bde7efb87d5eb71da2f7b7592ca6010617cf1e5f8b2321409b813c669"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/shared-inputs-final.json",
+          "sha256": "ffa46f9f8075422362c9895cef492a07fe205accb3f5cfa96452f724d51cbe17"
+        }
+      ],
+      "finding": "Native full-batch and noisy subset CE, global weighting, FP32 fixed noise scaling, no auxiliary encoder pass, and raw-scale/noise-ratio logging verified by code, preflight and saved diagnostics.",
+      "goal_section": 4,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/objective.py",
+          "sha256": "aeb3f777274a96414fb4852218981b1573aa93a4f59a907712aaed9fb89177e4"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/initialization-audit.json",
+          "sha256": "fcac9d8c1acdf8122c2211b7366389d25c1dc720421a33df7506bb0c53bb96e4"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/artifact_audit.json",
+          "sha256": "0ece38e298864412ee9113370c9542de8d77e62cfa4f5187a43a0c7e75d3aabd"
+        }
+      ],
+      "finding": "Constrained autoregressive sampling, no gold sampled prefixes, ordinary-ID normalization, gold reinsertion, unchanged visible tokens/source length/document boundaries verified; every infilling record was audited.",
+      "goal_section": 5,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/teacher.json",
+          "sha256": "0f20e7c00cf6a29632f78ea68e4da6d9cd2cee4f0f17bcc2b0e3472e95001ccf"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/scorer.py",
+          "sha256": "c975dbab29f0c61f59e9617cfe8549bdb62e51044c90800a0987a4bd7278613c"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/real-teacher-check.json",
+          "sha256": "807911b36e4573984bf7a965a9afa1e2b774a40c84300b4d51b9d195f9166d91"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/shared-inputs-final.json",
+          "sha256": "ffa46f9f8075422362c9895cef492a07fe205accb3f5cfa96452f724d51cbe17"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/REPORT.md",
+          "sha256": "824a8a47b003ddb3aa36f8c62a1e589e506d5930f3d629fbd609cf7aeb759e3f"
+        }
+      ],
+      "finding": "Pinned frozen Medium training scorer and evaluation-only Large, source-relative NLL hinge, fixed BOS and complete window scoring verified. Real teacher check and failure handling passed; report distinguishes fluency from semantics.",
+      "goal_section": 6,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/objective.py",
+          "sha256": "aeb3f777274a96414fb4852218981b1573aa93a4f59a907712aaed9fb89177e4"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/train.py",
+          "sha256": "36865e16dc3111955fd18ca182cd76d34844d81e7979f37688f5ea5320aca25c"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/smoke/report.json",
+          "sha256": "24a3e13344b62fc0cfc4a184b88d661a2cead5d975382ffab9cdec415832bb2a"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/gradient_components.json",
+          "sha256": "f9cb6828cb1eeb76228abd80e44c04b031011ff02ba64ee5a6b8397c5bbab22a"
+        }
+      ],
+      "finding": "Sum-logprob score-function gradient, previous global EMA baseline, K=8 compensation and retained sampling graphs/dropout verified. All 38 sampled production gradient-route records passed for both fluency arms.",
+      "goal_section": 7,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/checks.json",
+          "sha256": "bf03ed30a9857e916a5935bc3b28352c1c9cecc4083cf5e17a8c228351f90dff"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/cpu-checks.log",
+          "sha256": "b6ffd95a20b7c8d0715962cda86fe0caffe2dcfe89482ac0edf1257f3f7f9b82"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report-checks.log",
+          "sha256": "9fe38674613cd50e0834b659b78fe2eb6c0e61506d56e8e708e6775b70b3f498"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/final-report-checks.log",
+          "sha256": "5b325438d293a758cb84834fe45d2bc3cf9d8a785e619ca04664b81df1142318"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/smoke/report.json",
+          "sha256": "24a3e13344b62fc0cfc4a184b88d661a2cead5d975382ffab9cdec415832bb2a"
+        }
+      ],
+      "finding": "Focused retained preflight and the actual eight-GPU pilot passed, including unequal-rank scaling and real stochastic resume. Latest four reporting tests passed. Only report/plot utilities and final deliverables changed after confirmation.",
+      "goal_section": 8,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/adaptation.json",
+          "sha256": "072b60e2324e415e94897ab5b65f21b995f77412dbf97df7ad07b75dc0738074"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/infilling.json",
+          "sha256": "21077b5bde7efb87d5eb71da2f7b7592ca6010617cf1e5f8b2321409b813c669"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/intact.json",
+          "sha256": "e9e0d2f2ce0c4ea0cad6bdb1e802e9b50332f83ccdac3b0a576ec8228eda3be0"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/readout.json",
+          "sha256": "b4ac2347e1b6e5bdefffd94fb4b86f849bb4727a23e4cce3a6361161bb356ea1"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/fixed_fidelity_spans.json",
+          "sha256": "4314f302d7f4f832d224f1c1638b78000ed79a30e66b24f0ded60bdfd69b8ff0"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/qualitative_infilling_review.json",
+          "sha256": "c0d97a59f4287d128e7e44bf51031823798906df9b8dc088afbc003244a46dc5"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/native-diagnostic-protocol.json",
+          "sha256": "9f5aa19e5718f478843117c81d45fb1b631313ef6f6067bac26766f3b92274d5"
+        }
+      ],
+      "finding": "Nine retained adaptation checkpoints, 96 infilling settings over both source lengths and four sigmas, 24 intact rows and 24 readout rows verified. Final-budget exports only; all fixed examples retained and final fixed fidelity examples reviewed. Length-view deviation disclosed.",
+      "goal_section": 9,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/artifact_audit.json",
+          "sha256": "0ece38e298864412ee9113370c9542de8d77e62cfa4f5187a43a0c7e75d3aabd"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/all-frozen-selections.json",
+          "sha256": "0ae0c1ca75b3eb8487469e0f9697d796e36ffaadb3bb3b72be16bc05ed3cd61e"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/per_seed.json",
+          "sha256": "c105616bda28feebe34880006a9ba2c3c0f3ce0d585608ad00a1561bad25827a"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/reference_per_seed.json",
+          "sha256": "8273792dddc4d384d77e347df4a97e67c300788a0b98930cb30e01d23a7691f8"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/paired_differences.json",
+          "sha256": "779d671927fbb7c35b08ed04ea8b6e8a17b48a73452fe84915aa28cae67bb63a"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/latent_route_differences.json",
+          "sha256": "f13139bac65d5bcc4e6f46fa7c21f238b5541bbd0afa7f9b962a2fb1f7552a24"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/local_A_differences.json",
+          "sha256": "787ad466e369d45266bbce4fce9ab1f4739c6e13c81f7b05a9af9af33174a268"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/qualitative_review.json",
+          "sha256": "fd6b5cdcd2d81ee002e6defda863a008bb66fa4e7d39b6618a6f015cf4400b78"
+        }
+      ],
+      "finding": "All fresh ELF models completed five epochs/95,090 updates with final EMA and eight optimizer shards. All 64 screens and 54 confirmations passed; all six selections froze before confirmation. Six retained local A seed settings (one anchor per sampler) and 84 historical C/D settings were audited separately. Treatment/control, direct/stopped-latent and local A differences retain entropy/repetition and every confirmed point.",
+      "goal_section": 10,
+      "status": "verified"
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/README.md",
+          "sha256": "7138cd94e3e53547bf3549116a4675cb57704acc4570ae0dcf517ddcd4f1eaa7"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/REPORT.md",
+          "sha256": "824a8a47b003ddb3aa36f8c62a1e589e506d5930f3d629fbd609cf7aeb759e3f"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/submission.json",
+          "sha256": "a6515b1e4369bb0e2ff79970ba66d059443c6cf392b537d91b00c52aab2114d9"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/submission_errors.jsonl",
+          "sha256": "15c4035c81826af68e424ede547b2073a93e00f426f0a0c922fc4a27d551aad0"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/compute.json",
+          "sha256": "b2aa67b49b7c89754ec07a32bc3efaa33a970bfae6a2dff348afac409d553203"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/stage_times.json",
+          "sha256": "8601d742848111f4b64283d755e5829b5ef7711f3a5e7dcdb9f2f7776f1a864e"
+        },
+        {
+          "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/checks.json",
+          "sha256": "bf03ed30a9857e916a5935bc3b28352c1c9cecc4083cf5e17a8c228351f90dff"
+        }
+      ],
+      "finding": "Runnable configurations, immutable source/data/model/teacher pins, all final checkpoints, raw samples, per-seed tables, figures, compute and brief report are present. All five deliberate method choices and inferential limitations are disclosed. No uploads/publication. Seven successful allocations plus one pre-allocation rejection accounted for without adding nested stage time.",
+      "goal_section": 11,
+      "status": "verified"
+    }
+  ],
+  "result_file_hashes": {
+    "pa_fluency/results/adaptation.csv": "edab3367bfb12e27d1cb16405695a51b4f249ea6892144c693dde77d33361975",
+    "pa_fluency/results/adaptation.json": "072b60e2324e415e94897ab5b65f21b995f77412dbf97df7ad07b75dc0738074",
+    "pa_fluency/results/aggregate.csv": "5856607781f35f73b789c34ee7d92da5bf526e01d1dc44c54ded42c9f5c6ae38",
+    "pa_fluency/results/aggregate.json": "7564a074f8d9339c36d1563c7d0a114d17aaab2e4fc2c1653dcf566f93bdcd26",
+    "pa_fluency/results/artifact_audit.json": "0ece38e298864412ee9113370c9542de8d77e62cfa4f5187a43a0c7e75d3aabd",
+    "pa_fluency/results/compute.csv": "95127cb408abdd1f95f78b6d8cce238ff7049e6117b3da0ea218ee3f1fcda187",
+    "pa_fluency/results/compute.json": "b2aa67b49b7c89754ec07a32bc3efaa33a970bfae6a2dff348afac409d553203",
+    "pa_fluency/results/diagnostic_counts.csv": "4db94c4cf3cbbf696fb4622963bec8ad21d7c09721ea5e3877e204ea127e195c",
+    "pa_fluency/results/diagnostic_counts.json": "c1cb77e145261ee3078f3c97002e6dbe532dd8f1ad4a8b8fe33b574bca6c6e2d",
+    "pa_fluency/results/fixed_fidelity_spans.csv": "5c7148a71eb7730890975426da7cdd7179cd9dc54afbc7df7b4284a1d57bd7d6",
+    "pa_fluency/results/fixed_fidelity_spans.json": "4314f302d7f4f832d224f1c1638b78000ed79a30e66b24f0ded60bdfd69b8ff0",
+    "pa_fluency/results/generation.pdf": "16c2f51b818f4582e0165a43b42e9a1264a637fdaa15fdaff93a3b62737dc93f",
+    "pa_fluency/results/generation.png": "4bfc46f6429b679e9ba886ea28091e780f23e6fbae3ce0b22c178fde036b7adb",
+    "pa_fluency/results/generation.svg": "d4443d9c02e9bcb65ecfc57a304724a647af9b5f74e674e09c6d7bd9ff7e71f2",
+    "pa_fluency/results/gradient_components.csv": "58a94f23f68cfce1fb562440380a172b73ab76df8ea8550d25151a9d2dc9c947",
+    "pa_fluency/results/gradient_components.json": "f9cb6828cb1eeb76228abd80e44c04b031011ff02ba64ee5a6b8397c5bbab22a",
+    "pa_fluency/results/infilling-1023.pdf": "a5e03dda7c05d2a3d8daed23369b92ae09724822b2fd7ee0bc0c7a6754ab0e2a",
+    "pa_fluency/results/infilling-1023.png": "d431a13d0940de6cc212610a3d544b637be8bba269376edeb439fde18ab690fc",
+    "pa_fluency/results/infilling-1023.svg": "b48308ffecd382aab873b9b2fda4b9280173914aade7cefa18d6ebff81062ffa",
+    "pa_fluency/results/infilling-568.pdf": "f69b84582ac4db617b46dac37f2a40cf2ea1947e9b42fd5b327b9a5e16969940",
+    "pa_fluency/results/infilling-568.png": "82b970edc23d9f1837c27ae3b68d8aa6f281491bc7e4574a38b9b26d32c5fd37",
+    "pa_fluency/results/infilling-568.svg": "28f46a91f10871133cdddd5de50c2cd6bd6cf2212edf9ff767294009b83dcded",
+    "pa_fluency/results/infilling.csv": "8a3d3e4f8b8c0e56a8734fef0c1ea46d80403f4150416e1efe4f719d71097291",
+    "pa_fluency/results/infilling.json": "21077b5bde7efb87d5eb71da2f7b7592ca6010617cf1e5f8b2321409b813c669",
+    "pa_fluency/results/intact.csv": "cd578a308b96e685379c689aa451f9b54fae6d2bdaf4452c9ab3a74cb76ff853",
+    "pa_fluency/results/intact.json": "e9e0d2f2ce0c4ea0cad6bdb1e802e9b50332f83ccdac3b0a576ec8228eda3be0",
+    "pa_fluency/results/latent_route_differences.csv": "c9ae572be3e280515a626e77ea69698da8ed5cf55622c4d5cb53e26df4705e88",
+    "pa_fluency/results/latent_route_differences.json": "f13139bac65d5bcc4e6f46fa7c21f238b5541bbd0afa7f9b962a2fb1f7552a24",
+    "pa_fluency/results/local_A_differences.csv": "f49d4c53ed0f19ebaeb5793d559e516408572ee5a20808f9c361edd1b74abf3e",
+    "pa_fluency/results/local_A_differences.json": "787ad466e369d45266bbce4fce9ab1f4739c6e13c81f7b05a9af9af33174a268",
+    "pa_fluency/results/paired_differences.csv": "f2ebed5c4bd2ccb0c8b00065de2dd1f04a95c657c3c8930c19f0beb154bb6925",
+    "pa_fluency/results/paired_differences.json": "779d671927fbb7c35b08ed04ea8b6e8a17b48a73452fe84915aa28cae67bb63a",
+    "pa_fluency/results/per_seed.csv": "8a839ba01988142a2801530a90a5f724a3e2f3196773e8c43400daec80eb6d97",
+    "pa_fluency/results/per_seed.json": "c105616bda28feebe34880006a9ba2c3c0f3ce0d585608ad00a1561bad25827a",
+    "pa_fluency/results/readout.csv": "26460c92940d0196ba68aad473353f17b7270127e8493465f4638a0ec7539ca6",
+    "pa_fluency/results/readout.json": "b4ac2347e1b6e5bdefffd94fb4b86f849bb4727a23e4cce3a6361161bb356ea1",
+    "pa_fluency/results/reference-generation.pdf": "f04e7adfa1aa5622f0668bdbb67fa57ddf53e5009629bb80d489370fdd6cd93b",
+    "pa_fluency/results/reference-generation.png": "b5bb8716a51bad2c3f8ff7cd7babb332f956df5c191a8f2d053e8929696081ee",
+    "pa_fluency/results/reference-generation.svg": "84b5de3079470aae061763842876f0ca7457af705ea35bf408d92e9c802d7572",
+    "pa_fluency/results/reference_aggregate.csv": "f44824c34e27738f2467fea33f539cb326c16038f9766ad75cf0c26843e97236",
+    "pa_fluency/results/reference_aggregate.json": "6d3468fd421904c141b22e60787d69c21a72d9ea42b5f8d8086a571c46b46ff6",
+    "pa_fluency/results/reference_per_seed.csv": "060345f6909ba37fd51f094ecebec61641c71fa6a74e7a335500237eed3be45f",
+    "pa_fluency/results/reference_per_seed.json": "8273792dddc4d384d77e347df4a97e67c300788a0b98930cb30e01d23a7691f8",
+    "pa_fluency/results/stage_times.csv": "4fb5090cbe49759372ecec4dad83d7b8bfcdc37ef591f955ef3733a518eb83d7",
+    "pa_fluency/results/stage_times.json": "8601d742848111f4b64283d755e5829b5ef7711f3a5e7dcdb9f2f7776f1a864e",
+    "pa_fluency/results/status.json": "1ba7d182ffc9cf73f646b81b65d7c4ea0ec3f7ead5bba3d582793e73bbf08951"
+  },
+  "scientific_conclusion": "Modest GenPPL improvements over PA-R at nearly comparable low-guidance entropy/repetition; stronger-guidance tradeoffs and persistent semantic failures. No consistent direct-route advantage or demonstrated gain over A at matched entropy/repetition. One training seed; no noise/prior interaction claim.",
+  "status": "requirements_verified",
+  "verified_at_utc": "2026-10-28T23:15:16.074879+00:00"
+}

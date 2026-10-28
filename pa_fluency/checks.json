@@ -1,4 +1,8 @@
 {
+  "completion_audit": {
+    "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/completion_audit.json",
+    "scope": "Requirement coverage, evidence hashes and scientific interpretation; separate from artifact-integrity status."
+  },
   "cpu": {
     "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_fluency.py tests/test_adaptation.py tests/test_guidance_sweep.py tests/test_elf_reproducibility.py tests/test_generation_audit.py",
     "log": "/home/toolkit/ELF/artifacts/pa_fluency/cpu-checks.log",
@@ -78,7 +82,8 @@
     "throughput_note": "Recomputed from updates 9..16 (one full cadence). The first pilot report accidentally averaged updates 8..16, containing two policy updates; raw measured steps are retained."
   },
   "elf_handoff": {
-    "final_training_complete": false,
+    "final_training_complete": true,
+    "final_training_verified_utc": "2026-10-28T23:00:00.459318+00:00",
     "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/elf-handoff-audit-20261026.json",
     "same_fresh_initialization": true,
     "sha256": "cb3d83c6f0de1d82412cba78b54c441fdcf23c04f804c14414b2da67453d89d8",
@@ -108,9 +113,39 @@
     "readout_export_hashes_rechecked": true,
     "readout_rows": 24,
     "retained_milestones": 9,
-    "scope": "Completed adaptation and readouts; ELF training, native-568 diagnostics, generation, and final interpretation remain incomplete.",
+    "scope": "All adaptation milestones, readouts, final ELF states, both infilling views, screening and confirmation are now complete and audited.",
+    "scope_at_original_observation": "Completed adaptation and readouts; ELF training, native-568 diagnostics, generation, and final interpretation remain incomplete.",
     "status": "passed",
     "updates_per_arm": 38147
+  },
+  "final_artifact_audit": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pa_fluency.report --complete",
+    "log": "/home/toolkit/ELF/artifacts/pa_fluency/report-final.log",
+    "log_sha256": "e0cb2233fdeb85dccdc001d20facca29a65a70ebc12f6a74eb4df5534db1fa14",
+    "path": "/home/toolkit/ELF-pa-fluency/pa_fluency/results/artifact_audit.json",
+    "sha256": "0ece38e298864412ee9113370c9542de8d77e62cfa4f5187a43a0c7e75d3aabd",
+    "status": "passed"
+  },
+  "final_qualitative_reviews": {
+    "generation": {
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/qualitative_review.json",
+      "sha256": "fd6b5cdcd2d81ee002e6defda863a008bb66fa4e7d39b6618a6f015cf4400b78"
+    },
+    "infilling": {
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/report/qualitative_infilling_review.json",
+      "sha256": "c0d97a59f4287d128e7e44bf51031823798906df9b8dc088afbc003244a46dc5"
+    },
+    "status": "completed"
+  },
+  "final_reporting_checks": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_report.py",
+    "comparison_validation": "All 18 direct/stopped-latent and 18 local A comparisons rederived from audited seed-level metrics; exact seed coverage, differences and means checked. Historical seeds are not pooled.",
+    "log": "/home/toolkit/ELF/artifacts/pa_fluency/final-report-checks.log",
+    "log_sha256": "5b325438d293a758cb84834fe45d2bc3cf9d8a785e619ca04664b81df1142318",
+    "passed": 4,
+    "plot_source_sha256": "1e5616227b1c2068989bf716b20ceaa04157cf73e4686568f84980da3aff61fb",
+    "report_source_sha256": "cad0abcc028ffbcd5be3510d53bdaaa3c694cf00478380516c9dc5b8a1add0a4",
+    "status": "passed"
   },
   "production": {
     "PA-R_handoff": {
@@ -185,9 +220,13 @@
       "PA-R": "bb750417-656a-4ebd-9721-64b16aac7947",
       "PA-SG": "5e3324e7-bd20-46c2-a4fa-ae2bdbc8f3ea"
     },
-    "observed_utc": "2026-10-26T11:44:37.494310+00:00",
+    "observed_utc": "2026-10-28T22:55:52.714428+00:00",
+    "prior_observation": {
+      "observed_utc": "2026-10-26T11:44:37.494310+00:00",
+      "state": "PA-R ELF running; PA-SG and PA-E2E adaptation running"
+    },
     "release": "74d3d7e8d5b5d5e5fea20ef3bd86c76653e78367",
-    "state": "PA-R ELF running; PA-SG and PA-E2E adaptation running"
+    "state": "All three production workflows SUCCEEDED; final adaptation, ELF and screening complete"
   },
   "readout_provenance": {
     "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -m pytest -q tests/test_pa_report.py",
@@ -214,7 +253,8 @@
     "log": "/home/toolkit/ELF/artifacts/pa_fluency/report-checks.log",
     "log_sha256": "9fe38674613cd50e0834b659b78fe2eb6c0e61506d56e8e708e6775b70b3f498",
     "passed": 46,
-    "pending": "Full native568 GPU diagnostic execution and final artifact audit require completed production workflows.",
+    "pending": null,
+    "previous_pending_note": "Full native568 GPU diagnostic execution and final artifact audit require completed production workflows.",
     "status": "passed"
   },
   "shared_inputs": {

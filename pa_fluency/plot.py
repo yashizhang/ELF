@@ -59,6 +59,11 @@ def generation(directory, reference=False):
     arms = ("C", "D", "A_measured_local") if reference else ("PA-R", "PA-SG", "PA-E2E")
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     labels = []
+    repetition_max = max(r["repeated_4gram_fraction"] for r in rows
+                         if r["repeated_4gram_fraction"] is not None)
+    repetition_max = max(repetition_max, *(r["repeated_4gram_fraction"]["mean"] +
+        (r["repeated_4gram_fraction"]["sample_sd"] or 0) for r in aggregates
+        if r["repeated_4gram_fraction"]["mean"] is not None))
     for column, (sampler, title) in enumerate((("primary", "32 steps · gamma 1.5"), ("secondary", "64 steps · gamma 1.0"))):
         for panel, metric, ylabel in ((0, "gen_ppl", "GenPPL"), (1, "repeated_4gram_fraction", "Repeated 4-gram fraction")):
             ax = axes[panel, column]
@@ -77,7 +82,7 @@ def generation(directory, reference=False):
                     ax.errorbar(x["mean"], y["mean"], xerr=x["sample_sd"], yerr=y["sample_sd"], fmt="D",
                                 color=COLORS[arm], capsize=3, markersize=6, lw=1)
                     if panel == 0:
-                        labels.append(ax.annotate(f"{arm.replace('A_measured_local', 'A local')} · {row['sc_cfg']:g}",
+                        labels.append(ax.annotate(f"{row['sc_cfg']:g}",
                             (x["mean"], y["mean"]), xytext=(6, 6), textcoords="offset points", fontsize=8,
                             color=COLORS[arm], arrowprops={"arrowstyle": "-", "color": COLORS[arm], "lw": .5}))
             ax.axvspan(5.1, 5.2, color="#d3c18d", alpha=.15)
@@ -87,7 +92,7 @@ def generation(directory, reference=False):
             ax.margins(x=.15, y=.2)
         axes[0, column].set_title(title)
         axes[0, column].set_yscale("log")
-        axes[1, column].set_ylim(-.03, 1.03)
+        axes[1, column].set_ylim(0, max(.1, 1.15 * repetition_max))
     legend = [Line2D([], [], color=COLORS[a], marker="o", linestyle="none", label=a.replace("A_measured_local", "A local anchor")) for a in arms]
     legend.extend([Line2D([], [], color="gray", marker="o", markerfacecolor="none", linestyle="none", label="Screen n=250"),
                    Line2D([], [], color="gray", marker="D", linestyle="none", label="Confirmation mean ± SD, 3 seeds × 1,000")])

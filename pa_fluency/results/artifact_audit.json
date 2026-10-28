@@ -1,0 +1,187 @@
+{
+  "adaptation_milestones": 9,
+  "allocated_gpu_hours": 635.2622222222221,
+  "diagnostic_settings": 96,
+  "elf": {
+    "PA-E2E": {
+      "ema_hash": "e8efc7a743bebba33bf358a92a5f5c8f0c7b725d0f381a580a3f94e82b1d6aa4",
+      "encoder_export_hash": "0f581f81e541028332f1bc35b5caf02c63d5362388d599df5c3717577b68111f",
+      "encoder_state_hash": "ebf6581b3aa106d2c6081f418fed4188f636ca6086664e4a392ca6e9a60a3e23",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "85bc3e54a725bca89ac6af470ee9c4983930c2a912ca39bb5b56720bdac9269b",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank0_379be446377d41d693829e392069eb40.pt",
+          "sha256": "83a9472153ec81c1ec6549cd4ec0fc950f9ebba1e8aac23c99775cbdba01f940"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank1_5ef7e374b72646c4ba32b5bb7f27ea7d.pt",
+          "sha256": "1dce4b941dffe6a33aef9bfd3433ea2c5cdf6ca9ee51bcb2e23ef6e94e03a115"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank2_10caee9fdc1749b0aad151905555466f.pt",
+          "sha256": "f5f3c1d3ed2290c897626cb624e6da2dbe15d263c86a01739790223a91bca76a"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank3_55cb11630ef141178ba23500ee37117c.pt",
+          "sha256": "53e2f75b91921038326f6e905b282b86323cc85fbf901927a25b37def5930967"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank4_c7b4c5f0eaed4d0e81715319c53e6dd6.pt",
+          "sha256": "28691768a817f5f7e04227d064e571cdca906bd5e02a77b2e3e234ca6fb73945"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank5_016240bc6aac4399b897fb53b8283668.pt",
+          "sha256": "1c9718612c6261b165eec99563280dc99c10aae9f7fda4a66a24bad7fcfdd37a"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank6_3ae6e085ac964bc78ba0acbc4c7d56ff.pt",
+          "sha256": "4a6844b8f02ef470d67250b246167621e069912f1fa73eb9fa31872a31a376a8"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/optimizer_95090_rank7_233734363ce94985a4eb31c2df2a1147.pt",
+          "sha256": "5df9a03376912ae9aeb412e37f47de8bd14eb70fd3adb37756bed60930a9c4b5"
+        }
+      ],
+      "owt_mean": -0.0024512127988688018,
+      "owt_normalization_hash": "7924bf30d7a3b030defa7c0675ba3bef3be7448fa1e9e5922c0d1c850347a00b",
+      "owt_std": 0.18136546236313417,
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-E2E/elf/checkpoint_95090",
+      "sha256": "0cc673eb3916e23fe696e368303d815f0682c5306ffb6e03e577630f3c17868b",
+      "status": "passed",
+      "step": 95090
+    },
+    "PA-R": {
+      "ema_hash": "effa9646ac8811578955ea4f1d73cfd61f17b37b8d465783eaa39115ed58fa1a",
+      "encoder_export_hash": "5bc72c51499a2a8286a43b8e2f434c0274d9d388b8847323347ee0dacb1098a3",
+      "encoder_state_hash": "aee02909f43fbdb090c6594e744f7c43a417fca374611018e9c48ee6b3669e57",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "93468c4b8a83dac7e6781549f9c600300575bc0ff124e658b098649d32e70471",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank0_004a4fd04a4343bb9f0a79fd7f388709.pt",
+          "sha256": "f367bcd0d2e15ecb405866d5e81e1bb3c731b6e28b03686cca101f2df4d43875"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank1_d877135cf9ba4cbba2b4dc5af5176bcc.pt",
+          "sha256": "ba5437ed680d5b0f1b8835781da533b64c6545842ebd394315c1d890fc151b0f"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank2_b50b807f41e0405a9a11b6e21f741b0e.pt",
+          "sha256": "f823bb837188dc328846f3526c4930507dd00c52273d20c82657da2e488ad696"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank3_a826b7b4dbd149949d6f081c330527f8.pt",
+          "sha256": "322427e527a4c45ab242b682ac8860371af6366cf3d903838b6b9c4f16d27425"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank4_474372379399485a9143c592907d4577.pt",
+          "sha256": "86327b8df9dc18f3f09f929a6be0fd4bd67c518aa399f324ffdd722bbf4a0b1c"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank5_f7ec2bb52c4f4457a13c5314c0663fbf.pt",
+          "sha256": "30d5961b2a2041545de5e1c4b9113856e3470e40a1413196da8b9de665f204c9"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank6_3964ceedf3e2454a870b18c0657acdb6.pt",
+          "sha256": "b9561e3b68c14c27a568e551281f6c7626045edacc3cf09b148f48e92e557921"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/optimizer_95090_rank7_bef3fb9b8eb746ba96c268883af9589d.pt",
+          "sha256": "c834770c39453728cbddf951fc0c189ae3f643844f653d937a3a889d389062c7"
+        }
+      ],
+      "owt_mean": -0.0026095557060004924,
+      "owt_normalization_hash": "ee1dfe0ee7f4eb12d25c0501cdb5c073a1b4a73eb898f59f4b56eabd0ba9dba9",
+      "owt_std": 0.18173194472474385,
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-R/elf/checkpoint_95090",
+      "sha256": "bae3bb57bfcf17e71b6e589906b2257fbd768c2aad8941eecf2a9de5ffa8bc8d",
+      "status": "passed",
+      "step": 95090
+    },
+    "PA-SG": {
+      "ema_hash": "26ebbddf755a3f29bf01f11e2f30e74ab6669fb530c172973ea2add1c760f812",
+      "encoder_export_hash": "052bc6cb5ebe21080dfa8ecd199016ae93f55feee2da0601455a6f294d1dc352",
+      "encoder_state_hash": "b7b38c30578aed8dfc4ae4644c3ef686e6aa6c5ce750f1a3149b6525695bc1eb",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "e0deca59510f88deccd26851ed4f64ac106c1f950d2723c86bf78a7515f97ca3",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank0_6b053bb6c5fe4ae790cdf7679f5d9265.pt",
+          "sha256": "047164a09f319d1c9c1f34aa1200de4d0eeabe68eaab993a5707fd411c04e453"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank1_35c66e12b41345bebc9e89b5d5bb7004.pt",
+          "sha256": "ae4745d2ce2c071bf3dff3fcf2e234bd1343bd45b9c94a06efe323eea851d4a8"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank2_c966190b52634dd1bc79c878e4811662.pt",
+          "sha256": "518473127c7b4f281fd8ee7eddec87d9dc80c0d41404ab8e872a33c31080fe85"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank3_b65dea1bff6041ab9ffd93af399d9ba9.pt",
+          "sha256": "8cb04636548c7a48da07fd6c3556724f3cfa822ea292fcff694943b5a58b178c"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank4_e41f56346c174edda56adafa1ddca90a.pt",
+          "sha256": "0e09f691281e7326b17837aa3b7b3f740b80c49704ca15a58e66095f1f29ed12"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank5_bb2e7b460c5c492194f03131049c4365.pt",
+          "sha256": "91ea0926afee88fd3693e1611171435948ae48b3746d598f19b5a98ad66e67df"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank6_84c4624c8d3c4ee9a08290b6568eee28.pt",
+          "sha256": "6f90de27b3b3b13704c23ae320487006a59b695111558e737c1040883ccb3c9f"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/optimizer_95090_rank7_0e8e9357c3af4130944580bf204588eb.pt",
+          "sha256": "eeee524d90c0b3e592b68bb87c478a35be345f93c2c834dcf07e873de86b2abe"
+        }
+      ],
+      "owt_mean": -0.0028404217169544083,
+      "owt_normalization_hash": "90881bc23aff0d67532c6379858a8936e103ee12683d7bf6198602dd33edca4e",
+      "owt_std": 0.17991996661384957,
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/PA-SG/elf/checkpoint_95090",
+      "sha256": "ef36dafe0dc37f405f3a23bc82ba7775f2d8d9847bbcc433f8ae1427e1068251",
+      "status": "passed",
+      "step": 95090
+    }
+  },
+  "generated_samples": 70000,
+  "generation_settings": 118,
+  "reviewed_at_utc": "2026-10-28T23:00:00.459318+00:00",
+  "scope": "Training and generated-artifact integrity; scientific interpretation and fixed qualitative review remain separate requirements.",
+  "scoring_failures": 0,
+  "status": "verified_artifacts"
+}

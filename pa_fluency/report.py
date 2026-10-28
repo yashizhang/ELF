@@ -111,19 +111,17 @@ def readout_rows(root, shared, adaptation_audits, *, complete=False):
     return rows
 
 
-def paired(rows):
+def paired(rows, comparisons=(("PA-SG", "PA-R"), ("PA-E2E", "PA-R"))):
     groups = {}
     for row in rows:
         if row["stage"] == "confirmation":
             groups.setdefault((row["arm"], row["sampler"], row["sc_cfg"]), {})[row["seed"]] = row
     result = []
-    # Keep every measured treatment/control pair. Entropy and repetition
+    # Keep every measured pair for the requested arm contrasts. Entropy and repetition
     # differences accompany PPL; none of these pairs imply exact matching.
     for left, left_seeds in sorted(groups.items()):
-        if left[0] not in ("PA-SG", "PA-E2E"):
-            continue
         for right, right_seeds in sorted(groups.items()):
-            if right[0] != "PA-R" or right[1] != left[1]:
+            if (left[0], right[0]) not in comparisons or right[1] != left[1]:
                 continue
             assert set(left_seeds) == set(right_seeds) == {20, 21, 22}
             row = {"left_arm": left[0], "right_arm": right[0], "sampler": left[1], "left_sc_cfg": left[2],
@@ -355,9 +353,13 @@ def main():
     tables(destination, "per_seed", rows)
     tables(destination, "aggregate", aggregate(rows))
     tables(destination, "paired_differences", paired(rows))
+    tables(destination, "latent_route_differences", paired(rows, (("PA-E2E", "PA-SG"),)))
     historical = references(evidence)
     tables(destination, "reference_per_seed", historical)
     tables(destination, "reference_aggregate", aggregate(historical))
+    local_a = [r for r in historical if r["arm"] == "A_measured_local"]
+    tables(destination, "local_A_differences", paired(rows + local_a,
+        tuple((arm, "A_measured_local") for arm in ARMS)))
     old_root = Path(read_json(ROOT / "guidance_sweep/inputs.json")["artifact_root"])
     for sampler in SAMPLERS:
         for seed in (20, 21, 22):
