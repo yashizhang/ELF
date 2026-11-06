@@ -53,16 +53,20 @@ def training_rows(root, complete):
             assert sorted(retained) == list(range(1, 38148))
         invocations, previous_step = [], 0
         for row in raw:
-            if not invocations or row["updates"] <= previous_step or row["invocation_start_update"] != invocations[-1]["invocation_start_update"]:
+            if not invocations or row["updates"] <= previous_step or row.get("invocation_id") != invocations[-1].get("invocation_id"):
                 invocations.append(row)
             else:
                 invocations[-1] = row
             previous_step = row["updates"]
-        counts.extend({"arm": arm, "observed_invocation": index, "invocation_start_update": r["invocation_start_update"],
+        final_counts = {read_json(p)["invocation_id"]: read_json(p) for p in (root / arm / "adaptation").glob("scorer-invocation-*.json")}
+        counts.extend({"arm": arm, "observed_invocation": index, "invocation_id": r.get("invocation_id"), "invocation_start_update": r["invocation_start_update"],
             "last_logged_update": r["updates"], "actual_scorer_calls": r["scorer_calls_this_invocation_global"],
             "actual_scorer_tokens": r["scorer_tokens_this_invocation_global"],
-            "scope": "Observed calls through the last logged update, including component/held-out scoring and replayed updates; excludes later diagnostics and any unfinished forward"}
+            "scope": "Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update.",
+            **final_counts.get(r.get("invocation_id"), {})}
             for index, r in enumerate(invocations))
+        if complete:
+            assert invocations[-1]["invocation_id"] in final_counts
         for step, row in sorted(retained.items()):
             assert row["updates"] == step and row["nominal_positions"] == step * 512 * 512
             assert row["invalid_outputs"] == 0

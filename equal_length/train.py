@@ -19,9 +19,18 @@ from t5_adaptation.common import (ROOT, append_json, atomic_json, file_hash, ini
     object_hash, rank, read_json, restore_rng, rng_state, runtime_info, seed_all, state_hash, world_size)
 from t5_adaptation.corruption import SpanCollator
 from t5_adaptation.data import ContiguousRankBatches, PackedC4
-from t5_adaptation.train import optimizer_for, schedule_for
+from t5_adaptation.train import optimizer_for as retained_optimizer_for, schedule_for
 from .objective import ARMS, EqualLengthScorer, FluencyObjective
 from .prepare import runtime_hashes
+
+
+def optimizer_for(model, cfg):
+    optimizer = retained_optimizer_for(model, cfg)
+    # Keep the same AdamW formula/hyperparameters with a stable per-tensor
+    # kernel path after optimizer-state reallocation on checkpoint restore.
+    for group in optimizer.param_groups:
+        group["foreach"] = False
+    return optimizer
 
 
 def validate(cfg, device):
@@ -97,8 +106,12 @@ def component_gradients(wrapped, batch, update, scorer):
     return result
 
 
-def training_step(wrapped, batch, update, scorer, optimizer, scheduler):
+def training_step(wrapped, batch, update, scorer, optimizer, scheduler, trace=None):
     optimizer.zero_grad(set_to_none=True)
+    if trace is not None:
+        trace["model_before"] = state_hash(wrapped.module.state_dict())
+        trace["optimizer_before"] = state_hash({f"{i}/{k}": v for i, p in enumerate(wrapped.module.parameters())
+            for k, v in optimizer.state[p].items() if torch.is_tensor(v)})
     with torch.autocast("cuda", dtype=torch.bfloat16):
         result = wrapped(batch, update, scorer)
     finite = torch.isfinite(result["loss"]).int()
@@ -107,8 +120,13 @@ def training_step(wrapped, batch, update, scorer, optimizer, scheduler):
         raise FloatingPointError(f"Nonfinite update {update}")
     result["loss"].backward()
     norm = torch.nn.utils.clip_grad_norm_(wrapped.module.parameters(), 1., error_if_nonfinite=True)
+    if trace is not None:
+        trace["clipped_gradients"] = state_hash({k: p.grad for k, p in wrapped.module.named_parameters() if p.grad is not None})
     optimizer.step()
     scheduler.step()
+    if trace is not None:
+        trace["optimizer_after"] = state_hash({f"{i}/{k}": v for i, p in enumerate(wrapped.module.parameters())
+            for k, v in optimizer.state[p].items() if torch.is_tensor(v)})
     return result, norm
 
 
@@ -150,6 +168,9 @@ def main():
         counters = checkpoint.load(latest, objective, optimizer, scheduler, identity)
     wrapped = DDP(objective, device_ids=[device.index], broadcast_buffers=False, gradient_as_bucket_view=True)
     start = counters["updates"]
+    invocation = [f"{start}-{time.time_ns()}" if rank() == 0 else None]
+    dist.broadcast_object_list(invocation, src=0)
+    invocation_id = invocation[0]
     end = min(cfg["updates"], args.smoke_updates or cfg["updates"], start + args.stop_after if args.stop_after else cfg["updates"])
     milestones = {math.ceil(n / (512 * 512)) for n in cfg["diagnostic_positions"]}
     from .diagnostics import diagnose
@@ -218,7 +239,8 @@ def main():
             "max_memory_bytes": torch.cuda.max_memory_allocated(), "auxiliary_coefficient": .4 if auxiliary else 0,
             "component_gradient_norms": components, "invalid_outputs": 0,
             "scorer_calls_this_invocation_global": actual_calls[0].item(), "scorer_tokens_this_invocation_global": actual_calls[1].item(),
-            "invocation_start_update": start, "gradient_clipped": norm.item() > 1., **variance}
+            "invocation_start_update": start, "invocation_id": invocation_id,
+            "gradient_clipped": norm.item() > 1., **variance}
         if rank() == 0:
             append_json(out / "train.jsonl", entry)
             atomic_json(out / "status.json", {"state": "running", **entry})
@@ -242,7 +264,13 @@ def main():
             diagnose(objective, scorer, shared, cfg, device, out, step)
         if step == end:
             assert all(p.grad is None and not p.requires_grad and p._version == versions[n] for n, p in scorer.scorer.model.named_parameters())
+            final_calls = torch.tensor([scorer.calls, scorer.tokens, scorer.cache_hits], device=device, dtype=torch.long)
+            dist.all_reduce(final_calls)
             if rank() == 0:
+                atomic_json(out / f"scorer-invocation-{invocation_id}.json", {"invocation_id": invocation_id,
+                    "invocation_start_update": start, "last_update": step, "actual_scorer_calls": final_calls[0].item(),
+                    "actual_scorer_tokens": final_calls[1].item(), "source_anchor_cache_hits": final_calls[2].item(),
+                    "includes_all_completed_diagnostics": True})
                 atomic_json(out / "status.json", {"state": "smoke_complete" if args.smoke_updates else "completed" if step == cfg["updates"] else "checkpointed", **counters, "teacher_unchanged": True})
     dist.barrier()
     dist.destroy_process_group()

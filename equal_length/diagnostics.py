@@ -10,6 +10,7 @@ from t5_adaptation.data import PackedC4
 @torch.no_grad()
 def diagnose(objective, scorer, shared, cfg, device, out, update):
     saved, training = rng_state(), objective.training
+    before_calls, before_tokens = scorer.calls, scorer.tokens
     objective.eval()
     rows = []
     try:
@@ -31,10 +32,13 @@ def diagnose(objective, scorer, shared, cfg, device, out, update):
                 "student_mode": "normal evaluation", "auxiliary_noise": "0.95h+0.10epsilon; fixed example stream across milestones"})
         gathered = [None] * world_size()
         dist.all_gather_object(gathered, rows)
+        counts = torch.tensor([scorer.calls - before_calls, scorer.tokens - before_tokens], device=device, dtype=torch.long)
+        dist.all_reduce(counts)
         if rank() == 0:
             merged = sorted([r for group in gathered for r in group], key=lambda r: r["id"])
             assert len(merged) == cfg["diagnostic_examples"]
-            atomic_json(out / f"diagnostics-{update:06d}.json", {"state": "completed", "arm": cfg["arm"], "update": update, "rows": merged})
+            atomic_json(out / f"diagnostics-{update:06d}.json", {"state": "completed", "arm": cfg["arm"], "update": update, "rows": merged,
+                "actual_scorer_calls": counts[0].item(), "actual_scorer_tokens": counts[1].item()})
     finally:
         objective.train(training)
         restore_rng(saved)
