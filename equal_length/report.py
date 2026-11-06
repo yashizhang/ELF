@@ -13,7 +13,7 @@ from guidance_sweep.report import aggregate, audit_setting
 from guidance_sweep.submit import LIVE, statuses
 from pa_fluency.audit import elf_final
 from pa_fluency.report import tables, paired, verify_aggregates, references, generation as historical_pa_generation
-from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_hash, read_json
+from t5_adaptation.common import ROOT, atomic_json, directory_manifest, file_hash, object_hash, read_json
 from t5_adaptation.data import PackedC4
 from .audit import adaptation, diagnostic, MILESTONES
 from .objective import ARMS
@@ -177,6 +177,8 @@ def main():
     evidence.mkdir(exist_ok=True)
     study = read_json(ROOT / "equal_length/study.json")
     assert file_hash(ROOT / "GOAL.md") == study["goal_sha256"]
+    assert object_hash(read_json(ROOT / "equal_length/student_decoder_contract.json")) == study["decoder_contract_sha256"]
+    assert object_hash(read_json(ROOT / "equal_length/teacher_contract.json")) == study["teacher_contract_sha256"]
     scheduler = statuses(root, read_json(root / "submission.json"))
     live = progress(root, scheduler)
     atomic_json(destination / "status.json", {"state": "incomplete", "observed_utc": scheduler["observed_at_utc"],

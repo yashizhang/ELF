@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from t5_adaptation.common import ROOT, atomic_json, file_hash, read_json
+from t5_adaptation.common import ROOT, atomic_json, file_hash, object_hash, read_json
 from .prepare import QUAL, runtime_hashes
 
 
@@ -20,6 +20,9 @@ def main():
     assert tests["test_sha256"] == file_hash(ROOT / "tests/test_equal_length.py")
     assert tests["junit_sha256"] == file_hash(tests["junit_path"])
     assert smoke["implementation"] == runtime_hashes()
+    assert object_hash(read_json(ROOT / "equal_length/student_decoder_contract.json")) == study["decoder_contract_sha256"]
+    assert object_hash(read_json(ROOT / "equal_length/teacher_contract.json")) == study["teacher_contract_sha256"]
+    assert smoke["nccl_algo"] == "Ring" and smoke["deterministic_algorithms"]
     assert sorted(w["rank"] for w in smoke["workers"]) == list(range(8))
     assert all(set(w["arms"]) == set(study["arms"]) for w in smoke["workers"])
     assert prior["status"] == "FAIL" and prior["numeric_utility_gates_passed"]
