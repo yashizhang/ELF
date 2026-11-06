@@ -1,31 +1,31 @@
 [
   {
-    "actual_scorer_calls": 23832,
-    "actual_scorer_tokens": 13509542,
+    "actual_scorer_calls": 28104,
+    "actual_scorer_tokens": 15931179,
     "arm": "T5-11B-A",
     "invocation_id": "0-1793952953122629664",
     "invocation_start_update": 0,
-    "last_logged_update": 11844,
+    "last_logged_update": 13975,
     "observed_invocation": 0,
     "scope": "Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
   },
   {
-    "actual_scorer_calls": 23064,
-    "actual_scorer_tokens": 13074342,
+    "actual_scorer_calls": 27208,
+    "actual_scorer_tokens": 15423275,
     "arm": "T5-11B-B",
     "invocation_id": "0-1793953250971414925",
     "invocation_start_update": 0,
-    "last_logged_update": 11463,
+    "last_logged_update": 13527,
     "observed_invocation": 0,
     "scope": "Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
   },
   {
-    "actual_scorer_calls": 48848,
-    "actual_scorer_tokens": 27690306,
+    "actual_scorer_calls": 57704,
+    "actual_scorer_tokens": 32710313,
     "arm": "T5-11B-C",
     "invocation_id": "0-1793953250615373994",
     "invocation_start_update": 0,
-    "last_logged_update": 16167,
+    "last_logged_update": 19103,
     "observed_invocation": 0,
     "scope": "Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
   }
