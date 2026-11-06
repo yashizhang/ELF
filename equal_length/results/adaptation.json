@@ -54,6 +54,24 @@
     "wall_seconds": 8550.088093981147
   },
   {
+    "arm": "T5-11B-B",
+    "auxiliary_encoder_sequences": 11440,
+    "checkpoint_sha256": "4f66cf1135f29d5a070760a6edc70dc0946b22508a2ef03efeddcd97dfe38862",
+    "encoder_state_hash": "36fbb25b9da6c4b95677bd7ce3b30a9dc1a75ea06a88fc35a66e4661dcdad0e1",
+    "gpu_hours": 57.19639775166909,
+    "gradient_diagnostic_updates": 11,
+    "native_target_tokens": 669265169,
+    "nominal_positions": 3000238080,
+    "policy_decoder_steps": 6485032,
+    "policy_sequences": 11440,
+    "source_examples": 5859840,
+    "source_tokens": 3328389120,
+    "teacher_evaluations": 22792,
+    "teacher_tokens": 12920186,
+    "updates": 11445,
+    "wall_seconds": 25738.378987569362
+  },
+  {
     "arm": "T5-11B-C",
     "auxiliary_encoder_sequences": 3808,
     "checkpoint_sha256": "190c3f67ce8c55ff8e7574fb9afc27040b58f9a2f35ffe971ae0c334d0d76556",
