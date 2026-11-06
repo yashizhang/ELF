@@ -16,7 +16,12 @@ def main():
     prior = read_json(QUAL / "decision.json")
     study = read_json(ROOT / "equal_length/study.json")
     assert smoke["status"] == "passed" and tests["status"] == "passed"
+    assert tests["objective_sha256"] == file_hash(ROOT / "equal_length/objective.py")
+    assert tests["test_sha256"] == file_hash(ROOT / "tests/test_equal_length.py")
+    assert tests["junit_sha256"] == file_hash(tests["junit_path"])
     assert smoke["implementation"] == runtime_hashes()
+    assert sorted(w["rank"] for w in smoke["workers"]) == list(range(8))
+    assert all(set(w["arms"]) == set(study["arms"]) for w in smoke["workers"])
     assert prior["status"] == "FAIL" and prior["numeric_utility_gates_passed"]
     assert prior["scoring_precision"] == "fp32" and prior["gumbel_interface_ready"] and prior["vocabulary_compatible"]
     assert smoke["teacher_hash_before"] == smoke["teacher_hash_after"]
