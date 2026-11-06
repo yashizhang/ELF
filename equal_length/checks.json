@@ -11,12 +11,13 @@
     "frozen teacher and detached anchor",
     "unchanged native loss",
     "clean complete-source encoder and raw/normalized perturbation coordinates",
-    "mild corruption fixtures retain source UNK in the anchor and construct only allowed candidate IDs"
+    "mild corruption fixtures retain source UNK in the anchor and construct only allowed candidate IDs",
+    "nonzero antithetic injection reaches the actual student encoder/shared weights and not explicit decoder parameters"
   ],
-  "junit_path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/unit-tests-v2.xml",
-  "junit_sha256": "54e40218dc3f7069385edfa7914e1e0ff7d2f1d72d57440ab24f981bc388128c",
+  "junit_path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/unit-tests-v3.xml",
+  "junit_sha256": "0dfc56414162a617c3a16e93ac268c39fd7092fe74e254c41b54f260d31cc805",
   "objective_sha256": "794007250fd6759c11193ad1acc1849bf427a7f659e27780693fa22398362971",
   "status": "passed",
-  "test_sha256": "a918badb7557ea4339d9bfdd8b4124b3111358e075dc374b6019bfd7e7c1c955",
-  "tests": 17
+  "test_sha256": "ef04c2355fb97d03d45bce735f6c17fbd7bf8005266cb0b8d4af7a7f7bc212e4",
+  "tests": 18
 }

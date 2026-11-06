@@ -31,6 +31,13 @@ def main():
     assert smoke["matched_a_b_forward"] and smoke["exact_resume_all_three_arms"]
     for name, sha in study["qualification_evidence"].items():
         assert file_hash(QUAL / name) == sha
+    initial_signal = {}
+    for arm in study["arms"]:
+        observations = [row for worker in smoke["workers"] for row in worker["arms"][arm]["updates"] if row["auxiliary"]]
+        initial_signal[arm] = {"parent_decisions": len(observations), "positive_cost_parents": sum(r["cost"] > 0 for r in observations),
+            "mean_cost": sum(r["cost"] for r in observations) / len(observations),
+            "meaning": "Startup smoke only; inactive hinges correctly supply zero auxiliary gradient, not evidence of downstream quality"}
+    mild = [row for worker in smoke["workers"] for row in worker["mild_diagnostics"]]
     decision = {"version": 1, "status": "PASS", "scope": "Owner-approved equal scored T5 content lengths, exact-L original T5-small autoregressive decoder, common frozen FP32 11B teacher",
         "teacher": prior["teacher"], "teacher_precision": "fp32", "historical_decision": "FAIL preserved unchanged under its previous cross-length contract",
         "reused_evidence": study["qualification_evidence"], "reused_utility_gates": prior["numeric_gates"]["utility"],
@@ -41,6 +48,9 @@ def main():
         "teacher_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
         "protocol_sha256": file_hash(ROOT / "equal_length/PROTOCOL.md"),
         "goal_sha256": file_hash(ROOT / "GOAL.md"), "next_stage": "All three prescribed adaptation/ELF/evaluation pipelines",
+        "initial_signal": initial_signal,
+        "mild_same_length_diagnostics": {str(f): {"cases": sum(r["fraction"] == f for r in mild),
+            "higher_candidate_nll": sum(r["fraction"] == f and r["gap"] > 0 for r in mild)} for f in (.01, .05)},
         "limitations": ["EOS preference after approximately 256 positions remains context-dependent", "Equal lengths exclude shortening, without proving calibration or exploit resistance", "One training seed per estimator; C optimizes a different smoothed greedy-output encoder route"]}
     atomic_json(root / "equal_length_qualification.json", decision)
     atomic_json(ROOT / "equal_length/qualification.json", decision)

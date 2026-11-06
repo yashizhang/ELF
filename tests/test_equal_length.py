@@ -88,6 +88,25 @@ def test_antithetic_quadratic_matches_analytic_smoothed_gradient_without_dimensi
     assert torch.count_nonzero(torch.autograd.grad(zero, h)[0]) == 0
 
 
+def test_c_nonzero_cost_difference_reaches_encoder_without_explicit_decoder_gradient():
+    student = model().train()
+    objective = FluencyObjective(student, Tokens(), "T5-11B-C", .3, 1.2)
+    class FixedCosts:
+        calls = tokens = 0
+        def pair(self, source, candidate, targets):
+            self.calls += 1
+            self.tokens += len(source) + len(candidate)
+            cost = torch.tensor(2. if self.calls == 1 else .25)
+            return cost, torch.tensor(1.), 1. + cost
+    source = torch.tensor([[4, 5, 6, 7]])
+    out = objective.auxiliary(source, torch.ones_like(source), 8, FixedCosts())
+    out["auxiliary"].backward()
+    assert out["injected_gradient_norm"] > 0
+    assert any(p.grad is not None and torch.count_nonzero(p.grad) for n, p in student.named_parameters() if n.startswith("encoder."))
+    assert student.shared.weight.grad is not None and torch.count_nonzero(student.shared.weight.grad)
+    assert all(p.grad is None for n, p in student.named_parameters() if n.startswith("decoder."))
+
+
 def test_dropout_and_counter_streams_replay_without_touching_native_rng():
     state = torch.get_rng_state().clone()
     with isolated_dropout(torch.device("cpu"), stream_seed(8, "decoder_dropout", worker=0)):

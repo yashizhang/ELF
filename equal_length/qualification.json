@@ -1,0 +1,756 @@
+{
+  "decoder_contract_sha256": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b",
+  "focused_tests_sha256": "7d5d490c1c4dcb25183134ace4c82071a396cc39010311e33ccc7b3aae758417",
+  "goal_sha256": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541",
+  "historical_decision": "FAIL preserved unchanged under its previous cross-length contract",
+  "implementation": {
+    "equal_length/configs/common.yml": "387f76e1cf63d2be95835c70f24996f08e802d715bf285d79c1c602f3c876512",
+    "equal_length/configs/t5-11b-a.yml": "e1e7c5a954fe30e1315581794a83d34afe2061a8691508f30374e30fe78d7b85",
+    "equal_length/configs/t5-11b-b.yml": "3f9275ab2a63f7422f5abd056e0953a3f0515bb422da592e609b32c5d84fe7bc",
+    "equal_length/configs/t5-11b-c.yml": "3cee5b8463a6b1f387bd28f69730fa9edd24a2ac39b8f953cf57efcbbe3ea93b",
+    "equal_length/diagnostics.py": "9a4e9449694573f3c9643953e50269af02db84a4ad2afbaef2972b0e09488345",
+    "equal_length/export.py": "ce317d35ed041627993fb8821801e89f5e7b622d35269117126df570d83c0141",
+    "equal_length/objective.py": "794007250fd6759c11193ad1acc1849bf427a7f659e27780693fa22398362971",
+    "equal_length/student_decoder_contract.json": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b",
+    "equal_length/study.json": "ad38e169d0ef6e9487700a368c80dbe6519c4a5c21570e0a17631aa8b65230a5",
+    "equal_length/teacher_contract.json": "0e2d935a48d329b70ee97923204b2f83749e35a1b9332833144dcaf93052ef63",
+    "equal_length/train.py": "aa97a56bf2af4d441cb27229d5125ab69ec1943279065f9d517012544e4aaf31",
+    "src/t5_adaptation/checkpoint.py": "997f6681cc2739ffa7b8d105f25a72d7245d5f6aca7751099c00ee46b4a22cf6",
+    "src/t5_adaptation/corruption.py": "7a1b40d7b1ab4495c0ccb53f9a114c5fd4c7815f8adc633a41190e6776bb9744",
+    "src/t5_adaptation/train.py": "fc44dad23abd25121ef3e5a08693bade6a3552cd2fc6e1b598d51bada0902b12",
+    "teacher_qualification/scorer.py": "efe31b0f0d8ace360116353dafac2dc202e3969c68dbf456352d237a513d711c"
+  },
+  "initial_signal": {
+    "T5-11B-A": {
+      "mean_cost": 1.4659882187843323,
+      "meaning": "Startup smoke only; inactive hinges correctly supply zero auxiliary gradient, not evidence of downstream quality",
+      "parent_decisions": 16,
+      "positive_cost_parents": 16
+    },
+    "T5-11B-B": {
+      "mean_cost": 1.468561828136444,
+      "meaning": "Startup smoke only; inactive hinges correctly supply zero auxiliary gradient, not evidence of downstream quality",
+      "parent_decisions": 16,
+      "positive_cost_parents": 16
+    },
+    "T5-11B-C": {
+      "mean_cost": 0.0,
+      "meaning": "Startup smoke only; inactive hinges correctly supply zero auxiliary gradient, not evidence of downstream quality",
+      "parent_decisions": 16,
+      "positive_cost_parents": 0
+    }
+  },
+  "limitations": [
+    "EOS preference after approximately 256 positions remains context-dependent",
+    "Equal lengths exclude shortening, without proving calibration or exploit resistance",
+    "One training seed per estimator; C optimizes a different smoothed greedy-output encoder route"
+  ],
+  "mild_same_length_diagnostics": {
+    "0.01": {
+      "cases": 8,
+      "higher_candidate_nll": 5
+    },
+    "0.05": {
+      "cases": 8,
+      "higher_candidate_nll": 8
+    }
+  },
+  "next_stage": "All three prescribed adaptation/ELF/evaluation pipelines",
+  "protocol_sha256": "3a768277fd24c614ae8296805ac43afe24067969a0bc1c00162f76e1b40e2a65",
+  "reused_evidence": {
+    "audit.json": "42e834f0a17ab868a19273739bafe025a492a9486ce6155217131976c25246af",
+    "checks.json": "13d8c62c73611f411bf55e7bd4d6247869982f994d6cf52441d827f79d6e3884",
+    "decision.json": "bba9806ef7d2ef96f6b6814f7d3949f0f0c33b74fd0fad3a388ad2a090d839b5",
+    "evidence.json": "c3481fc2b8317b5595622187a1d034aa087513588929da6d4f8081e872e711bf",
+    "metrics.json": "9c93d448bae3c9253dd705de9d9e42eda5e21641983b401346728600454480dd",
+    "scorer_contract_v2.json": "47740b5ea58c352de5e0da22699f3fea29410bc7b2a77c5a476fad7a0b3c5e48",
+    "vocabulary.json": "a6d87ef7b1a8101b9ae4af0429b4edd184d07a22c63b08ad7c80c55906eff0ea"
+  },
+  "reused_gumbel_interface": {
+    "fixtures": 17,
+    "max_hard_forward_error": 0.0,
+    "minimum_input_embedding_gradient_norm": 0.011879513040184975,
+    "minimum_last_position_gradient_norm": 0.00020926537399645895,
+    "minimum_logit_gradient_norm": 0.05943455547094345,
+    "teacher_weight_hash_after": "ffc7954aa43f56488cd9954330c52dab7d30ec05e4267ea98ebfe9ec9a7abff1",
+    "teacher_weight_hash_before": "ffc7954aa43f56488cd9954330c52dab7d30ec05e4267ea98ebfe9ec9a7abff1",
+    "tolerance": 0.0001
+  },
+  "reused_numerical": {
+    "comparison": {
+      "eligible_gaps": 46,
+      "gaps": [
+        {
+          "bf16": 2.4409286975860596,
+          "eligible": true,
+          "fp32": 2.4428396224975586,
+          "id": "c4-128-000",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.06778597831726074,
+          "eligible": false,
+          "fp32": 0.06767582893371582,
+          "id": "c4-128-000",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.157761812210083,
+          "eligible": true,
+          "fp32": 2.1602697372436523,
+          "id": "c4-128-001",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.046859025955200195,
+          "eligible": false,
+          "fp32": 0.04661226272583008,
+          "id": "c4-128-001",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.8797788619995117,
+          "eligible": true,
+          "fp32": 2.8791818618774414,
+          "id": "c4-128-002",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.2927827835083008,
+          "eligible": true,
+          "fp32": 0.2919929027557373,
+          "id": "c4-128-002",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.4167678356170654,
+          "eligible": true,
+          "fp32": 2.4140102863311768,
+          "id": "c4-128-003",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.25430870056152344,
+          "eligible": true,
+          "fp32": 0.2540702819824219,
+          "id": "c4-128-003",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.6789621114730835,
+          "eligible": true,
+          "fp32": 2.6806445121765137,
+          "id": "c4-128-004",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.14817583560943604,
+          "eligible": true,
+          "fp32": 0.1481175422668457,
+          "id": "c4-128-004",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.935966730117798,
+          "eligible": true,
+          "fp32": 2.932340621948242,
+          "id": "c4-128-005",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.491870641708374,
+          "eligible": true,
+          "fp32": 0.49058103561401367,
+          "id": "c4-128-005",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.074319362640381,
+          "eligible": true,
+          "fp32": 2.072650671005249,
+          "id": "c4-128-006",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.2434978485107422,
+          "eligible": true,
+          "fp32": 0.24388957023620605,
+          "id": "c4-128-006",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.4450325965881348,
+          "eligible": true,
+          "fp32": 2.4441049098968506,
+          "id": "c4-128-007",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.1463170051574707,
+          "eligible": true,
+          "fp32": 0.14642548561096191,
+          "id": "c4-128-007",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.3819947242736816,
+          "eligible": true,
+          "fp32": 2.3806710243225098,
+          "id": "c4-256-000",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.05888962745666504,
+          "eligible": false,
+          "fp32": 0.05777883529663086,
+          "id": "c4-256-000",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.294994831085205,
+          "eligible": true,
+          "fp32": 2.2925240993499756,
+          "id": "c4-256-001",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.08580422401428223,
+          "eligible": false,
+          "fp32": 0.08588957786560059,
+          "id": "c4-256-001",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.005641460418701,
+          "eligible": true,
+          "fp32": 2.003850221633911,
+          "id": "c4-256-002",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.07766389846801758,
+          "eligible": false,
+          "fp32": 0.07812809944152832,
+          "id": "c4-256-002",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.4563324451446533,
+          "eligible": true,
+          "fp32": 2.4524712562561035,
+          "id": "c4-256-003",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": -0.0013921260833740234,
+          "eligible": false,
+          "fp32": -0.0022974014282226562,
+          "id": "c4-256-003",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.4541711807250977,
+          "eligible": true,
+          "fp32": 2.4538936614990234,
+          "id": "c4-256-004",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.0888361930847168,
+          "eligible": false,
+          "fp32": 0.08855557441711426,
+          "id": "c4-256-004",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.061185598373413,
+          "eligible": true,
+          "fp32": 2.062152147293091,
+          "id": "c4-256-005",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.09697508811950684,
+          "eligible": false,
+          "fp32": 0.0970146656036377,
+          "id": "c4-256-005",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.8609118461608887,
+          "eligible": true,
+          "fp32": 2.857466459274292,
+          "id": "c4-256-006",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.09351825714111328,
+          "eligible": false,
+          "fp32": 0.0928041934967041,
+          "id": "c4-256-006",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.4288721084594727,
+          "eligible": true,
+          "fp32": 2.428091526031494,
+          "id": "c4-256-007",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.15457487106323242,
+          "eligible": true,
+          "fp32": 0.15502071380615234,
+          "id": "c4-256-007",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.0806350708007812,
+          "eligible": true,
+          "fp32": 1.0363655090332031,
+          "id": "c4-568-000",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": -0.06063556671142578,
+          "eligible": false,
+          "fp32": -0.05980205535888672,
+          "id": "c4-568-000",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 0.28996944427490234,
+          "eligible": true,
+          "fp32": 0.29476165771484375,
+          "id": "c4-568-001",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.034150123596191406,
+          "eligible": false,
+          "fp32": 0.03420543670654297,
+          "id": "c4-568-001",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.3894615173339844,
+          "eligible": true,
+          "fp32": 1.3634567260742188,
+          "id": "c4-568-002",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.011266708374023438,
+          "eligible": false,
+          "fp32": 0.008605003356933594,
+          "id": "c4-568-002",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.3567733764648438,
+          "eligible": true,
+          "fp32": 1.3570785522460938,
+          "id": "c4-568-003",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.018723487854003906,
+          "eligible": false,
+          "fp32": 0.020224571228027344,
+          "id": "c4-568-003",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.4527244567871094,
+          "eligible": true,
+          "fp32": 1.450688362121582,
+          "id": "c4-568-004",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.026465415954589844,
+          "eligible": false,
+          "fp32": 0.04051399230957031,
+          "id": "c4-568-004",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 0.7309398651123047,
+          "eligible": true,
+          "fp32": 0.7266311645507812,
+          "id": "c4-568-005",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.007431983947753906,
+          "eligible": false,
+          "fp32": 0.009599685668945312,
+          "id": "c4-568-005",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.160355567932129,
+          "eligible": true,
+          "fp32": 1.1723051071166992,
+          "id": "c4-568-006",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": -0.0218505859375,
+          "eligible": false,
+          "fp32": -0.05462360382080078,
+          "id": "c4-568-006",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.1596498489379883,
+          "eligible": true,
+          "fp32": 1.1959009170532227,
+          "id": "c4-568-007",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.07806873321533203,
+          "eligible": false,
+          "fp32": 0.08500194549560547,
+          "id": "c4-568-007",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 1.7038769721984863,
+          "eligible": true,
+          "fp32": 1.704822063446045,
+          "id": "c4-64-000",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.14630794525146484,
+          "eligible": true,
+          "fp32": 0.14638996124267578,
+          "id": "c4-64-000",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.590087890625,
+          "eligible": true,
+          "fp32": 2.5800628662109375,
+          "id": "c4-64-001",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.21816158294677734,
+          "eligible": true,
+          "fp32": 0.2166433334350586,
+          "id": "c4-64-001",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 3.6268560886383057,
+          "eligible": true,
+          "fp32": 3.6132665872573853,
+          "id": "c4-64-002",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.56711745262146,
+          "eligible": true,
+          "fp32": 0.562332034111023,
+          "id": "c4-64-002",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.344630479812622,
+          "eligible": true,
+          "fp32": 2.3438282012939453,
+          "id": "c4-64-003",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.08653569221496582,
+          "eligible": false,
+          "fp32": 0.08688664436340332,
+          "id": "c4-64-003",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.02763295173645,
+          "eligible": true,
+          "fp32": 2.0274481773376465,
+          "id": "c4-64-004",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.45807719230651855,
+          "eligible": true,
+          "fp32": 0.4588456153869629,
+          "id": "c4-64-004",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 3.3814558386802673,
+          "eligible": true,
+          "fp32": 3.3678951263427734,
+          "id": "c4-64-005",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.4597148299217224,
+          "eligible": true,
+          "fp32": 0.45889830589294434,
+          "id": "c4-64-005",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.683471202850342,
+          "eligible": true,
+          "fp32": 2.6842660903930664,
+          "id": "c4-64-006",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.2585763931274414,
+          "eligible": true,
+          "fp32": 0.25879883766174316,
+          "id": "c4-64-006",
+          "sign_agrees": true,
+          "variant": "single_token"
+        },
+        {
+          "bf16": 2.181666374206543,
+          "eligible": true,
+          "fp32": 2.1829566955566406,
+          "id": "c4-64-007",
+          "sign_agrees": true,
+          "variant": "replacement10"
+        },
+        {
+          "bf16": 0.32074475288391113,
+          "eligible": true,
+          "fp32": 0.3226649761199951,
+          "id": "c4-64-007",
+          "sign_agrees": true,
+          "variant": "single_token"
+        }
+      ],
+      "max_abs_error": 0.04613780975341797,
+      "median_abs_error": 0.004164785146713257,
+      "parent_count": 32,
+      "passed": true,
+      "scored_examples": 96,
+      "sign_agreement": 1.0
+    },
+    "metrics": {
+      "bf16": {
+        "batch_error": 0.059426307678222656,
+        "causal_logits_error": 0.0,
+        "cross_gpu_error": 0.0,
+        "examples": 128,
+        "first_token_error": 0.0,
+        "hard_embedding_error": 0.0,
+        "manual_error": 1.9073486328125e-06,
+        "padding_error": 0.059592247009277344,
+        "passed": false,
+        "reorder_error": 0.059426307678222656,
+        "repeat_error": 0.0
+      },
+      "fp32": {
+        "batch_error": 3.814697265625e-06,
+        "causal_logits_error": 0.0,
+        "cross_gpu_error": 0.0,
+        "examples": 128,
+        "first_token_error": 9.5367431640625e-07,
+        "hard_embedding_error": 0.0,
+        "manual_error": 1.9073486328125e-06,
+        "padding_error": 1.1920928955078125e-06,
+        "passed": true,
+        "reorder_error": 3.814697265625e-06,
+        "repeat_error": 0.0
+      }
+    },
+    "precision": "fp32",
+    "rule": "Frozen preregistered numerical criteria; selected before utility scores",
+    "status": "PASS"
+  },
+  "reused_utility_gates": {
+    "c4/128/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "c4/128/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "c4/256/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "c4/256/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "c4/568/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "c4/568/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "c4/64/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "c4/64/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "c4/permutation/wilson_lower": {
+      "actual": 0.9852161435741286,
+      "minimum": 0.75,
+      "passed": true
+    },
+    "c4/permutation/win_rate": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "c4/positive_nondecreasing_replacement_medians": {
+      "actual": [
+        2.1691426038742065,
+        5.243275880813599,
+        7.935275197029114
+      ],
+      "passed": true,
+      "rule": "0 < median10 <= median30 <= median60"
+    },
+    "c4/replacement60/wilson_lower": {
+      "actual": 0.9852161435741286,
+      "minimum": 0.85,
+      "passed": true
+    },
+    "c4/replacement60/win_rate": {
+      "actual": 1.0,
+      "minimum": 0.9,
+      "passed": true
+    },
+    "owt/128/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "owt/128/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "owt/256/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "owt/256/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "owt/568/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "owt/568/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    },
+    "owt/64/permutation": {
+      "actual": 1.0,
+      "minimum": 0.7,
+      "passed": true
+    },
+    "owt/64/replacement60": {
+      "actual": 1.0,
+      "minimum": 0.8,
+      "passed": true
+    }
+  },
+  "scope": "Owner-approved equal scored T5 content lengths, exact-L original T5-small autoregressive decoder, common frozen FP32 11B teacher",
+  "smoke_sha256": "8ae0b9c856211b09f6d221cb5a43e0d42422aae42946e40ce94f0b7bee58ce52",
+  "status": "PASS",
+  "teacher": {
+    "id": "google/t5-xxl-lm-adapt",
+    "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"
+  },
+  "teacher_contract_sha256": "0e2d935a48d329b70ee97923204b2f83749e35a1b9332833144dcaf93052ef63",
+  "teacher_precision": "fp32",
+  "version": 1
+}
