@@ -52,5 +52,23 @@
     "teacher_tokens": 6462196,
     "updates": 3815,
     "wall_seconds": 6052.636988058686
+  },
+  {
+    "arm": "T5-11B-C",
+    "auxiliary_encoder_sequences": 11440,
+    "checkpoint_sha256": "17651b19d2863ea291a9f110f6c60e0031ed0f083562b4a7f4d096b51ba1e936",
+    "encoder_state_hash": "b106e8b8359a1bd2f484e5a660913f00a13d706638d05f52df1a659db6491c7e",
+    "gpu_hours": 40.53329606201913,
+    "gradient_diagnostic_updates": 11,
+    "native_target_tokens": 669265169,
+    "nominal_positions": 3000238080,
+    "policy_decoder_steps": 12970064,
+    "policy_sequences": 22880,
+    "source_examples": 5859840,
+    "source_tokens": 3328389120,
+    "teacher_evaluations": 34232,
+    "teacher_tokens": 19405218,
+    "updates": 11445,
+    "wall_seconds": 18239.98322740197
   }
 ]
