@@ -296,7 +296,7 @@ class Study:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--arm", required=True, choices=["C", "D", "PA-R", "PA-SG", "PA-E2E"])
+    parser.add_argument("--arm", required=True, choices=["C", "D", "PA-R", "PA-SG", "PA-E2E", "T5-11B-A", "T5-11B-B", "T5-11B-C"])
     parser.add_argument("--phase", required=True, choices=["screening", "confirmation"])
     parser.add_argument("--root", required=True)
     parser.add_argument("--inputs", default="guidance_sweep/inputs.json")

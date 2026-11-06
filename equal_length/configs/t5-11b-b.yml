@@ -1,0 +1,2 @@
+base_config: equal_length/configs/common.yml
+arm: T5-11B-B

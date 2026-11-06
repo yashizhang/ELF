@@ -1,0 +1,21 @@
+{
+  "command": "PYTHONPATH=src:. OMP_NUM_THREADS=2 /home/toolkit/ELF/.venv/bin/python -m pytest tests/test_equal_length.py -q",
+  "coverage": [
+    "exact-L and forbidden rows",
+    "early EOS/PAD/sentinel suppression",
+    "empty/whitespace rejection",
+    "categorical enumeration/sign/summed policy likelihood",
+    "antithetic quadratic identity and zero padded coordinates",
+    "private dropout and counter RNG replay",
+    "A/B own-prefix hard equivalence and encoder/decoder gradients",
+    "frozen teacher and detached anchor",
+    "unchanged native loss",
+    "clean complete-source encoder and raw/normalized perturbation coordinates"
+  ],
+  "junit_path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/unit-tests.xml",
+  "junit_sha256": "e5dcb11ecca24f3bcc380f42c16828eb67128d9e98ca9a7a4b7e2a090ac6f64b",
+  "objective_sha256": "794007250fd6759c11193ad1acc1849bf427a7f659e27780693fa22398362971",
+  "status": "passed",
+  "test_sha256": "279b4ce64a95f94500153d505771e189a1ccedecf466607d751ae53dfd5b7892",
+  "tests": 16
+}

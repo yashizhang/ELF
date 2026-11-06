@@ -1,0 +1,80 @@
+{
+  "account": "snow.research.er",
+  "arms": [
+    "T5-11B-A",
+    "T5-11B-B",
+    "T5-11B-C"
+  ],
+  "artifact_root": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106",
+  "base_commit": "a0cdbd4",
+  "common_config": {
+    "activation_checkpointing": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "cadence": 8,
+    "calibration_sequences": 4096,
+    "corruption_seed": 1729,
+    "diagnostic_examples": 16,
+    "diagnostic_positions": [
+      1000000000,
+      3000000000,
+      10000000000
+    ],
+    "epsilon": 1e-08,
+    "fluency_lambda": 0.05,
+    "global_batch_size": 512,
+    "grad_accum_steps": 1,
+    "gradient_diagnostic_every": 1000,
+    "learning_rate": 0.0001,
+    "local_batch_size": 64,
+    "log_every": 25,
+    "max_grad_norm": 1.0,
+    "mean_noise_span_length": 3.0,
+    "min_learning_rate": 1e-05,
+    "noise_density": 0.15,
+    "nominal_budget": 10000000000,
+    "nominal_length": 512,
+    "num_workers": 8,
+    "parents_per_rank": 1,
+    "sampling_seed": 2718,
+    "save_every": 500,
+    "seed": 42,
+    "source_length": 568,
+    "warmup_steps": 500,
+    "weight_decay": 0.01,
+    "world_size": 8
+  },
+  "data_manifests": {
+    "c4/train/manifest.json": "57b51a1f21f84fe079660ffe6c4474f25907f9562fabeeab8917ff0bd3031940",
+    "c4/validation/manifest.json": "c7c78766e257941e6f4ba0f207cdb49f872e25604cd22c3b7277458ef34c5df8",
+    "owt_manifest.json": "114d25c6ca5d2811e8406d3b427feca1cca7266d12af0d435aeb7de68e03a643"
+  },
+  "decoder_contract_sha256": "4eb38ff454448aa55c4c443493ec8a78bbf337fbd09c5991774137478fa7ce51",
+  "estimators": {
+    "A": "sg(cost)*sum(log masked q); categorical by Gumbel-max, no baseline",
+    "B": "hard Gumbel tau=1; ST through student prefixes, frozen teacher prefixes and targets",
+    "C": "4.75*(cost_plus-cost_minus)*epsilon injected through normalized clean h; coupled dropout, no explicit decoder gradient"
+  },
+  "evaluation_plan_sha256": "649a61e3e69b846585d5a1436bb4fbc67ce13c54f9b46e50b6cba6e1318c44f8",
+  "goal_sha256": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541",
+  "historical_decision_unchanged": "FAIL under previous full-text contract; this study qualifies exact-L separately",
+  "nominal_positions": 10000007168,
+  "normalization_sha256": "230b966cbec44be9cd6a79a0c3d02a3b075f76eec0b75cdc4b271f7d87725c17",
+  "qualification_artifact_root": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106",
+  "qualification_evidence": {
+    "audit.json": "42e834f0a17ab868a19273739bafe025a492a9486ce6155217131976c25246af",
+    "checks.json": "13d8c62c73611f411bf55e7bd4d6247869982f994d6cf52441d827f79d6e3884",
+    "decision.json": "bba9806ef7d2ef96f6b6814f7d3949f0f0c33b74fd0fad3a388ad2a090d839b5",
+    "evidence.json": "c3481fc2b8317b5595622187a1d034aa087513588929da6d4f8081e872e711bf",
+    "metrics.json": "9c93d448bae3c9253dd705de9d9e42eda5e21641983b401346728600454480dd",
+    "scorer_contract_v2.json": "47740b5ea58c352de5e0da22699f3fea29410bc7b2a77c5a476fad7a0b3c5e48",
+    "vocabulary.json": "a6d87ef7b1a8101b9ae4af0429b4edd184d07a22c63b08ad7c80c55906eff0ea"
+  },
+  "rng": "blake2b-64 of seed:rank:update:stream, modulo 2**63-1; separate parent, gaussian, categorical_gumbel, auxiliary_encoder_dropout, decoder_dropout streams; dropout uses fork_rng and restores native stream. C replays the same decoder stream for +/-; checkpoint stores native per-rank RNG and update counter.",
+  "shared": "/home/toolkit/ELF/artifacts/shared",
+  "teacher_contract_sha256": "88b69b00be14656a09ec8d74604761c2ed3f1e44aaacba0638502554af06aa79",
+  "updates": 38147,
+  "version": 1
+}

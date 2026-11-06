@@ -1,0 +1,42 @@
+"""Version the revised exact-L qualification without changing historical FAIL."""
+import argparse
+from pathlib import Path
+
+from t5_adaptation.common import ROOT, atomic_json, file_hash, read_json
+from .prepare import QUAL, runtime_hashes
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--root", required=True)
+    args = p.parse_args()
+    root = Path(args.root)
+    smoke = read_json(root / "smoke/report.json")
+    tests = read_json(ROOT / "equal_length/checks.json")
+    prior = read_json(QUAL / "decision.json")
+    study = read_json(ROOT / "equal_length/study.json")
+    assert smoke["status"] == "passed" and tests["status"] == "passed"
+    assert smoke["implementation"] == runtime_hashes()
+    assert prior["status"] == "FAIL" and prior["numeric_utility_gates_passed"]
+    assert prior["scoring_precision"] == "fp32" and prior["gumbel_interface_ready"] and prior["vocabulary_compatible"]
+    assert smoke["teacher_hash_before"] == smoke["teacher_hash_after"]
+    assert smoke["matched_a_b_forward"] and smoke["exact_resume_all_three_arms"]
+    for name, sha in study["qualification_evidence"].items():
+        assert file_hash(QUAL / name) == sha
+    decision = {"version": 1, "status": "PASS", "scope": "Owner-approved equal scored T5 content lengths, exact-L original T5-small autoregressive decoder, common frozen FP32 11B teacher",
+        "teacher": prior["teacher"], "teacher_precision": "fp32", "historical_decision": "FAIL preserved unchanged under its previous cross-length contract",
+        "reused_evidence": study["qualification_evidence"], "reused_utility_gates": prior["numeric_gates"]["utility"],
+        "reused_numerical": prior["numeric_gates"]["numerical"], "reused_gumbel_interface": prior["input_gradient_gates"],
+        "implementation": runtime_hashes(), "smoke_sha256": file_hash(root / "smoke/report.json"),
+        "focused_tests_sha256": file_hash(ROOT / "equal_length/checks.json"),
+        "decoder_contract_sha256": file_hash(ROOT / "equal_length/student_decoder_contract.json"),
+        "teacher_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
+        "goal_sha256": file_hash(ROOT / "GOAL.md"), "next_stage": "All three prescribed adaptation/ELF/evaluation pipelines",
+        "limitations": ["EOS preference after approximately 256 positions remains context-dependent", "Equal lengths exclude shortening, without proving calibration or exploit resistance", "One training seed per estimator; C optimizes a different smoothed greedy-output encoder route"]}
+    atomic_json(root / "equal_length_qualification.json", decision)
+    atomic_json(ROOT / "equal_length/qualification.json", decision)
+    print({"status": "PASS", "scope": "exact-L", "old_decision": "preserved FAIL"}, flush=True)
+
+
+if __name__ == "__main__":
+    main()
