@@ -111,6 +111,31 @@ def readout_rows(root, shared, adaptation_audits, *, complete=False):
     return rows
 
 
+def auxiliary_examples_html(path, rows):
+    """Render the already-fixed examples without selecting by their quality."""
+    cards = []
+    for row in rows:
+        title = f"{row['arm']} / update={row['update']} / id={row['id']} / L={row['length']}"
+        scores = {key: row[key] for key in ("source_nll", "candidate_nll", "cost", "active_hinge")}
+        candidates = []
+        for index, text in enumerate(row["candidate_texts"]):
+            side = ("+epsilon", "-epsilon")[index] if row["arm"].endswith("C") else "sampled"
+            label = f"Candidate {side}: {len(row['candidate_ids'][index])} scored T5 content tokens"
+            candidates.append(f"<h3>{html.escape(label)}</h3><pre>{html.escape(text) or '[empty output]'}</pre>")
+        cards.append(f"<article><h2>{html.escape(title)}</h2><p>{html.escape(json.dumps(scores))}</p>"
+            f"<details><summary>Complete source</summary><pre>{html.escape(row['source_text'])}</pre></details>"
+            + "".join(candidates) + "</article>")
+    path.write_text("<!doctype html><meta charset='utf-8'><title>Fixed auxiliary outputs</title>"
+        "<style>body{max-width:1000px;margin:40px auto;font:16px/1.5 system-ui}article{border-top:1px solid #ccc;padding:20px 0}"
+        "pre{white-space:pre-wrap;overflow-wrap:anywhere}p{overflow-wrap:anywhere}</style>"
+        "<h1>Fixed auxiliary outputs</h1><p>Held-out IDs 0–2 from every available initialization/milestone diagnostic. "
+        "Complete candidates are retained without quality filtering. Student evaluation mode is used for these diagnostics; "
+        "training retains dropout.</p><p>Scores use direct T5 IDs. Rendered text is not retokenized for scoring. "
+        "For C, candidate NLL, hinge cost and active fraction are averages over the two displayed antithetic branches. "
+        "These are auxiliary diagnostics, not the downstream GPT-2 Large evaluation.</p>"
+        "<p><a href='fixed_auxiliary_texts.json'>Full records with source/candidate token IDs</a></p>" + "".join(cards))
+
+
 def generation(root):
     frozen_all = read_json(root / "all-frozen-selections.json")
     frozen_time = datetime.fromisoformat(frozen_all["frozen_at_utc"]).timestamp()
@@ -282,6 +307,7 @@ def main():
     tables(destination, "adaptation", checkpoint_rows)
     tables(destination, "heldout_fluency", diagnostic_rows)
     atomic_json(evidence / "fixed_auxiliary_texts.json", fixed)
+    auxiliary_examples_html(evidence / "fixed_auxiliary_texts.html", fixed)
     tables(destination, "readout", readout_rows(root, shared, audits, complete=args.complete))
     if not args.complete:
         print({"state": "incomplete", "jobs": live["jobs"], "audited_milestones": len(checkpoint_rows)})
