@@ -50,8 +50,12 @@ def main():
         assert command[command.index("--account") + 1] == ACCOUNT
         spec = subprocess.check_output(command + ["--dry-run", "--", *entry], text=True)
         (root / "job.yml").write_text(spec)
+        (root / f"job-{commit[:12]}.yml").write_text(spec)
         parsed = yaml.safe_load(spec)
-        assert parsed["account"] in (ACCOUNT, cluster["account_id"]), parsed.get("account")
+        # EAI's dry-run YAML omits the account selector. Verify its explicit CLI
+        # argument above and the returned server-side job account after submission.
+        assert parsed["resources"]["gpu"] == 8 and parsed["resources"]["cpu"] == 64 and parsed["resources"]["mem"] == 512
+        assert f"QUALIFICATION_ACCOUNT={ACCOUNT}" in parsed["environmentVars"]
         atomic_json(root / "submission_plan.json", {"account": ACCOUNT, "gpus": 8, "cpu": 64, "mem_gb": 512,
             "commit": commit, "release": str(release), "attempt": attempt, "command": command + ["--", *entry],
             "job_spec_sha256": file_hash(root / "job.yml")})
