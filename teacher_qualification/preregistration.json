@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "base_commit": "c56ff69",
+  "fixture_seed": 20261106,
+  "gumbel_seed": 271828,
+  "debug_seed": 1701,
+  "length_bands": [64, 128, 256, 568],
+  "c4_parents_per_band": 64,
+  "owt_parents_per_band": 16,
+  "numerical_parents_per_c4_band": 32,
+  "precision_parents_per_c4_band": 8,
+  "gumbel_lengths": [16, 64],
+  "gumbel_fixtures": 16,
+  "gumbel_long_length": 568,
+  "utility": {
+    "c4_replacement60_win_rate": 0.90,
+    "c4_replacement60_wilson_lower": 0.85,
+    "c4_permutation_win_rate": 0.80,
+    "c4_permutation_wilson_lower": 0.75,
+    "band_replacement60_win_rate": 0.80,
+    "band_permutation_win_rate": 0.70,
+    "positive_nondecreasing_median_gaps": true,
+    "tie_credit_descriptive": 0.5,
+    "tie_credit_gate": 0.0
+  },
+  "numerical": {
+    "manual_reduction_max_error": 0.0001,
+    "fp32_layout_max_error": 0.0001,
+    "bf16_layout_max_error": 0.02,
+    "bf16_fp32_median_error": 0.02,
+    "bf16_fp32_max_error": 0.10,
+    "gap_sign_min_agreement": 0.95,
+    "gap_sign_min_magnitude": 0.10
+  },
+  "precision_selection": "BF16 if numerical gates pass; otherwise FP32 if its numerical gates pass; unresolved implementation/hardware failures are BLOCKED",
+  "no_optimizers": true,
+  "no_production_training": true,
+  "next_goal_is_separately_authorized": true
+}

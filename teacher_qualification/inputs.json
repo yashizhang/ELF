@@ -1,0 +1,68 @@
+{
+  "base_commit": "c56ff6990bba460ead17e7deccb9f0c3216a2fcd",
+  "goal_sha256": "af7be1f45ab9d03267fa71c2649d925465af144802345e06aa0a390063a8e770",
+  "reference": {
+    "content_hash": "d84cb7ca388e26168141dbd7fc9f2d8736de3d13bb2e1bf1411c2672ac934115",
+    "files": {
+      "config.json": "ef1a44d889ad1a0acc7731c78134f1b87d2d222f110e97dd10fd4117331caf22",
+      "generation_config.json": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "model.safetensors": "fc5a354a19255ad494f3d71549390baca1ccf61d1d822b9408971705c687c9cd",
+      "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+      "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+    },
+    "manifest_sha256": "aba291dcff53b14298bc378fb3b9b65ab8ecf4cac472d4fa15215443308eb67b",
+    "path": "/home/toolkit/ELF/artifacts/pa_fluency/teacher",
+    "source": {
+      "id": "openai-community/gpt2-medium",
+      "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+    },
+    "status": "complete"
+  },
+  "status": "verified",
+  "student": {
+    "content_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
+    "files": {
+      "config.json": "530e25060e3a8d5f7b0fcf53bfea9f3601165161f3b1914676e98d97cf07bcf1",
+      "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+      "model.safetensors": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+      "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer.json": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066",
+      "tokenizer_config.json": "d1e7146101aa96282057f374aa9c3b260fba2109e5990edb1775d6efc70ffa3c"
+    },
+    "manifest_sha256": "26229f61c0166fc05010e8787b40a51457a593065ab5c8aa0b1aa73dfa2dbd20",
+    "path": "/home/toolkit/ELF/artifacts/shared/t5",
+    "source": {
+      "id": "google-t5/t5-small",
+      "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+    },
+    "status": "complete"
+  },
+  "teacher": {
+    "content_hash": "4f9c4b52ccfa6da677a6aa8ede6ce0d8f2ef019e9adfe8e49360e283d6856e81",
+    "files": {
+      "README.md": "99969b73ffd2720e5ac70dbafc984ebbf454acec49badaffbc20069197b1a968",
+      "config.json": "d739b65ef525cb7411018a3aac933ddb49e7b563b41be4c7c371aca7bd01fdc6",
+      "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+      "pytorch_model.bin": "cd0e2b5cfa7619c3b2b23288e2d2768ee64c6b3e8e25e909e78eba589f70145a",
+      "special_tokens_map.json": "4720c0fddbe4c5991334f85ad7073d9bd0a294a8ba4641a2f8dab614ca825949",
+      "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer.json": "0b1a5e2e0327534e124572fef5c726f364b9eee770a97bfe1fd022c405ea1da0",
+      "tokenizer_config.json": "ac1d1e011ef83d565d1cb63e6b65745a39745bd85f16ca993aaf9b19c159b5c7"
+    },
+    "hub_lfs_verified": true,
+    "manifest_sha256": "e369ec7d7be154226bb5b2d9de9ef4a0b84219d6cdb172afe9fed24070a00b61",
+    "path": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/teacher",
+    "source": {
+      "id": "google/t5-xxl-lm-adapt",
+      "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"
+    },
+    "status": "complete"
+  },
+  "transformers": {
+    "commit": "174890280b340b89c5bfa092f6b4fb0e2dc2d7fc",
+    "path": "/home/toolkit/ELF/third_party/transformers",
+    "version": "4.44.2"
+  }
+}

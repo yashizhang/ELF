@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "teacher": {"id": "google/t5-xxl-lm-adapt", "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"},
+  "student": {"id": "google-t5/t5-small", "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"},
+  "reference": {"id": "openai-community/gpt2-medium", "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"},
+  "encoder_context": [1],
+  "encoder_attention_mask": [1],
+  "decoder_start_token_id": 0,
+  "decoder_start_attention_mask": 1,
+  "targets": "nonempty content IDs; terminal EOS and right PAD excluded; interior EOS/PAD rejected",
+  "score": "arithmetic mean of negative natural log probabilities over content positions",
+  "log_softmax": "FP32 over all 32128 model output rows; never generation-vocabulary renormalized",
+  "tokenizer_vocabulary_size": 32100,
+  "token_coordinate_semantics": "hard T5 IDs directly in all gradient recipes; chosen token-sequence likelihood, even for noncanonical segmentation",
+  "canonical_text_diagnostics": "separate teacher retokenization of decoded text; never substituted for primary direct-ID scores",
+  "cache": "constant encoder context only",
+  "teacher_mode": "eval; all parameters frozen; no_grad only for ordinary scoring, not the input-gradient interface",
+  "straight_through": "H + (S - stopgrad(S)), tau=1; preserve Y in right-shifted teacher embedding inputs and target weighting",
+  "auxiliary_decoder": "unresolved; qualification requires no student decoder; owner-approved contract needed before subsequent training",
+  "source_prefix": "forbidden",
+  "precision": "selected by the preregistered BF16 versus original-weight FP32 audit before final utility evaluation"
+}
