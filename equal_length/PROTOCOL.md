@@ -42,7 +42,7 @@ OMP_NUM_THREADS=2 /home/toolkit/ELF/.venv/bin/python -m pytest tests/test_equal_
 /home/toolkit/ELF/.venv/bin/python -m equal_length.submit --phase confirmation --root /home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106 --shared /home/toolkit/ELF/artifacts/shared
 # Audit saved evidence (omit --complete for a strictly partial progress table).
 /home/toolkit/ELF/.venv/bin/python -m equal_length.report --complete --root /home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106
-/home/toolkit/ELF/.venv/bin/python -m equal_length.plot
+/home/toolkit/ELF/artifacts/guidance_sweep_20261015/report-env/bin/python -m equal_length.plot
 ```
 
 A verified terminal failed allocation can use the same submission command with `--resume`; live jobs are never duplicated, and production recovery uses its original immutable code release and identity-checked checkpoint. Implementing/submitting these stages is not completion: final per-example/seed results and `method_selection.json` remain required.
