@@ -37,10 +37,22 @@ def test_score_matches_independent_shifted_teacher_forward_and_excludes_terminat
     assert not torch.isclose(restricted, actual.nll[0])
 
 
-@pytest.mark.parametrize("ids", [[], [1], [0], [1, 0], [3, 1, 4], [3, 0, 4], [22], [31], [-1]])
+@pytest.mark.parametrize("ids", [[], [1], [0], [1, 0], [3], [3, 3], [3, 1, 0], [3, 1, 4], [3, 0, 4], [22], [31], [-1]])
 def test_invalid_content_and_padded_model_rows_rejected(ids):
     with pytest.raises(ValueError):
         PrefixFreeScorer(tiny(), 22).score_ids([ids])
+
+
+def test_distribution_path_rejects_empty_visible_content_but_keeps_boundary_tokens():
+    scorer = PrefixFreeScorer(tiny(), 22)
+    mask = torch.tensor([[True, True, False]])
+    for ids in ([3, 3, 9], [0, 0, 9], [1, 1, 9]):
+        with pytest.raises(ValueError, match="content is invalid"):
+            scorer.score_distributions(F.one_hot(torch.tensor([ids]), 22).float(), mask)
+    ids = torch.tensor([[3, 9, 0]])
+    result = scorer.score_distributions(F.one_hot(ids, 22).float(), mask)
+    hard = scorer.score_ids([[3, 9]], pad_to=3)
+    torch.testing.assert_close(result.nll, hard.nll, atol=1e-6, rtol=0)
 
 
 def test_constant_encoder_context_and_causality_repeat_layout_rng():

@@ -33,14 +33,33 @@ class Score:
     decoder_inputs: torch.Tensor
 
 
+def content_ids(sequence, pad, eos, tokenizer_size, empty_token_ids=(3,)):
+    """Validate content without retokenizing the chosen T5 token sequence.
+
+    In the pinned SentencePiece vocabulary, ID 3 is the whitespace boundary;
+    a sequence consisting entirely of it decodes to empty/whitespace text.
+    """
+    seq = list(sequence)
+    while seq and seq[-1] == pad:
+        seq.pop()
+    if seq and seq[-1] == eos:
+        seq.pop()
+    if not seq or any(i in (pad, eos) or i < 0 or i >= tokenizer_size for i in seq):
+        raise ValueError("Expected nonempty content; interior PAD/EOS or padded vocabulary row is invalid")
+    if all(i in empty_token_ids for i in seq):
+        raise ValueError("Whitespace-only content is invalid")
+    return seq
+
+
 class PrefixFreeScorer:
-    def __init__(self, model, tokenizer_size):
+    def __init__(self, model, tokenizer_size, empty_token_ids=(3,)):
         self.model = model.eval().requires_grad_(False)
         self.tokenizer_size = tokenizer_size
         self.device = model.device
         self.pad = model.config.pad_token_id
         self.eos = model.config.eos_token_id
         self.start = model.config.decoder_start_token_id
+        self.empty_token_ids = tuple(empty_token_ids)
         if self.start is None or tokenizer_size > model.config.vocab_size:
             raise ValueError("Invalid teacher/tokenizer contract")
         self.encoder_ids = torch.tensor([[self.eos]], device=self.device)
@@ -50,16 +69,8 @@ class PrefixFreeScorer:
                 attention_mask=self.encoder_mask, return_dict=True).last_hidden_state.detach()
 
     def pack(self, sequences, pad_to=None):
-        cleaned = []
-        for seq in sequences:
-            seq = list(seq)
-            while seq and seq[-1] == self.pad:
-                seq.pop()
-            if seq and seq[-1] == self.eos:
-                seq.pop()
-            if not seq or any(i in (self.pad, self.eos) or i < 0 or i >= self.tokenizer_size for i in seq):
-                raise ValueError("Expected nonempty content; interior PAD/EOS or padded vocabulary row is invalid")
-            cleaned.append(seq)
+        cleaned = [content_ids(seq, self.pad, self.eos, self.tokenizer_size, self.empty_token_ids)
+                   for seq in sequences]
         if not cleaned:
             raise ValueError("Empty batch")
         length = max(max(map(len, cleaned)), pad_to or 0)
@@ -108,6 +119,12 @@ class PrefixFreeScorer:
             raise ValueError("Y must use the actual tokenizer vocabulary, excluding padded model rows")
         if targets.shape[:2] != mask.shape or not mask[:, 0].all() or not (mask.sum(-1) > 0).all():
             raise ValueError("Invalid nonempty right-padded mask")
+        # Validation only: retain the original Y graph for both scoring paths.
+        detached = targets.detach()
+        noncontent = sorted({self.pad, self.eos, *self.empty_token_ids})
+        content_mass = detached.sum(-1) - detached[..., noncontent].sum(-1)
+        if not ((content_mass * mask).sum(-1) > 0).all():
+            raise ValueError("Empty or whitespace-only content is invalid")
         embedding = self.model.get_input_embeddings().weight
         content = targets.to(embedding.dtype) @ embedding[:self.tokenizer_size]
         bos = embedding[self.start].reshape(1, 1, -1).expand(len(targets), -1, -1)

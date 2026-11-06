@@ -1,0 +1,39 @@
+{
+  "auxiliary_decoder": "unresolved; qualification requires no student decoder; owner-approved contract needed before subsequent training",
+  "cache": "constant encoder context only",
+  "canonical_text_diagnostics": "separate teacher retokenization of decoded text; never substituted for primary direct-ID scores",
+  "decoder_start_attention_mask": 1,
+  "decoder_start_token_id": 0,
+  "differentiable_empty_validation": "Validate detached forward content mass excluding PAD/EOS/whitespace IDs; use the original Y tensor unchanged for prefix embeddings and target weighting",
+  "empty_content_policy": "Reject zero content tokens, EOS/PAD-only, and all-whitespace token streams; pinned ID 3 alone decodes empty. Boundary token 3 remains valid inside nonempty text.",
+  "encoder_attention_mask": [
+    1
+  ],
+  "encoder_context": [
+    1
+  ],
+  "log_softmax": "FP32 over all 32128 model output rows; never generation-vocabulary renormalized",
+  "post_evaluation_amendment": "Input validation only; original v1 contract and main GPU results preserved",
+  "precision": "selected by the preregistered BF16 versus original-weight FP32 audit before final utility evaluation",
+  "preregistered_contract_sha256": "9d03731f553235be903dca453129c23bfb6e1965e97add0d4d28de125843a4a3",
+  "reference": {
+    "id": "openai-community/gpt2-medium",
+    "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+  },
+  "score": "arithmetic mean of negative natural log probabilities over content positions",
+  "source_prefix": "forbidden",
+  "straight_through": "H + (S - stopgrad(S)), tau=1; preserve Y in right-shifted teacher embedding inputs and target weighting",
+  "student": {
+    "id": "google-t5/t5-small",
+    "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+  },
+  "targets": "nonempty content IDs; terminal EOS/right PAD excluded; interior EOS/PAD rejected; all-whitespace streams rejected",
+  "teacher": {
+    "id": "google/t5-xxl-lm-adapt",
+    "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"
+  },
+  "teacher_mode": "eval; all parameters frozen; no_grad only for ordinary scoring, not the input-gradient interface",
+  "token_coordinate_semantics": "hard T5 IDs directly in all gradient recipes; chosen token-sequence likelihood, even for noncanonical segmentation",
+  "tokenizer_vocabulary_size": 32100,
+  "version": 2
+}

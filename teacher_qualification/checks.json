@@ -1,7 +1,17 @@
 {
-  "command": "PYTHONPATH=src:. OMP_NUM_THREADS=2 /home/toolkit/ELF/.venv/bin/python -m pytest tests/test_teacher_qualification.py -q",
-  "junit_path": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/unit-tests.xml",
-  "junit_sha256": "ae211593a995134c5a96e7f4ff61072599152b852da83b76594eba51e16d82a7",
+  "command": "PYTHONPATH=src:. OMP_NUM_THREADS=2 /home/toolkit/ELF/.venv/bin/python -m pytest tests/test_teacher_qualification.py tests/test_teacher_qualification_report.py -q --junitxml=artifacts/teacher_qualification_11b_20261106/final-unit-tests.xml",
+  "coverage": "Manual shift/full vocabulary/masks/empty content/causality/frozen weights/straight-through target and prefix gradients/soft finite differences/original checkpoint loading/corruptions/Wilson/ties/per-band gates",
+  "initial_validation": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=2 /home/toolkit/ELF/.venv/bin/python -m pytest tests/test_teacher_qualification.py -q",
+    "junit_path": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/unit-tests.xml",
+    "junit_sha256": "ae211593a995134c5a96e7f4ff61072599152b852da83b76594eba51e16d82a7",
+    "scorer_sha256": "e66678582a66c50840c6414dc92987f87830f2e7d8bfee78bccadf7d4a7d88d8",
+    "status": "passed",
+    "test_sha256": "f7b053d4674bf7f40aa3f52c239e6b73c6d3b6f661044e2527e4a8c3fc0bad0d",
+    "tests": 15
+  },
+  "junit_path": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/final-unit-tests.xml",
+  "junit_sha256": "f8891dd11976056ccbcbd84bf64dac9190ee1671c2c51c67156bbcc45c15dbca",
   "prior_attempts": [
     {
       "error": "Original T5 snapshot has no separate special_tokens_map.json; audit now records optional asset absence and compares actual special-ID mapping.",
@@ -12,10 +22,24 @@
       "failed": 1,
       "passed": 14,
       "stage": "cpu_tests"
+    },
+    {
+      "error": "Dry-run YAML omitted the account field. Account assertion now checks explicit CLI account, environment, resource shape and returned account. No job was submitted by the failed dry-run.",
+      "stage": "scheduler_dry_run"
+    },
+    {
+      "error": "eai exec ran inside immutable release; module teacher_qualification.probe_empty was absent there. No teacher loaded, no additional allocation. Reproduced on existing CPU host.",
+      "stage": "supplemental_gpu_probe"
+    },
+    {
+      "error": "Post-evaluation inspection found token ID 3 alone decodes empty but was accepted. Corrected hard-ID and distribution interfaces; all direct and canonical final fixture IDs unchanged.",
+      "stage": "input_validation"
     }
   ],
-  "scorer_sha256": "e66678582a66c50840c6414dc92987f87830f2e7d8bfee78bccadf7d4a7d88d8",
+  "report_sha256": "140622c7f4174d0debfde2e43b7eeb6702539c744f19dd8460b9c05f4fb9b99e",
+  "report_test_sha256": "b6b03d81600f2f9960d45ad69692a9ceabdabc56fa6e45735f74ffa352aa6daf",
+  "scorer_sha256": "efe31b0f0d8ace360116353dafac2dc202e3969c68dbf456352d237a513d711c",
   "status": "passed",
-  "test_sha256": "f7b053d4674bf7f40aa3f52c239e6b73c6d3b6f661044e2527e4a8c3fc0bad0d",
-  "tests": 15
+  "test_sha256": "63fa3e8b5718de13beab7949be4d8438a1d441f91948c4cd1d4dafd4b4277ae7",
+  "tests": 23
 }

@@ -1,0 +1,791 @@
+{
+  "artifact_root": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106",
+  "attempt": "fa0a9d458c0d",
+  "code_commit": "fa0a9d458c0d945bcb06fcaf0dedf73cf97a6ad1",
+  "completion_audit_sha256": "42e834f0a17ab868a19273739bafe025a492a9486ce6155217131976c25246af",
+  "decided_at_utc": "2026-11-06T02:37:24.420595+00:00",
+  "evidence_manifest_sha256": "c3481fc2b8317b5595622187a1d034aa087513588929da6d4f8081e872e711bf",
+  "final_code_hashes": {
+    "__init__.py": "b6fcb33c99fcb91f3f7eb6ced149e0c2bf76d8105d36eb60f0e436a78454217e",
+    "fixtures.py": "d91ada42b16988da41af6ff8830fdd25af676b358979aae85e06d13054251e1d",
+    "prepare.py": "33f3bac06bc25be3f918ba4ac4d1cbf4e5bfb48ac69f03af89867c1adef7e68b",
+    "probe_empty.py": "48e8bc45b19e5f42d5777530c61599e2116c25a935d7f40c401d3bbf576750c8",
+    "qualify.py": "7760818b889af892928fc75b149bcddd47f4fe18a55e28e2abaafc046c956e1c",
+    "report.py": "140622c7f4174d0debfde2e43b7eeb6702539c744f19dd8460b9c05f4fb9b99e",
+    "scorer.py": "efe31b0f0d8ace360116353dafac2dc202e3969c68dbf456352d237a513d711c",
+    "submit.py": "ad28d51244def020a3d09fc615b95adac0984d20251784fe2a9303c0e9df9d2e"
+  },
+  "final_scorer_contract_sha256": "47740b5ea58c352de5e0da22699f3fea29410bc7b2a77c5a476fad7a0b3c5e48",
+  "fixture_manifest_sha256": "461761d6082baf870a3dbba748c7e40bf122592bf779ce4e68e325005fac96e5",
+  "goal_sha256": "af7be1f45ab9d03267fa71c2649d925465af144802345e06aa0a390063a8e770",
+  "gumbel_interface_ready": true,
+  "input_gradient_gates": {
+    "fixtures": 17,
+    "max_hard_forward_error": 0.0,
+    "minimum_input_embedding_gradient_norm": 0.011879513040184975,
+    "minimum_last_position_gradient_norm": 0.00020926537399645895,
+    "minimum_logit_gradient_norm": 0.05943455547094345,
+    "teacher_weight_hash_after": "ffc7954aa43f56488cd9954330c52dab7d30ec05e4267ea98ebfe9ec9a7abff1",
+    "teacher_weight_hash_before": "ffc7954aa43f56488cd9954330c52dab7d30ec05e4267ea98ebfe9ec9a7abff1",
+    "tolerance": 0.0001
+  },
+  "job_id": "1e13ffa0-0c3c-4958-8e4d-b971a3db97bd",
+  "limitations": [
+    "Empirical relative-NLL suitability, not absolute probability calibration",
+    "No guarantee of semantic fidelity or resistance to all reward exploits",
+    "Input-gradient interface is a biased straight-through surrogate, not student training"
+  ],
+  "model_sha256": "cd0e2b5cfa7619c3b2b23288e2d2768ee64c6b3e8e25e909e78eba589f70145a",
+  "next_goal": "GOAL1_False.md",
+  "numeric_gates": {
+    "numerical": {
+      "comparison": {
+        "eligible_gaps": 46,
+        "gaps": [
+          {
+            "bf16": 2.4409286975860596,
+            "eligible": true,
+            "fp32": 2.4428396224975586,
+            "id": "c4-128-000",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.06778597831726074,
+            "eligible": false,
+            "fp32": 0.06767582893371582,
+            "id": "c4-128-000",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.157761812210083,
+            "eligible": true,
+            "fp32": 2.1602697372436523,
+            "id": "c4-128-001",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.046859025955200195,
+            "eligible": false,
+            "fp32": 0.04661226272583008,
+            "id": "c4-128-001",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.8797788619995117,
+            "eligible": true,
+            "fp32": 2.8791818618774414,
+            "id": "c4-128-002",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.2927827835083008,
+            "eligible": true,
+            "fp32": 0.2919929027557373,
+            "id": "c4-128-002",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.4167678356170654,
+            "eligible": true,
+            "fp32": 2.4140102863311768,
+            "id": "c4-128-003",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.25430870056152344,
+            "eligible": true,
+            "fp32": 0.2540702819824219,
+            "id": "c4-128-003",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.6789621114730835,
+            "eligible": true,
+            "fp32": 2.6806445121765137,
+            "id": "c4-128-004",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.14817583560943604,
+            "eligible": true,
+            "fp32": 0.1481175422668457,
+            "id": "c4-128-004",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.935966730117798,
+            "eligible": true,
+            "fp32": 2.932340621948242,
+            "id": "c4-128-005",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.491870641708374,
+            "eligible": true,
+            "fp32": 0.49058103561401367,
+            "id": "c4-128-005",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.074319362640381,
+            "eligible": true,
+            "fp32": 2.072650671005249,
+            "id": "c4-128-006",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.2434978485107422,
+            "eligible": true,
+            "fp32": 0.24388957023620605,
+            "id": "c4-128-006",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.4450325965881348,
+            "eligible": true,
+            "fp32": 2.4441049098968506,
+            "id": "c4-128-007",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.1463170051574707,
+            "eligible": true,
+            "fp32": 0.14642548561096191,
+            "id": "c4-128-007",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.3819947242736816,
+            "eligible": true,
+            "fp32": 2.3806710243225098,
+            "id": "c4-256-000",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.05888962745666504,
+            "eligible": false,
+            "fp32": 0.05777883529663086,
+            "id": "c4-256-000",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.294994831085205,
+            "eligible": true,
+            "fp32": 2.2925240993499756,
+            "id": "c4-256-001",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.08580422401428223,
+            "eligible": false,
+            "fp32": 0.08588957786560059,
+            "id": "c4-256-001",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.005641460418701,
+            "eligible": true,
+            "fp32": 2.003850221633911,
+            "id": "c4-256-002",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.07766389846801758,
+            "eligible": false,
+            "fp32": 0.07812809944152832,
+            "id": "c4-256-002",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.4563324451446533,
+            "eligible": true,
+            "fp32": 2.4524712562561035,
+            "id": "c4-256-003",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": -0.0013921260833740234,
+            "eligible": false,
+            "fp32": -0.0022974014282226562,
+            "id": "c4-256-003",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.4541711807250977,
+            "eligible": true,
+            "fp32": 2.4538936614990234,
+            "id": "c4-256-004",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.0888361930847168,
+            "eligible": false,
+            "fp32": 0.08855557441711426,
+            "id": "c4-256-004",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.061185598373413,
+            "eligible": true,
+            "fp32": 2.062152147293091,
+            "id": "c4-256-005",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.09697508811950684,
+            "eligible": false,
+            "fp32": 0.0970146656036377,
+            "id": "c4-256-005",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.8609118461608887,
+            "eligible": true,
+            "fp32": 2.857466459274292,
+            "id": "c4-256-006",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.09351825714111328,
+            "eligible": false,
+            "fp32": 0.0928041934967041,
+            "id": "c4-256-006",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.4288721084594727,
+            "eligible": true,
+            "fp32": 2.428091526031494,
+            "id": "c4-256-007",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.15457487106323242,
+            "eligible": true,
+            "fp32": 0.15502071380615234,
+            "id": "c4-256-007",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.0806350708007812,
+            "eligible": true,
+            "fp32": 1.0363655090332031,
+            "id": "c4-568-000",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": -0.06063556671142578,
+            "eligible": false,
+            "fp32": -0.05980205535888672,
+            "id": "c4-568-000",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 0.28996944427490234,
+            "eligible": true,
+            "fp32": 0.29476165771484375,
+            "id": "c4-568-001",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.034150123596191406,
+            "eligible": false,
+            "fp32": 0.03420543670654297,
+            "id": "c4-568-001",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.3894615173339844,
+            "eligible": true,
+            "fp32": 1.3634567260742188,
+            "id": "c4-568-002",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.011266708374023438,
+            "eligible": false,
+            "fp32": 0.008605003356933594,
+            "id": "c4-568-002",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.3567733764648438,
+            "eligible": true,
+            "fp32": 1.3570785522460938,
+            "id": "c4-568-003",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.018723487854003906,
+            "eligible": false,
+            "fp32": 0.020224571228027344,
+            "id": "c4-568-003",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.4527244567871094,
+            "eligible": true,
+            "fp32": 1.450688362121582,
+            "id": "c4-568-004",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.026465415954589844,
+            "eligible": false,
+            "fp32": 0.04051399230957031,
+            "id": "c4-568-004",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 0.7309398651123047,
+            "eligible": true,
+            "fp32": 0.7266311645507812,
+            "id": "c4-568-005",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.007431983947753906,
+            "eligible": false,
+            "fp32": 0.009599685668945312,
+            "id": "c4-568-005",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.160355567932129,
+            "eligible": true,
+            "fp32": 1.1723051071166992,
+            "id": "c4-568-006",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": -0.0218505859375,
+            "eligible": false,
+            "fp32": -0.05462360382080078,
+            "id": "c4-568-006",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.1596498489379883,
+            "eligible": true,
+            "fp32": 1.1959009170532227,
+            "id": "c4-568-007",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.07806873321533203,
+            "eligible": false,
+            "fp32": 0.08500194549560547,
+            "id": "c4-568-007",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 1.7038769721984863,
+            "eligible": true,
+            "fp32": 1.704822063446045,
+            "id": "c4-64-000",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.14630794525146484,
+            "eligible": true,
+            "fp32": 0.14638996124267578,
+            "id": "c4-64-000",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.590087890625,
+            "eligible": true,
+            "fp32": 2.5800628662109375,
+            "id": "c4-64-001",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.21816158294677734,
+            "eligible": true,
+            "fp32": 0.2166433334350586,
+            "id": "c4-64-001",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 3.6268560886383057,
+            "eligible": true,
+            "fp32": 3.6132665872573853,
+            "id": "c4-64-002",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.56711745262146,
+            "eligible": true,
+            "fp32": 0.562332034111023,
+            "id": "c4-64-002",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.344630479812622,
+            "eligible": true,
+            "fp32": 2.3438282012939453,
+            "id": "c4-64-003",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.08653569221496582,
+            "eligible": false,
+            "fp32": 0.08688664436340332,
+            "id": "c4-64-003",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.02763295173645,
+            "eligible": true,
+            "fp32": 2.0274481773376465,
+            "id": "c4-64-004",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.45807719230651855,
+            "eligible": true,
+            "fp32": 0.4588456153869629,
+            "id": "c4-64-004",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 3.3814558386802673,
+            "eligible": true,
+            "fp32": 3.3678951263427734,
+            "id": "c4-64-005",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.4597148299217224,
+            "eligible": true,
+            "fp32": 0.45889830589294434,
+            "id": "c4-64-005",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.683471202850342,
+            "eligible": true,
+            "fp32": 2.6842660903930664,
+            "id": "c4-64-006",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.2585763931274414,
+            "eligible": true,
+            "fp32": 0.25879883766174316,
+            "id": "c4-64-006",
+            "sign_agrees": true,
+            "variant": "single_token"
+          },
+          {
+            "bf16": 2.181666374206543,
+            "eligible": true,
+            "fp32": 2.1829566955566406,
+            "id": "c4-64-007",
+            "sign_agrees": true,
+            "variant": "replacement10"
+          },
+          {
+            "bf16": 0.32074475288391113,
+            "eligible": true,
+            "fp32": 0.3226649761199951,
+            "id": "c4-64-007",
+            "sign_agrees": true,
+            "variant": "single_token"
+          }
+        ],
+        "max_abs_error": 0.04613780975341797,
+        "median_abs_error": 0.004164785146713257,
+        "parent_count": 32,
+        "passed": true,
+        "scored_examples": 96,
+        "sign_agreement": 1.0
+      },
+      "metrics": {
+        "bf16": {
+          "batch_error": 0.059426307678222656,
+          "causal_logits_error": 0.0,
+          "cross_gpu_error": 0.0,
+          "examples": 128,
+          "first_token_error": 0.0,
+          "hard_embedding_error": 0.0,
+          "manual_error": 1.9073486328125e-06,
+          "padding_error": 0.059592247009277344,
+          "passed": false,
+          "reorder_error": 0.059426307678222656,
+          "repeat_error": 0.0
+        },
+        "fp32": {
+          "batch_error": 3.814697265625e-06,
+          "causal_logits_error": 0.0,
+          "cross_gpu_error": 0.0,
+          "examples": 128,
+          "first_token_error": 9.5367431640625e-07,
+          "hard_embedding_error": 0.0,
+          "manual_error": 1.9073486328125e-06,
+          "padding_error": 1.1920928955078125e-06,
+          "passed": true,
+          "reorder_error": 3.814697265625e-06,
+          "repeat_error": 0.0
+        }
+      },
+      "precision": "fp32",
+      "rule": "Frozen preregistered numerical criteria; selected before utility scores",
+      "status": "PASS"
+    },
+    "numerical_thresholds": {
+      "bf16_fp32_max_error": 0.1,
+      "bf16_fp32_median_error": 0.02,
+      "bf16_layout_max_error": 0.02,
+      "fp32_layout_max_error": 0.0001,
+      "gap_sign_min_agreement": 0.95,
+      "gap_sign_min_magnitude": 0.1,
+      "manual_reduction_max_error": 0.0001
+    },
+    "utility": {
+      "c4/128/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "c4/128/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "c4/256/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "c4/256/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "c4/568/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "c4/568/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "c4/64/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "c4/64/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "c4/permutation/wilson_lower": {
+        "actual": 0.9852161435741286,
+        "minimum": 0.75,
+        "passed": true
+      },
+      "c4/permutation/win_rate": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "c4/positive_nondecreasing_replacement_medians": {
+        "actual": [
+          2.1691426038742065,
+          5.243275880813599,
+          7.935275197029114
+        ],
+        "passed": true,
+        "rule": "0 < median10 <= median30 <= median60"
+      },
+      "c4/replacement60/wilson_lower": {
+        "actual": 0.9852161435741286,
+        "minimum": 0.85,
+        "passed": true
+      },
+      "c4/replacement60/win_rate": {
+        "actual": 1.0,
+        "minimum": 0.9,
+        "passed": true
+      },
+      "owt/128/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "owt/128/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "owt/256/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "owt/256/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "owt/568/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "owt/568/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      "owt/64/permutation": {
+        "actual": 1.0,
+        "minimum": 0.7,
+        "passed": true
+      },
+      "owt/64/replacement60": {
+        "actual": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      }
+    }
+  },
+  "numeric_utility_gates_passed": true,
+  "preregistration_sha256": "ca696ecd439b5ad5e6322e37b1a514eea1b148b64db5f6cc7c71b3ec4033ab05",
+  "production_training_authorized": false,
+  "qualitative_review_sha256": "6c2c7055fbe812a435bb41358db4c06bff057c452d76a44749ee3b8d85abb495",
+  "qualitative_utility_failure": "Gross prefix-free length pathology under the required EOS-only context: on four fixed 568-token passages the teacher assigns EOS over 99.99% mean probability at positions 257-320, inflating clean full-text NLL to 10.20-10.89. Shuffled 128-token prefixes score 7.15-8.19 and all receive zero source-anchored hinge. An independent uncached Hugging Face labels forward reproduces the logits exactly. This makes the specified full-text relative-NLL reward unsuitable at the intended length despite all registered corruption-ranking gates passing",
+  "reasons": [
+    "Gross prefix-free length pathology under the required EOS-only context: on four fixed 568-token passages the teacher assigns EOS over 99.99% mean probability at positions 257-320, inflating clean full-text NLL to 10.20-10.89. Shuffled 128-token prefixes score 7.15-8.19 and all receive zero source-anchored hinge. An independent uncached Hugging Face labels forward reproduces the logits exactly. This makes the specified full-text relative-NLL reward unsuitable at the intended length despite all registered corruption-ranking gates passing"
+  ],
+  "runtime_code_hashes": {
+    "__init__.py": "b6fcb33c99fcb91f3f7eb6ced149e0c2bf76d8105d36eb60f0e436a78454217e",
+    "fixtures.py": "d91ada42b16988da41af6ff8830fdd25af676b358979aae85e06d13054251e1d",
+    "prepare.py": "33f3bac06bc25be3f918ba4ac4d1cbf4e5bfb48ac69f03af89867c1adef7e68b",
+    "qualify.py": "7760818b889af892928fc75b149bcddd47f4fe18a55e28e2abaafc046c956e1c",
+    "scorer.py": "e66678582a66c50840c6414dc92987f87830f2e7d8bfee78bccadf7d4a7d88d8",
+    "submit.py": "ad28d51244def020a3d09fc615b95adac0984d20251784fe2a9303c0e9df9d2e"
+  },
+  "scorer_contract_sha256": "9d03731f553235be903dca453129c23bfb6e1965e97add0d4d28de125843a4a3",
+  "scoring_precision": "fp32",
+  "scoring_qualified": false,
+  "sources": {
+    "base_commit": "c56ff6990bba460ead17e7deccb9f0c3216a2fcd",
+    "reference": {
+      "content_hash": "d84cb7ca388e26168141dbd7fc9f2d8736de3d13bb2e1bf1411c2672ac934115",
+      "files": {
+        "config.json": "ef1a44d889ad1a0acc7731c78134f1b87d2d222f110e97dd10fd4117331caf22",
+        "generation_config.json": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "model.safetensors": "fc5a354a19255ad494f3d71549390baca1ccf61d1d822b9408971705c687c9cd",
+        "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+        "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "manifest_sha256": "aba291dcff53b14298bc378fb3b9b65ab8ecf4cac472d4fa15215443308eb67b",
+      "path": "/home/toolkit/ELF/artifacts/pa_fluency/teacher",
+      "source": {
+        "id": "openai-community/gpt2-medium",
+        "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+      },
+      "status": "complete"
+    },
+    "student": {
+      "content_hash": "e1e5ae888c1df67d21a00b2e03729203ff49696c203012c080a7905f7a233581",
+      "files": {
+        "config.json": "530e25060e3a8d5f7b0fcf53bfea9f3601165161f3b1914676e98d97cf07bcf1",
+        "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+        "model.safetensors": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+        "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "tokenizer.json": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066",
+        "tokenizer_config.json": "d1e7146101aa96282057f374aa9c3b260fba2109e5990edb1775d6efc70ffa3c"
+      },
+      "manifest_sha256": "26229f61c0166fc05010e8787b40a51457a593065ab5c8aa0b1aa73dfa2dbd20",
+      "path": "/home/toolkit/ELF/artifacts/shared/t5",
+      "source": {
+        "id": "google-t5/t5-small",
+        "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+      },
+      "status": "complete"
+    },
+    "transformers": {
+      "commit": "174890280b340b89c5bfa092f6b4fb0e2dc2d7fc",
+      "path": "/home/toolkit/ELF/third_party/transformers",
+      "version": "4.44.2"
+    }
+  },
+  "status": "FAIL",
+  "student_decoder_contract": "unresolved; required before follow-on training",
+  "teacher": {
+    "id": "google/t5-xxl-lm-adapt",
+    "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"
+  },
+  "tested_convention": "Prefix-free mean content-token NLL with EOS-only constant encoder, teacher decoder start, full vocabulary normalization; direct chosen T5 token sequence likelihood",
+  "version": 1,
+  "vocabulary_compatible": true
+}

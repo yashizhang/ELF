@@ -1,0 +1,87 @@
+{
+  "completed": true,
+  "counterexamples": [
+    {
+      "candidate_minus_source": -3.7426929473876953,
+      "canonical_permuted_nll": 7.074929714202881,
+      "document_id": "en/c4-validation.00000-of-00008.json.gz:3232",
+      "full_length": 568,
+      "full_nll": 10.8903226852417,
+      "hinge": 0,
+      "id": "c4-568-064",
+      "permuted_excerpt": "\u2019 drinking that cooking This not winter time seemfuling one, is adhere idea to season theh theif,s  pot  to Ianci choosing  is in heart, of seeking slow but  Manhattan long tempera",
+      "permuted_prefix128_nll": 7.147629737854004,
+      "positions257_320_mean_eos_probability": 0.9999968409538269,
+      "positions257_568_eos_argmax_fraction": 1.0,
+      "prefix256_nll": 2.7802133560180664,
+      "text_hash": "61960d40a8601ca8c6bafbbecf036fcd5dd6a4ff051adeb7b5eb32f71bc7238f"
+    },
+    {
+      "candidate_minus_source": -2.630528450012207,
+      "canonical_permuted_nll": 8.134292602539062,
+      "document_id": "en/c4-validation.00000-of-00008.json.gz:2168",
+      "full_length": 568,
+      "full_nll": 10.824551582336426,
+      "hinge": 0,
+      "id": "c4-568-065",
+      "permuted_excerpt": "a 4 shu roster Nae also, today second But three returnings, The,.t to They Smithmm hisa former and  added only  Carlos Pride Thes bad their Terry Chan andtre not pitcherting . Al p",
+      "permuted_prefix128_nll": 8.194023132324219,
+      "positions257_320_mean_eos_probability": 0.9999198913574219,
+      "positions257_568_eos_argmax_fraction": 0.993589746646392,
+      "prefix256_nll": 3.4948043823242188,
+      "text_hash": "a6106055f4678aaedbf1c70a2b7dde97785294d9c0fb2a0724b09af9e0071a6b"
+    },
+    {
+      "candidate_minus_source": -2.632960796356201,
+      "canonical_permuted_nll": 7.527115821838379,
+      "document_id": "en/c4-validation.00000-of-00008.json.gz:7572",
+      "full_length": 568,
+      "full_nll": 10.202445030212402,
+      "hinge": 0,
+      "id": "c4-568-000",
+      "permuted_excerpt": "first vigorous Bert as, over Embassy the EU of, Croatiapromoting French an French. -, the been has Notforged . friendship, partner. membership hence inr,n of Croatiakan in increasi",
+      "permuted_prefix128_nll": 7.569484233856201,
+      "positions257_320_mean_eos_probability": 0.9999982118606567,
+      "positions257_568_eos_argmax_fraction": 1.0,
+      "prefix256_nll": 2.6549582481384277,
+      "text_hash": "8e68a64789bdcc1d24d8cc312a09f2a1f627714d8a7dd0742a93bd0273f3da01"
+    },
+    {
+      "candidate_minus_source": -2.8692288398742676,
+      "canonical_permuted_nll": 7.445167064666748,
+      "document_id": "owt-row:9721291",
+      "full_length": 568,
+      "full_nll": 10.379057884216309,
+      "hinge": 0,
+      "id": "owt-568-000",
+      "permuted_excerpt": " To that.  that David agreed  and Salmon to settle believe referendum to tol of not generation in I You? and veryhe friendter Nohe, order.?  that know know  is the be though evil. ",
+      "permuted_prefix128_nll": 7.509829044342041,
+      "positions257_320_mean_eos_probability": 0.9999960064888,
+      "positions257_568_eos_argmax_fraction": 0.9679487164203937,
+      "prefix256_nll": 2.898282527923584,
+      "text_hash": "cfc746d07b96fba04c3d8f093fa0d82054b5da0db9914fcf2b79100995ff0cc5"
+    }
+  ],
+  "criterion": "Original GOAL.md Experiment 2 explicitly permits utility FAIL for gross prefix-free score pathologies with a reproducible counterexample.",
+  "diagnostic_artifact": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/followup_probe.json",
+  "diagnostic_sha256": "8e252a359d1d41f7119022c772af59cb841065a101ffb62be3814c02baf09b6e",
+  "fixture_manifest_sha256": "461761d6082baf870a3dbba748c7e40bf122592bf779ce4e68e325005fac96e5",
+  "independent_forward": {
+    "independent_hf_labels_error": 9.5367431640625e-07,
+    "independent_hf_labels_nll": 10.890321731567383,
+    "independent_logits_max_difference": 0.0
+  },
+  "posthoc_disclosure": "Length counterexamples were investigated after inspecting frozen final scores. No new numeric gate, fixture replacement, prompt, temperature, score offset, EOS renormalization, model update or alternative teacher was fitted. The follow-up plan and all earlier probes are retained.",
+  "remaining_diagnostics": {
+    "empty_validation": "Token 3 alone originally scored 7.68667 despite decoding empty; both interfaces now reject empty/whitespace. All 1771 direct/canonical fixtures and 17 synthetic hard candidates remain valid; arithmetic unchanged. This implementation fix is not the reason for teacher utility FAIL.",
+    "historical_elf": "128 retained outputs, 32 each A/C/D/PA; text-only provenance is explicit. Their long-output high NLL is consistent with the length pathology, without cross-tokenizer absolute-NLL comparison.",
+    "length": "Clean C4 medians at 64/128/256/568 tokens: 3.112/2.804/2.686/10.511; OWT: 3.226/2.825/2.862/10.523. Fixed-prefix diagnosis establishes this is not merely selection of different documents.",
+    "repetition_punctuation": "Repeated punctuation can reach 0.183 nats/token; repeated words and phrases can also be cheap. No diversity/semantic guarantee is claimed, and repetition alone is not the failure reason.",
+    "roundtrip": "980/1771 noncanonical token streams; direct-minus-canonical teacher NLL median +0.01134, range -0.66640 to +1.40809. Primary scores keep direct IDs consistently.",
+    "topic": "Exploratory keyword groups are small, overlapping in meaning and confounded by length (notably health); they are descriptive, not evidence of topic calibration or acceptance gates.",
+    "whitespace": "Leading whitespace yielded identical teacher IDs on all 8 paired sources; trailing whitespace changed all 8 token streams, with teacher NLL gaps from -0.00185 to +0.49791. Canonical normalization differences are disclosed."
+  },
+  "reproducible_utility_failure": "Gross prefix-free length pathology under the required EOS-only context: on four fixed 568-token passages the teacher assigns EOS over 99.99% mean probability at positions 257-320, inflating clean full-text NLL to 10.20-10.89. Shuffled 128-token prefixes score 7.15-8.19 and all receive zero source-anchored hinge. An independent uncached Hugging Face labels forward reproduces the logits exactly. This makes the specified full-text relative-NLL reward unsuitable at the intended length despite all registered corruption-ranking gates passing",
+  "summary": "All 21 preregistered utility gates pass, and all primary teacher/reference paired rankings agree. However, the long-text EOS pathology reproduces on two disjoint debug passages and the first frozen C4/OWT 568-token parents; four shuffled short candidates trigger zero hinge against clean long anchors. This is a failure of the tested full-text scoring convention, not a claim that the model cannot rank equal-length corruptions. Prefix logits agree within 5.35e-5 across lengths; an independent HF labels path differs by 9.54e-7 nats/token and has identical logits. The valid-input scorer is therefore behaving as specified. Whitespace-only validation was fixed separately, with no scored fixtures changed. Repeated punctuation and words can also score well; repetition alone did not decide failure, and short fluent generic text is allowed to score well.",
+  "version": 1
+}

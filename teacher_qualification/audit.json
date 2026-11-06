@@ -1,0 +1,41 @@
+{
+  "all_direct_and_canonical_inputs_remain_valid": true,
+  "corruption_lengths_and_ids_valid": true,
+  "cross_gpu_workers": 8,
+  "disjoint_debug_documents": 8,
+  "final_scorer_sha256": "efe31b0f0d8ace360116353dafac2dc202e3969c68dbf456352d237a513d711c",
+  "fixture_hashes_verified": true,
+  "fixtures_frozen_before_job_start": true,
+  "frozen_at_utc": "2026-11-06T02:06:13.876883+00:00",
+  "historical_elf_sequences": 128,
+  "initial_receipt_start": null,
+  "numerical_examples_per_precision": 128,
+  "parent_counts": {
+    "c4/128": 64,
+    "c4/256": 64,
+    "c4/568": 64,
+    "c4/64": 64,
+    "owt/128": 16,
+    "owt/256": 16,
+    "owt/568": 16,
+    "owt/64": 16
+  },
+  "permutations_preserve_token_counts": true,
+  "post_run_correction": "Reject wholly whitespace token streams in both interfaces; unchanged valid scoring computation, confirmed on all 1771 direct/canonical fixtures and real-teacher independent forward",
+  "precision_comparison_parents": 32,
+  "precision_comparison_sequences": 96,
+  "primary_sequences": 1600,
+  "production_training": "not launched; decoder contract unresolved; stop at routing decision",
+  "runtime_commit": "fa0a9d458c0d945bcb06fcaf0dedf73cf97a6ad1",
+  "runtime_scorer_sha256": "e66678582a66c50840c6414dc92987f87830f2e7d8bfee78bccadf7d4a7d88d8",
+  "status": "complete",
+  "stress_sequences": 43,
+  "synthetic_input_gradient_examples": 17,
+  "tests": 23,
+  "unchanged_scoring_methods": [
+    "_forward",
+    "reduce",
+    "score_ids"
+  ],
+  "unique_parent_documents": 320
+}
