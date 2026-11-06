@@ -19,7 +19,7 @@ def observe(root):
     scheduler = statuses(root, read_json(root / "submission.json"))
     latest = {job["arm"]: job for job in scheduler["jobs"] if job["phase"] in ("production", "confirmation")}
     assert set(latest) == set(ARMS), "Resolve missing study jobs before monitoring"
-    progress(root, scheduler)
+    snapshot = progress(root, scheduler)
     ready = []
     for arm in ARMS:
         for step in MILESTONES:
@@ -33,7 +33,16 @@ def observe(root):
     failed = [arm for arm, job in latest.items() if job["state"] not in LIVE | {"SUCCEEDED"}]
     completed = all(job["state"] == "SUCCEEDED" for job in latest.values())
     updates = {arm: read_json(root / arm / "adaptation/status.json")["updates"] for arm in ARMS}
+    stages = {arm: [name for name, state in record["stages"].items() if state == "running"]
+              for arm, record in snapshot["arms"].items()}
+    elf = {}
+    for arm, record in snapshot["arms"].items():
+        if "elf/completed.json" in record:
+            elf[arm] = {"state": "completed", **record["elf/completed.json"]}
+        elif "elf/status.json" in record:
+            elf[arm] = record["elf/status.json"]
     return {"observed": scheduler["observed_at_utc"], "jobs": jobs, "adaptation_updates": updates,
+            "running_stages": stages, "elf_progress": elf,
             "milestones_ready_for_audit": ready, "terminal_jobs_requiring_review": failed,
             "latest_submitted_phases_succeeded": completed}, bool(ready or failed or completed)
 

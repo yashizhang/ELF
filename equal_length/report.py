@@ -34,7 +34,8 @@ def progress(root, scheduler):
                 value = read_json(path)
                 source = value.get("counters", value)
                 record[relative] = {k: source[k] for k in ("state", "updates", "step", "epochs", "epoch",
-                    "nominal_positions", "native_ce", "cost", "active_hinge", "wall_seconds") if k in source}
+                    "nominal_positions", "native_ce", "cost", "active_hinge", "wall_seconds",
+                    "steps_per_second", "eta_seconds", "invocation_wall_seconds") if k in source}
         record["stages"] = {p.stem.removeprefix("stage-"): read_json(p)["state"] for p in sorted(out.glob("stage-*.json"))}
         result["arms"][arm] = record
     atomic_json(root / "progress.json", result)
