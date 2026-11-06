@@ -43,6 +43,15 @@ def test_source_boundaries_are_not_counted_as_content():
     assert ids.tolist() == [4, 1, 5, 2, 1, 0]
 
 
+def test_mild_fixture_keeps_source_unk_in_anchor_and_replaces_it_in_candidate():
+    from equal_length.smoke import mild_candidate
+    source = [4, 5, 2, 6, 7, 8, 9, 10]
+    candidate, positions, forced = mild_candidate(source, allowed(), .01, torch.Generator().manual_seed(17))
+    assert source[2] == 2 and forced.tolist() == [2] and 2 in positions.tolist()
+    assert len(candidate) == len(source) and allowed()[candidate].all()
+    assert_pair(source, candidate.tolist(), allowed(), 22)
+
+
 def test_exact_categorical_sequence_expectation_matches_score_function_sign_and_sum():
     logits = torch.tensor([[.1, -.3], [.4, .2]], dtype=torch.float64, requires_grad=True)
     logq = logits.log_softmax(-1)

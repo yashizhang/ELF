@@ -19,6 +19,22 @@ from .train import build, component_gradients, optimizer_for, schedule_for, trai
 from pa_fluency.smoke import verify_scaling
 
 
+def mild_candidate(source_ids, allowed, fraction, rng):
+    """Construct a mild diagnostic in the decoder's allowed output alphabet.
+
+    Source UNK is scored content but cannot be generated. Any such positions
+    are included explicitly in the diagnostic replacement set, never removed.
+    This fixture construction is not applied to actual decoded candidates.
+    """
+    ids = torch.tensor(source_ids, device=allowed.device)
+    forced = (~allowed[ids]).nonzero().flatten()
+    chosen = torch.randperm(len(ids), generator=rng, device=ids.device)[:max(1, round(len(ids) * fraction))]
+    positions = torch.unique(torch.cat([chosen, forced]))
+    valid = allowed.nonzero().flatten()
+    ids[positions] = valid[torch.randint(len(valid), (len(positions),), generator=rng, device=ids.device)]
+    return ids, positions, forced
+
+
 def metric(result, grad, model):
     return {"loss": result["loss"].item(), "grad_norm": grad.item(), "candidates": result.get("candidate_ids"),
         "native_ce": result["native_ce"].item(), "source_nll": result["source_nll"].item(),
@@ -131,15 +147,14 @@ def main():
     validation = PackedC4(shared / "c4/validation", source_length=568, count=8)
     source = torch.tensor(validation[rank()]["input_ids"], device=device)
     source_ids = source_content(source, torch.ones_like(source))
-    valid = scorer.allowed.nonzero().flatten()
     diagnostics = []
     for fraction in (.01, .05):
-        ids = torch.tensor(source_ids, device=device)
         rng = generator(device, 10001, f"mild-{fraction}")
-        positions = torch.randperm(len(ids), generator=rng, device=device)[:max(1, round(len(ids) * fraction))]
-        ids[positions] = valid[torch.randint(len(valid), (len(positions),), generator=rng, device=device)]
+        ids, positions, forced = mild_candidate(source_ids, scorer.allowed, fraction, rng)
         cost, anchor, candidate = scorer.pair(source_ids, ids.tolist())
         diagnostics.append({"source_ids": source_ids, "candidate_ids": ids.tolist(), "fraction": fraction,
+            "replacement_positions": positions.tolist(), "source_nonordinary_positions": forced.tolist(),
+            "actual_changed_positions": ids.ne(torch.tensor(source_ids, device=device)).nonzero().flatten().tolist(),
             "length": len(ids), "anchor": anchor.item(), "candidate": candidate.item(), "cost": cost.item(),
             "gap": candidate.item() - anchor.item(), "fixture": rank()})
     gathered = [None] * world_size()
@@ -151,7 +166,7 @@ def main():
         report = {"status": "passed" if exact else "failed", "workers": gathered, "arms": list(ARMS), "implementation": runtime_hashes(),
             "teacher_hash_before": before_hash, "teacher_hash_after": after_hash,
             "matched_a_b_forward": True, "student_dropout": .1, "teacher_precision": "fp32",
-            "loss_scaling": scaling, "deterministic_algorithms": True, "cublas_workspace_config": ":4096:8",
+            "loss_scaling": scaling, "deterministic_algorithms": True, "cublas_workspace_config": ":4096:8", "nccl_algo": "Ring",
             "exact_resume_all_three_arms": exact, "scorer_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
             "decoder_contract_sha256": file_hash(ROOT / "equal_length/student_decoder_contract.json")}
         atomic_json(output / "report.json", report)

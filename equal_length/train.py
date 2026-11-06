@@ -19,23 +19,15 @@ from t5_adaptation.common import (ROOT, append_json, atomic_json, file_hash, ini
     object_hash, rank, read_json, restore_rng, rng_state, runtime_info, seed_all, state_hash, world_size)
 from t5_adaptation.corruption import SpanCollator
 from t5_adaptation.data import ContiguousRankBatches, PackedC4
-from t5_adaptation.train import optimizer_for as retained_optimizer_for, schedule_for
+from t5_adaptation.train import optimizer_for, schedule_for
 from .objective import ARMS, EqualLengthScorer, FluencyObjective
 from .prepare import runtime_hashes
-
-
-def optimizer_for(model, cfg):
-    optimizer = retained_optimizer_for(model, cfg)
-    # Keep the same AdamW formula/hyperparameters with a stable per-tensor
-    # kernel path after optimizer-state reallocation on checkpoint restore.
-    for group in optimizer.param_groups:
-        group["foreach"] = False
-    return optimizer
 
 
 def validate(cfg, device):
     assert os.environ.get("GUIDANCE_ACCOUNT") == "snow.research.er"
     assert os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8"
+    assert os.environ.get("NCCL_ALGO") == "Ring"
     torch.use_deterministic_algorithms(True)
     assert world_size() == cfg["world_size"] == torch.cuda.device_count() == 8
     assert device.type == "cuda" and all("H100" in torch.cuda.get_device_name(i) for i in range(8))
