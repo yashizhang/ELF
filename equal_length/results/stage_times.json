@@ -1,1 +1,83 @@
-[]
+[
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-A",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/stage_attempts/adaptation-ccee79c32f894020a092afb346d43dff.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "-m",
+      "equal_length.train",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/equal_length/configs/t5-11b-a.yml",
+      "--shared",
+      "/home/toolkit/ELF/artifacts/shared",
+      "--output",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/adaptation",
+      "--teacher",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/teacher"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "adaptation",
+    "started": 1793952900.3269005,
+    "state": "running"
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-B",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/stage_attempts/adaptation-b6d575d9924140a99e88032b38050168.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "-m",
+      "equal_length.train",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/equal_length/configs/t5-11b-b.yml",
+      "--shared",
+      "/home/toolkit/ELF/artifacts/shared",
+      "--output",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/adaptation",
+      "--teacher",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/teacher"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "adaptation",
+    "started": 1793952905.8841114,
+    "state": "running"
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-C",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/stage_attempts/adaptation-25052a35a46a48b581001e3ace6805b6.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "-m",
+      "equal_length.train",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/equal_length/configs/t5-11b-c.yml",
+      "--shared",
+      "/home/toolkit/ELF/artifacts/shared",
+      "--output",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/adaptation",
+      "--teacher",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/teacher"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "adaptation",
+    "started": 1793952909.014226,
+    "state": "running"
+  }
+]

@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timezone
 import html
 import json
+import math
 from pathlib import Path
 
 import torch
@@ -189,7 +190,28 @@ def main():
     tables(destination, "stage_times", [{"arm": arm, "attempt_file": str(p), **read_json(p)}
         for arm in ARMS for p in sorted((root / arm / "stage_attempts").glob("*.json"))])
     updates, components, counts = training_rows(root, args.complete)
-    tables(destination, "updates", updates)
+    # Full per-update tables belong with the raw logs, not in code snapshots.
+    tables(evidence, "updates", updates)
+    summaries = []
+    for arm in ARMS:
+        group = [r for r in updates if r["arm"] == arm]
+        if not group:
+            continue
+        auxiliary = [r for r in group if r["updates"] % 8 == 0]
+        previous, numerator = 0, []
+        for row in group:
+            tokens = row["native_target_tokens"] - previous
+            numerator.append(tokens * row["native_ce"])
+            previous = row["native_target_tokens"]
+        summaries.append({"arm": arm, "observed_updates": len(group), "last_update": group[-1]["updates"],
+            "native_ce_global_token_mean": math.fsum(numerator) / previous,
+            "auxiliary_updates": len(auxiliary),
+            "mean_actual_cost": sum(r["cost"] for r in auxiliary) / len(auxiliary) if auxiliary else None,
+            "active_hinge_fraction": sum(r["active_hinge"] for r in auxiliary) / len(auxiliary) if auxiliary else None,
+            "gradient_clipped_update_fraction": sum(r["gradient_clipped"] for r in group) / len(group),
+            "full_update_csv": str(evidence / "updates.csv"), "raw_update_jsonl": str(root / arm / "adaptation/train.jsonl"),
+            "scope": "Descriptive retained-trajectory statistics; neither training-seed uncertainty nor primary downstream quality"})
+    tables(destination, "training_summary", summaries)
     tables(destination, "gradient_components", components)
     tables(destination, "scorer_counts", counts)
     if not (root / "smoke/report.json").exists():
@@ -233,7 +255,7 @@ def main():
                 checked = diagnostic(path, arm, packed, tokenizer, allowed)
                 atomic_json(evidence / f"{arm}-diagnostics-{step:06d}.json", checked)
                 row = {k: v for k, v in checked.items() if k != "rows"}
-                for name in ("native_ce", "cost", "source_nll", "candidate_nll", "active_hinge", "length"):
+                for name in ("cost", "source_nll", "candidate_nll", "active_hinge", "length"):
                     row[name] = summarize(r[name] for r in checked["rows"])
                 diagnostic_rows.append(row)
                 fixed.extend({"arm": arm, **r} for r in checked["rows"][:3])

@@ -6,6 +6,7 @@ import torch
 
 from scripts.audit_elf_epoch import finite_tensors
 from t5_adaptation.common import ROOT, file_hash, load_config, read_json, state_hash
+from t5_adaptation.corruption import SpanCollator
 from .objective import ARMS, assert_pair, source_content
 
 MILESTONES = (3815, 11445, 38147)
@@ -86,5 +87,17 @@ def diagnostic(path, arm, packed, tokenizer, allowed):
             assert row["cost"] + 2e-6 >= lower  # Mean of hinges, not hinge of mean.
         else:
             assert math.isclose(row["cost"], lower, abs_tol=2e-6)
+    # Native CE uses the trainer's distributed token mean. Each diagnostic
+    # iteration contains one source on each of eight ranks, so its identical
+    # value is repeated in eight rows; it is not an individual-source CE.
+    cfg = load_config(ROOT / f"equal_length/configs/{arm.lower()}.yml")
+    collator = SpanCollator(tokenizer, cfg["corruption_seed"], cfg["sampling_seed"], 0)
+    target_counts = collator([packed[i] for i in range(16)])["labels"].ne(-100).sum(dim=1).tolist()
+    native_total = 0.
+    for start in (0, 8):
+        assert len({r["native_ce"] for r in rows[start:start + 8]}) == 1
+        native_total += rows[start]["native_ce"] * sum(target_counts[start:start + 8])
     return {"arm": arm, "updates": record["update"], "examples": len(rows), "source": str(path),
-        "source_sha256": file_hash(path), "rows": rows}
+        "source_sha256": file_hash(path), "rows": rows,
+        "native_ce_global_token_mean": native_total / sum(target_counts), "native_target_tokens": sum(target_counts),
+        "native_ce_reduction": "Two eight-rank valid-target-token means, reweighted by their exact target counts; no per-source CE variance is inferred"}
