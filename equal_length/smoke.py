@@ -16,10 +16,13 @@ from t5_adaptation.data import PackedC4
 from .objective import ARMS, generator, source_content
 from .prepare import runtime_hashes
 from .train import build, component_gradients, optimizer_for, schedule_for, training_step, validate
+from pa_fluency.smoke import verify_scaling
 
 
 def metric(result, grad, model):
     return {"loss": result["loss"].item(), "grad_norm": grad.item(), "candidates": result.get("candidate_ids"),
+        "native_ce": result["native_ce"].item(), "source_nll": result["source_nll"].item(),
+        "candidate_nll": result["candidate_nll"].item(), "cost": result["cost"].item(),
         "parent": result["parent_id"].item() if "parent_id" in result else None,
         "model_hash": state_hash(model.state_dict()), "native_cuda_rng": rng_state()["cuda"][torch.cuda.current_device()].tolist()}
 
@@ -37,6 +40,7 @@ def main():
     torch.set_float32_matmul_precision("highest")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
+    scaling = verify_scaling(device)
     scorer, rows, equivalence = None, {}, None
     before_hash = None
     for arm in ARMS:
@@ -88,12 +92,19 @@ def main():
                 checkpoint.save(arm_out / "resume.pt", obj, opt, schedule, identity, {"updates": 15})
             if step == 16:
                 expected = metric(result, grad, obj)
+                expected_state = {k: v.detach().cpu().clone() for k, v in obj.state_dict().items()}
                 del result
                 restored = checkpoint.load(arm_out / "resume.pt", obj, opt, schedule, identity)
                 assert restored["updates"] == 15
                 result, grad = training_step(wrapped, batch, 16, scorer, opt, schedule)
                 actual = metric(result, grad, obj)
-                assert actual == expected, "Next complete update differs after checkpoint restore"
+                differences = [{"name": k, "max_absolute_error": (v.detach().cpu() - expected_state[k]).abs().max().item()}
+                    for k, v in obj.state_dict().items() if not torch.equal(v.detach().cpu(), expected_state[k])]
+                replay = {"exact": actual == expected, "differing_fields": [k for k in actual if actual[k] != expected[k]],
+                    "expected": expected, "actual": actual, "parameter_differences": differences}
+                atomic_json(arm_out / f"resume-rank{rank()}.json", replay)
+                del expected_state
+                assert replay["exact"], f"Next complete update differs after checkpoint restore: {replay['differing_fields']}"
             del result
         assert routes["native"]["encoder_only"] > 0 and routes["native"]["decoder_only"] > 0
         if arm.endswith("C"):
@@ -133,6 +144,7 @@ def main():
         report = {"status": "passed", "workers": gathered, "arms": list(ARMS), "implementation": runtime_hashes(),
             "teacher_hash_before": before_hash, "teacher_hash_after": after_hash,
             "matched_a_b_forward": True, "student_dropout": .1, "teacher_precision": "fp32",
+            "loss_scaling": scaling, "deterministic_algorithms": True, "cublas_workspace_config": ":4096:8",
             "exact_resume_all_three_arms": True, "scorer_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
             "decoder_contract_sha256": file_hash(ROOT / "equal_length/student_decoder_contract.json")}
         atomic_json(output / "report.json", report)

@@ -93,6 +93,7 @@ def main():
                        "--gpu-model-filter", "H100", "--max-run-time", "0", "--data", cluster["data"], "--workdir", str(release)]
             env = {"PYTHONPATH": f"{release}/src:{release}", "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "4",
                    "MKL_NUM_THREADS": "4", "CC": cluster["cc"], "CXX": cluster["cxx"], "TOKENIZERS_PARALLELISM": "false",
+                   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
                    "GUIDANCE_RELEASE": commit, "GUIDANCE_ACCOUNT": ACCOUNT,
                    "TORCHINDUCTOR_CACHE_DIR": str(root / arm / "inductor"), "TRITON_CACHE_DIR": str(root / arm / "triton")}
             for key, value in env.items():

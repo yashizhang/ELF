@@ -26,6 +26,8 @@ from .prepare import runtime_hashes
 
 def validate(cfg, device):
     assert os.environ.get("GUIDANCE_ACCOUNT") == "snow.research.er"
+    assert os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8"
+    torch.use_deterministic_algorithms(True)
     assert world_size() == cfg["world_size"] == torch.cuda.device_count() == 8
     assert device.type == "cuda" and all("H100" in torch.cuda.get_device_name(i) for i in range(8))
     required = dict(source_length=568, nominal_length=512, nominal_budget=10_000_000_000,
@@ -195,31 +197,32 @@ def main():
             counters["policy_sequences"] += world_size() * (2 if cfg["arm"].endswith("C") else 1)
         counters["wall_seconds"] = old_wall + time.monotonic() - began
         counters["gpu_hours"] = old_gpu + (time.monotonic() - began) * 8 / 3600
-        if step == start + 1 or step % cfg["log_every"] == 0 or auxiliary or args.smoke_updates:
-            names = [k for k in ("native_ce", "cost", "active_hinge", "source_nll", "candidate_nll", "nll_difference",
-                     "auxiliary", "content_length", "raw_rms", "normalized_rms", "noise_std", "injected_gradient_norm", "cost_plus", "cost_minus") if k in result]
-            values = torch.stack([result[k].detach().float() for k in names])
-            dist.all_reduce(values)
-            actual_calls = torch.tensor([scorer.calls, scorer.tokens], device=device, dtype=torch.long)
-            dist.all_reduce(actual_calls)
-            variance = {}
-            if auxiliary:
-                local = torch.stack([result["cost"].detach().float(), result["auxiliary"].detach().float(),
-                    (result.get("cost_plus", result["cost"]) - result.get("cost_minus", result["cost"])).detach().float()])
-                draws = [torch.empty_like(local) for _ in range(world_size())]
-                dist.all_gather(draws, local)
-                spread = torch.stack(draws).std(dim=0, unbiased=True).tolist()
-                variance = dict(zip(("cost_across_parent_sd", "surrogate_across_parent_sd", "antithetic_cost_difference_sd"), spread))
-            entry = {**counters, **dict(zip(names, (values / world_size()).tolist())), "grad_norm": norm.item(),
-                "lr_next_update": optimizer.param_groups[0]["lr"], "complete_update_seconds": time.monotonic() - begin,
-                "max_memory_bytes": torch.cuda.max_memory_allocated(), "auxiliary_coefficient": .4 if auxiliary else 0,
-                "component_gradient_norms": components, "invalid_outputs": 0,
-                "scorer_calls_this_invocation_global": actual_calls[0].item(), "scorer_tokens_this_invocation_global": actual_calls[1].item(),
-                "invocation_start_update": start, "gradient_clipped": norm.item() > 1., **variance}
-            if rank() == 0:
-                append_json(out / "train.jsonl", entry)
-                atomic_json(out / "status.json", {"state": "running", **entry})
-                print(entry, flush=True)
+        # Retain a compact summary of every update, including the seven native
+        # updates between auxiliary decisions. Text/IDs stay in fixed diagnostics.
+        names = [k for k in ("native_ce", "cost", "active_hinge", "source_nll", "candidate_nll", "nll_difference",
+                 "auxiliary", "content_length", "raw_rms", "normalized_rms", "noise_std", "injected_gradient_norm", "cost_plus", "cost_minus") if k in result]
+        values = torch.stack([result[k].detach().float() for k in names])
+        dist.all_reduce(values)
+        actual_calls = torch.tensor([scorer.calls, scorer.tokens], device=device, dtype=torch.long)
+        dist.all_reduce(actual_calls)
+        variance = {}
+        if auxiliary:
+            local = torch.stack([result["cost"].detach().float(), result["auxiliary"].detach().float(),
+                (result.get("cost_plus", result["cost"]) - result.get("cost_minus", result["cost"])).detach().float()])
+            draws = [torch.empty_like(local) for _ in range(world_size())]
+            dist.all_gather(draws, local)
+            spread = torch.stack(draws).std(dim=0, unbiased=True).tolist()
+            variance = dict(zip(("cost_across_parent_sd", "surrogate_across_parent_sd", "antithetic_cost_difference_sd"), spread))
+        entry = {**counters, **dict(zip(names, (values / world_size()).tolist())), "grad_norm": norm.item(),
+            "lr_next_update": optimizer.param_groups[0]["lr"], "complete_update_seconds": time.monotonic() - begin,
+            "max_memory_bytes": torch.cuda.max_memory_allocated(), "auxiliary_coefficient": .4 if auxiliary else 0,
+            "component_gradient_norms": components, "invalid_outputs": 0,
+            "scorer_calls_this_invocation_global": actual_calls[0].item(), "scorer_tokens_this_invocation_global": actual_calls[1].item(),
+            "invocation_start_update": start, "gradient_clipped": norm.item() > 1., **variance}
+        if rank() == 0:
+            append_json(out / "train.jsonl", entry)
+            atomic_json(out / "status.json", {"state": "running", **entry})
+            print(entry, flush=True)
         if args.smoke_updates:
             append_json(out / f"trace-rank{rank()}.jsonl", {"step": step, "loss": result["loss"].item(),
                 "grad_norm": norm.item(), "parent": result["parent_id"].item() if auxiliary else None,
