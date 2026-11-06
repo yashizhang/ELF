@@ -1,32 +1,32 @@
 [
   {
     "arm": "T5-11B-A",
-    "candidate_sequences": 2624,
-    "checked_updates": 2631,
-    "matched_policy_decisions": 1487465,
+    "candidate_sequences": 2920,
+    "checked_updates": 2927,
+    "matched_policy_decisions": 1655281,
     "maximum_content_length": 568,
-    "mean_content_length": 566.8692835365854,
+    "mean_content_length": 566.8770547945205,
     "minimum_content_length": 562,
-    "selected_training_parents": 2624
+    "selected_training_parents": 2920
   },
   {
     "arm": "T5-11B-B",
-    "candidate_sequences": 2448,
-    "checked_updates": 2455,
-    "matched_policy_decisions": 1387689,
+    "candidate_sequences": 2728,
+    "checked_updates": 2728,
+    "matched_policy_decisions": 1546414,
     "maximum_content_length": 568,
-    "mean_content_length": 566.8664215686274,
+    "mean_content_length": 566.8673020527859,
     "minimum_content_length": 562,
-    "selected_training_parents": 2448
+    "selected_training_parents": 2728
   },
   {
     "arm": "T5-11B-C",
-    "candidate_sequences": 6896,
-    "checked_updates": 3455,
-    "matched_policy_decisions": 3909082,
+    "candidate_sequences": 7680,
+    "checked_updates": 3847,
+    "matched_policy_decisions": 4353476,
     "maximum_content_length": 568,
-    "mean_content_length": 566.8622389791183,
+    "mean_content_length": 566.8588541666667,
     "minimum_content_length": 562,
-    "selected_training_parents": 3448
+    "selected_training_parents": 3840
   }
 ]

@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "arm": "T5-11B-C",
+    "auxiliary_encoder_sequences": 3808,
+    "checkpoint_sha256": "190c3f67ce8c55ff8e7574fb9afc27040b58f9a2f35ffe971ae0c334d0d76556",
+    "encoder_state_hash": "5da0f988254e265d723280463d742a26679c0b45f2c9acf552d68ee193487a7d",
+    "gpu_hours": 13.450304419737723,
+    "gradient_diagnostic_updates": 3,
+    "native_target_tokens": 223083917,
+    "nominal_positions": 1000079360,
+    "policy_decoder_steps": 4317202,
+    "policy_sequences": 7616,
+    "source_examples": 1953280,
+    "source_tokens": 1109463040,
+    "teacher_evaluations": 11400,
+    "teacher_tokens": 6462196,
+    "updates": 3815,
+    "wall_seconds": 6052.636988058686
+  }
+]
