@@ -12,14 +12,15 @@ from .objective import ARMS, assert_pair, source_content
 MILESTONES = (3815, 11445, 38147)
 
 
-def adaptation(path, shared, study, smoke):
+def adaptation(path, shared, study, smoke, *, allow_recovery_checkpoint=False):
     sidecar = read_json(path.with_suffix(".json"))
     assert file_hash(path) == sidecar["sha256"]
     payload = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     identity, counters = payload["identity"], payload["counters"]
     assert identity == sidecar["identity"] and counters == sidecar["counters"]
     arm, step = identity["arm"], counters["updates"]
-    assert arm in ARMS and step in MILESTONES and not identity["smoke"]
+    assert arm in ARMS and not identity["smoke"]
+    assert 0 < step <= 38147 and (step in MILESTONES or allow_recovery_checkpoint)
     assert identity["config"] == load_config(ROOT / f"equal_length/configs/{arm.lower()}.yml")
     assert identity["implementation"] == smoke["implementation"]
     assert all(identity["initial_full_t5_hash"] == w["arms"][arm]["initial_full_t5_hash"] for w in smoke["workers"])
