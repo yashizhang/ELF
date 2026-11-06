@@ -1,0 +1,57 @@
+{
+  "actual_parameter_object_identity_verified": true,
+  "allowed_ids_sha256": "d98662dcdeb95adc50d22225f6de739a03fc1f8938fde78ee2091dac9d0596f6",
+  "architecture": {
+    "d_ff": 2048,
+    "d_kv": 64,
+    "d_model": 512,
+    "decoder_start_token_id": 0,
+    "dropout_rate": 0.1,
+    "eos_token_id": 1,
+    "feed_forward_proj": "relu",
+    "num_decoder_layers": 6,
+    "num_heads": 8,
+    "num_layers": 6,
+    "pad_token_id": 0,
+    "tie_word_embeddings": true,
+    "vocab_size": 32128
+  },
+  "architecture_sha256": "11601ac420ac338c739065e7ee63ba202274b5941066a33dbe9bcfd241651fbc",
+  "contract_sha256": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b",
+  "initial_full_state_hash": "78e7a6491402f11f9cd847f2703b9882fb6f6128a2d9896fef3449146beca970",
+  "parameter_alias_groups": [
+    [
+      "decoder.embed_tokens.weight",
+      "encoder.embed_tokens.weight",
+      "lm_head.weight",
+      "shared.weight"
+    ]
+  ],
+  "scope": "Supplementary verification of the already frozen contract; no changed model or execution identity",
+  "shared_tensor_sha256_by_alias": {
+    "decoder.embed_tokens.weight": "1cd79fb765bca5f67266dcfd1d764950303481c21368617f670db2eacfcd11a5",
+    "encoder.embed_tokens.weight": "1cd79fb765bca5f67266dcfd1d764950303481c21368617f670db2eacfcd11a5",
+    "lm_head.weight": "1cd79fb765bca5f67266dcfd1d764950303481c21368617f670db2eacfcd11a5",
+    "shared.weight": "1cd79fb765bca5f67266dcfd1d764950303481c21368617f670db2eacfcd11a5"
+  },
+  "shared_tensor_shape": [
+    32128,
+    512
+  ],
+  "sharing_relation_sha256": "1bc50fa8d47539718d6c8461d6ca44b5a129da124120a89fb8c862b4b4c13046",
+  "source": {
+    "id": "google-t5/t5-small",
+    "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+  },
+  "source_files_sha256_verified": {
+    "config.json": "530e25060e3a8d5f7b0fcf53bfea9f3601165161f3b1914676e98d97cf07bcf1",
+    "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+    "model.safetensors": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+    "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer.json": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066",
+    "tokenizer_config.json": "d1e7146101aa96282057f374aa9c3b260fba2109e5990edb1775d6efc70ffa3c"
+  },
+  "status": "passed",
+  "version": 1,
+  "vocabulary_sha256": "5549578e592433565bd766d5e8caf0a94f6aa8ab1496927db3a5138138e13da6"
+}

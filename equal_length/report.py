@@ -180,6 +180,11 @@ def main():
     assert file_hash(ROOT / "GOAL.md") == study["goal_sha256"]
     assert object_hash(read_json(ROOT / "equal_length/student_decoder_contract.json")) == study["decoder_contract_sha256"]
     assert object_hash(read_json(ROOT / "equal_length/teacher_contract.json")) == study["teacher_contract_sha256"]
+    decoder_verification = read_json(ROOT / "equal_length/decoder_contract_verification.json")
+    assert decoder_verification["status"] == "passed"
+    assert decoder_verification["contract_sha256"] == file_hash(ROOT / "equal_length/student_decoder_contract.json")
+    assert object_hash(decoder_verification["parameter_alias_groups"]) == decoder_verification["sharing_relation_sha256"]
+    assert len(set(decoder_verification["shared_tensor_sha256_by_alias"].values())) == 1
     scheduler = statuses(root, read_json(root / "submission.json"))
     live = progress(root, scheduler)
     atomic_json(destination / "status.json", {"state": "incomplete", "observed_utc": scheduler["observed_at_utc"],
@@ -221,6 +226,8 @@ def main():
     smoke = read_json(root / "smoke/report.json")
     assert smoke["status"] == "passed"
     if args.complete:
+        from .verify_decoder import verify
+        assert verify(shared) == decoder_verification
         assert not any(j["state"] in LIVE for j in scheduler["jobs"])
         assert all(not run["provisional"] for j in scheduler["jobs"] for run in j["runs"])
         for arm in ARMS:
