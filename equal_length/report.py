@@ -250,6 +250,13 @@ def main():
         return
     smoke = read_json(root / "smoke/report.json")
     assert smoke["status"] == "passed"
+    assert file_hash(root / "smoke/report.json") == read_json(root / "equal_length_qualification.json")["smoke_sha256"]
+    from .lengths import audit_selected_lengths
+    length_rows, length_summaries, length_audit = audit_selected_lengths(shared, smoke, updates)
+    tables(evidence, "selected_sources", length_rows)
+    tables(destination, "source_lengths", length_summaries)
+    length_audit["selected_sources_sha256"] = file_hash(evidence / "selected_sources.json")
+    atomic_json(evidence / "source-length-audit.json", length_audit)
     if args.complete:
         from .verify_decoder import verify
         assert verify(shared) == decoder_verification

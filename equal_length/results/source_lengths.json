@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "T5-11B-A",
+    "candidate_sequences": 2624,
+    "checked_updates": 2631,
+    "matched_policy_decisions": 1487465,
+    "maximum_content_length": 568,
+    "mean_content_length": 566.8692835365854,
+    "minimum_content_length": 562,
+    "selected_training_parents": 2624
+  },
+  {
+    "arm": "T5-11B-B",
+    "candidate_sequences": 2448,
+    "checked_updates": 2455,
+    "matched_policy_decisions": 1387689,
+    "maximum_content_length": 568,
+    "mean_content_length": 566.8664215686274,
+    "minimum_content_length": 562,
+    "selected_training_parents": 2448
+  },
+  {
+    "arm": "T5-11B-C",
+    "candidate_sequences": 6896,
+    "checked_updates": 3455,
+    "matched_policy_decisions": 3909082,
+    "maximum_content_length": 568,
+    "mean_content_length": 566.8622389791183,
+    "minimum_content_length": 562,
+    "selected_training_parents": 3448
+  }
+]

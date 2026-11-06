@@ -1,4 +1,4 @@
 arm,observed_invocation,invocation_id,invocation_start_update,last_logged_update,actual_scorer_calls,actual_scorer_tokens,scope
-T5-11B-A,0,0-1793952953122629664,0,1407,2840,1609869,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
-T5-11B-B,0,0-1793953250971414925,0,1247,2520,1428481,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
-T5-11B-C,0,0-1793953250615373994,0,1775,5368,3043002,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
+T5-11B-A,0,0-1793952953122629664,0,2631,5296,3002136,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
+T5-11B-B,0,0-1793953250971414925,0,2455,4944,2802584,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
+T5-11B-C,0,0-1793953250615373994,0,3455,10440,5918038,"Observed calls, including component/held-out scoring and replayed updates. Completed invocation totals include final diagnostics; incomplete invocations stop at the last logged update."
