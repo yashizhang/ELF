@@ -36,6 +36,7 @@ def main():
         "focused_tests_sha256": file_hash(ROOT / "equal_length/checks.json"),
         "decoder_contract_sha256": file_hash(ROOT / "equal_length/student_decoder_contract.json"),
         "teacher_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
+        "protocol_sha256": file_hash(ROOT / "equal_length/PROTOCOL.md"),
         "goal_sha256": file_hash(ROOT / "GOAL.md"), "next_stage": "All three prescribed adaptation/ELF/evaluation pipelines",
         "limitations": ["EOS preference after approximately 256 positions remains context-dependent", "Equal lengths exclude shortening, without proving calibration or exploit resistance", "One training seed per estimator; C optimizes a different smoothed greedy-output encoder route"]}
     atomic_json(root / "equal_length_qualification.json", decision)
