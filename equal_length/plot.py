@@ -19,11 +19,13 @@ def generation(directory, reference=False):
     arms = ("C", "D", "A_measured_local", "PA-R", "PA-SG", "PA-E2E") if reference else ("T5-11B-A", "T5-11B-B", "T5-11B-C")
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     labels = []
-    repetition_max = max(r["repeated_4gram_fraction"] for r in rows
-                         if r["repeated_4gram_fraction"] is not None)
-    repetition_max = max(repetition_max, *(r["repeated_4gram_fraction"]["mean"] +
+    # Zero sets an axis bound only; undefined measurements remain undefined.
+    repetition_bounds = [0.] + [r["repeated_4gram_fraction"] for r in rows
+                               if r["repeated_4gram_fraction"] is not None]
+    repetition_bounds.extend(r["repeated_4gram_fraction"]["mean"] +
         (r["repeated_4gram_fraction"]["sample_sd"] or 0) for r in aggregates
-        if r["repeated_4gram_fraction"]["mean"] is not None))
+        if r["repeated_4gram_fraction"]["mean"] is not None)
+    repetition_max = max(repetition_bounds)
     for column, (sampler, title) in enumerate((("primary", "32 steps · gamma 1.5"), ("secondary", "64 steps · gamma 1.0"))):
         for panel, metric, ylabel in ((0, "gen_ppl", "GenPPL"), (1, "repeated_4gram_fraction", "Repeated 4-gram fraction")):
             ax = axes[panel, column]
