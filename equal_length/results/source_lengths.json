@@ -1,23 +1,23 @@
 [
   {
     "arm": "T5-11B-A",
-    "candidate_sequences": 35832,
-    "checked_updates": 35834,
-    "matched_policy_decisions": 20312014,
+    "candidate_sequences": 37432,
+    "checked_updates": 37439,
+    "matched_policy_decisions": 21218963,
     "maximum_content_length": 568,
-    "mean_content_length": 566.8679950881893,
+    "mean_content_length": 566.86693203676,
     "minimum_content_length": 561,
-    "selected_training_parents": 35832
+    "selected_training_parents": 37432
   },
   {
     "arm": "T5-11B-B",
-    "candidate_sequences": 34672,
-    "checked_updates": 34679,
-    "matched_policy_decisions": 19654416,
+    "candidate_sequences": 36224,
+    "checked_updates": 36231,
+    "matched_policy_decisions": 20534235,
     "maximum_content_length": 568,
-    "mean_content_length": 566.8670973696354,
+    "mean_content_length": 566.8682365282685,
     "minimum_content_length": 561,
-    "selected_training_parents": 34672
+    "selected_training_parents": 36224
   },
   {
     "arm": "T5-11B-C",
