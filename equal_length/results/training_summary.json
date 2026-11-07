@@ -13,15 +13,15 @@
     "scope": "Descriptive retained-trajectory statistics; neither training-seed uncertainty nor primary downstream quality"
   },
   {
-    "active_hinge_fraction": 0.0037739918050463664,
+    "active_hinge_fraction": 0.0036703020134228187,
     "arm": "T5-11B-B",
-    "auxiliary_updates": 4637,
+    "auxiliary_updates": 4768,
     "full_update_csv": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/updates.csv",
-    "gradient_clipped_update_fraction": 0.0027491038460501845,
-    "last_update": 37103,
-    "mean_actual_cost": 0.003642618913241237,
-    "native_ce_global_token_mean": 2.4178156781488873,
-    "observed_updates": 37103,
+    "gradient_clipped_update_fraction": 0.002673866883372218,
+    "last_update": 38147,
+    "mean_actual_cost": 0.003542538569777604,
+    "native_ce_global_token_mean": 2.4172919374471,
+    "observed_updates": 38147,
     "raw_update_jsonl": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/adaptation/train.jsonl",
     "scope": "Descriptive retained-trajectory statistics; neither training-seed uncertainty nor primary downstream quality"
   },

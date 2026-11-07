@@ -1200,6 +1200,22 @@
     "updates": 37000
   },
   {
+    "arm": "T5-11B-B",
+    "component": "auxiliary",
+    "decoder_only": 0.0,
+    "encoder_only": 0.0,
+    "shared": 0.0,
+    "updates": 38000
+  },
+  {
+    "arm": "T5-11B-B",
+    "component": "native",
+    "decoder_only": 0.10675690441614043,
+    "encoder_only": 0.15148061941274193,
+    "shared": 0.0018574895729106455,
+    "updates": 38000
+  },
+  {
     "arm": "T5-11B-C",
     "component": "auxiliary",
     "decoder_only": 0.0,
