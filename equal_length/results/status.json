@@ -1,5 +1,17 @@
 {
-  "observed_utc": "2026-11-07T09:25:59.633230+00:00",
-  "scope": "All adaptation budgets are complete. Fresh ELF-B training, final checkpoint audits, screening, confirmation and scientific interpretation remain necessary. C was preempted and automatically requeued under its existing job; its recovery checkpoint has passed a separate audit.",
-  "state": "incomplete"
+  "allocated_gpu_hours_so_far": 658.01891524,
+  "manual_scheduler_mutations": false,
+  "observed_utc": "2026-11-07T12:45:00.815292+00:00",
+  "scheduler_states": {
+    "T5-11B-A": "QUEUING",
+    "T5-11B-B": "QUEUING",
+    "T5-11B-C": "QUEUING"
+  },
+  "scope": "All three adaptation budgets are complete. All three existing production jobs are queued after scheduler preemptions. Verified ELF recovery checkpoints are A=20000, B=17000, C=33000; actual restoration, final training/checkpoint audits, screening, confirmation, and scientific interpretation remain pending. Raw stage-start records without end records are retained unchanged; scheduler states take precedence over their stale running labels. Stage times are nested within allocation costs and must not be added to allocation GPU-hours.",
+  "state": "incomplete",
+  "verified_recovery_updates": {
+    "T5-11B-A": 20000,
+    "T5-11B-B": 17000,
+    "T5-11B-C": 33000
+  }
 }
