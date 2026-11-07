@@ -69,7 +69,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 193.71429408444445,
+    "allocated_gpu_hours": 201.49777460222222,
     "arm": "T5-11B-A",
     "endedOn": null,
     "exitCode": null,
@@ -86,7 +86,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 193.71715674444445,
+    "allocated_gpu_hours": 201.50072797555555,
     "arm": "T5-11B-B",
     "endedOn": null,
     "exitCode": null,
@@ -103,19 +103,36 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 193.70903023333335,
+    "allocated_gpu_hours": 200.7536842977778,
     "arm": "T5-11B-C",
-    "endedOn": null,
+    "endedOn": "2026-11-07T09:20:27.157934Z",
     "exitCode": null,
     "gpus": 8,
     "id": "13d96915-49b0-44b6-a384-18c290d7ae24",
     "job_id": "c9061f2e-e56d-4d73-99af-229e615147cc",
-    "job_state": "RUNNING",
+    "job_state": "QUEUING",
     "nodeName": "dgx-12",
     "phase": "production",
-    "provisional": true,
+    "provisional": false,
     "startedOn": "2026-11-06T08:14:48Z",
-    "state": "RUNNING",
-    "stateInfo": ""
+    "state": "INTERRUPTED",
+    "stateInfo": "Preempted to make room for job 8d8eb6bd-5b08-4004-a6d6-669f7669abab (bid priority: 55 > 50)"
+  },
+  {
+    "account": "snow.research.er",
+    "allocated_gpu_hours": 0,
+    "arm": "T5-11B-C",
+    "endedOn": null,
+    "exitCode": null,
+    "gpus": 8,
+    "id": "eb36dea0-eaf4-41ef-ae81-f98727f08780",
+    "job_id": "c9061f2e-e56d-4d73-99af-229e615147cc",
+    "job_state": "QUEUING",
+    "nodeName": "",
+    "phase": "production",
+    "provisional": true,
+    "startedOn": null,
+    "state": "QUEUING",
+    "stateInfo": "Waiting for requested resources to be freed: no room for preemptable job requesting gpus"
   }
 ]

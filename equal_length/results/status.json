@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-11-07T08:27:37.063619+00:00",
-  "scope": "All prescribed adaptation, ELF, generation, artifact audit and scientific interpretation remain necessary.",
+  "observed_utc": "2026-11-07T09:25:59.633230+00:00",
+  "scope": "All adaptation budgets are complete. Fresh ELF-B training, final checkpoint audits, screening, confirmation and scientific interpretation remain necessary. C was preempted and automatically requeued under its existing job; its recovery checkpoint has passed a separate audit.",
   "state": "incomplete"
 }
