@@ -30,6 +30,11 @@ def observe(root):
                     and (not audited.exists() or read_json(audited).get("status") != "passed")):
                 ready.append({"arm": arm, "update": step})
     jobs = {arm: {key: job[key] for key in ("id", "phase", "state")} for arm, job in latest.items()}
+    for arm, job in latest.items():
+        jobs[arm]["runs"] = [
+            {key: run[key] for key in ("id", "state", "startedOn", "endedOn", "nodeName")}
+            for run in job["runs"]
+        ]
     failed = [arm for arm, job in latest.items() if job["state"] not in LIVE | {"SUCCEEDED"}]
     completed = all(job["state"] == "SUCCEEDED" for job in latest.values())
     updates = {arm: read_json(root / arm / "adaptation/status.json")["updates"] for arm in ARMS}
@@ -51,7 +56,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106")
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--interval", type=float, default=60,
+                        help="Seconds between read-only scheduler observations")
     args = parser.parse_args()
+    if args.interval <= 0:
+        parser.error("--interval must be positive")
     while True:
         try:
             record, action_due = observe(Path(args.root).resolve())
@@ -63,7 +72,7 @@ def main():
             if args.once:
                 raise
             print(json.dumps({"observation_error": repr(error), "action": "Retry the same jobs; no resubmission"}), flush=True)
-        time.sleep(60)
+        time.sleep(args.interval)
 
 
 if __name__ == "__main__":
