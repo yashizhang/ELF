@@ -432,6 +432,38 @@
     "updates": 27000
   },
   {
+    "arm": "T5-11B-A",
+    "component": "auxiliary",
+    "decoder_only": 0.0,
+    "encoder_only": 0.0,
+    "shared": 0.0,
+    "updates": 28000
+  },
+  {
+    "arm": "T5-11B-A",
+    "component": "native",
+    "decoder_only": 0.10607073205767861,
+    "encoder_only": 0.18406191383386247,
+    "shared": 0.001828742554300749,
+    "updates": 28000
+  },
+  {
+    "arm": "T5-11B-A",
+    "component": "auxiliary",
+    "decoder_only": 0.0,
+    "encoder_only": 0.0,
+    "shared": 0.0,
+    "updates": 29000
+  },
+  {
+    "arm": "T5-11B-A",
+    "component": "native",
+    "decoder_only": 0.10275092529783285,
+    "encoder_only": 0.15710692989059222,
+    "shared": 0.001746059371528434,
+    "updates": 29000
+  },
+  {
     "arm": "T5-11B-B",
     "component": "auxiliary",
     "decoder_only": 0.0,
@@ -846,6 +878,38 @@
     "encoder_only": 0.14039718599314882,
     "shared": 0.0018115538168370342,
     "updates": 26000
+  },
+  {
+    "arm": "T5-11B-B",
+    "component": "auxiliary",
+    "decoder_only": 0.0,
+    "encoder_only": 0.0,
+    "shared": 0.0,
+    "updates": 27000
+  },
+  {
+    "arm": "T5-11B-B",
+    "component": "native",
+    "decoder_only": 0.12315596658423617,
+    "encoder_only": 0.16282108312644228,
+    "shared": 0.0018736261435678043,
+    "updates": 27000
+  },
+  {
+    "arm": "T5-11B-B",
+    "component": "auxiliary",
+    "decoder_only": 0.0,
+    "encoder_only": 0.0,
+    "shared": 0.0,
+    "updates": 28000
+  },
+  {
+    "arm": "T5-11B-B",
+    "component": "native",
+    "decoder_only": 0.10105478126569016,
+    "encoder_only": 0.11599400261199055,
+    "shared": 0.001853042880059595,
+    "updates": 28000
   },
   {
     "arm": "T5-11B-C",
