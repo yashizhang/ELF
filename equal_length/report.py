@@ -36,6 +36,14 @@ def progress(root, scheduler):
                 record[relative] = {k: source[k] for k in ("state", "updates", "step", "epochs", "epoch",
                     "nominal_positions", "native_ce", "cost", "active_hinge", "wall_seconds",
                     "steps_per_second", "eta_seconds", "invocation_wall_seconds") if k in source}
+                if relative == "elf/status.json" and (out / "stage-elf.json").exists():
+                    # Status survives preemption. Until the resumed invocation logs
+                    # an update, its retained counters describe the earlier attempt.
+                    started = read_json(out / "stage-elf.json").get("started")
+                    if started is not None:
+                        record[relative]["metrics_from_current_invocation"] = path.stat().st_mtime >= started
+                        record[relative]["metric_file_updated_utc"] = datetime.fromtimestamp(
+                            path.stat().st_mtime, timezone.utc).isoformat()
         record["stages"] = {p.stem.removeprefix("stage-"): read_json(p)["state"] for p in sorted(out.glob("stage-*.json"))}
         result["arms"][arm] = record
     atomic_json(root / "progress.json", result)
