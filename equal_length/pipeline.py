@@ -1,5 +1,6 @@
 """Independent PA workflow, using the retained stage wrapper and implementations."""
 import argparse
+import os
 from pathlib import Path
 import sys
 
@@ -31,9 +32,15 @@ def main():
     parser.add_argument("--shared", required=True)
     parser.add_argument("--root", required=True)
     parser.add_argument("--phase", choices=["production", "confirmation"], default="production")
+    parser.add_argument("--resume-validation")
     args = parser.parse_args()
     shared, root = Path(args.shared).resolve(), Path(args.root).resolve()
     out, arm = root / args.arm, args.arm
+    if args.resume_validation:
+        from .resume_validation import verify
+        assert args.phase == "production"
+        assert file_hash(args.resume_validation) == os.environ["GUIDANCE_RESUME_VALIDATION_SHA256"]
+        verify(args.resume_validation, ROOT)
     out.mkdir(parents=True, exist_ok=True)
     assert torch.cuda.device_count() == 8 and all("H100" in torch.cuda.get_device_name(i) for i in range(8))
     require_json(root / "shared-audit.json", "status", "passed")
@@ -75,7 +82,10 @@ def main():
         identity = read_json(out / "elf_identity.json")
         assert identity["updates_per_epoch"] * 5 == 95090
         assert cfg["resume"] is None and cfg["output_dir"] == str(out / "elf")
-        run_stage("elf", distributed + [str(ROOT / "src/train.py"), "--config", str(cfg_path)], out,
+        elf_command = distributed + [str(ROOT / "src/train.py"), "--config", str(cfg_path)]
+        if args.resume_validation:
+            elf_command += ["--config_override", "fast_resume_data_skip=true"]
+        run_stage("elf", elf_command, out,
                   lambda: require_json(out / "elf/completed.json", "updates", 95090))
         prepare(arm, shared, root)
         evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),

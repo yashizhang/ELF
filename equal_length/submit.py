@@ -23,7 +23,13 @@ def main():
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--arms", nargs="+", choices=["T5-11B-A", "T5-11B-B", "T5-11B-C"])
+    parser.add_argument("--resume-validation")
     args = parser.parse_args()
+    if args.arms:
+        assert len(args.arms) == len(set(args.arms)) and args.phase != "smoke"
+    if args.resume_validation:
+        assert args.phase == "production" and args.resume and args.arms
     root, shared = Path(args.root).resolve(), Path(args.shared).resolve()
     cluster = yaml.safe_load((ROOT / "cluster/eai.yml").read_text())
     assert cluster["account"] == ACCOUNT == "snow.research.er"
@@ -49,7 +55,7 @@ def main():
             assert smoke["status"] == "passed" and set(smoke["arms"]) == {"T5-11B-A", "T5-11B-B", "T5-11B-C"}
             assert read_json(root / "equal_length_qualification.json")["status"] == "PASS"
             assert len({a["initial_full_t5_hash"] for w in smoke["workers"] for a in w["arms"].values()}) == 1
-        for arm in (["smoke"] if args.phase == "smoke" else ["T5-11B-A", "T5-11B-B", "T5-11B-C"]):
+        for arm in (["smoke"] if args.phase == "smoke" else (args.arms or ["T5-11B-A", "T5-11B-B", "T5-11B-C"])):
             base_name = f"elf_equal_length_{arm.lower().replace('-', '_')}_20261106"
             if args.phase == "confirmation":
                 base_name += "_confirmation"
@@ -64,7 +70,7 @@ def main():
             atomic_json(manifest_path, manifest)
             completed = root / arm / ("report.json" if arm == "smoke" else
                 "screening_workflow_completed.json" if args.phase == "production" else "completed.json")
-            if live or (completed.exists() and read_json(completed).get("state", read_json(completed).get("status")) in ("completed", "passed")):
+            if (live and not (args.dry_run and args.resume_validation)) or (completed.exists() and read_json(completed).get("state", read_json(completed).get("status")) in ("completed", "passed")):
                 print(arm, "existing live or completed job; no replacement")
                 continue
             if existing and not args.resume:
@@ -76,7 +82,11 @@ def main():
             name = base_name if attempt == 1 else f"{base_name}_attempt{attempt}"
             # Production recovery retains the original execution release. A
             # failed disposable smoke may test a corrected implementation.
-            commit, release = snapshot(ROOT, root, prior[-1]["commit"] if existing and arm != "smoke" else None)
+            original_commit = prior[-1]["commit"] if existing and arm != "smoke" else None
+            commit, release = snapshot(ROOT, root, None if args.resume_validation else original_commit)
+            if args.resume_validation:
+                from .resume_validation import verify
+                verify(args.resume_validation, release)
             # Installed pinned libraries are reused from the original checkout.
             for dependency in ("transformers", "lejepa"):
                 link = release / "third_party" / dependency
@@ -97,6 +107,8 @@ def main():
                    "NCCL_ALGO": "Ring",
                    "GUIDANCE_RELEASE": commit, "GUIDANCE_ACCOUNT": ACCOUNT,
                    "TORCHINDUCTOR_CACHE_DIR": str(root / arm / "inductor"), "TRITON_CACHE_DIR": str(root / arm / "triton")}
+            if args.resume_validation:
+                env["GUIDANCE_RESUME_VALIDATION_SHA256"] = file_hash(args.resume_validation)
             for key, value in env.items():
                 command.extend(["--env", f"{key}={value}"])
             python = str(Path(cluster["repo"]) / ".venv-gpu/bin/python")
@@ -106,6 +118,8 @@ def main():
             else:
                 entry = [python, "-u", "-m", "equal_length.pipeline", "--arm", arm,
                          "--shared", str(shared), "--root", str(root), "--phase", args.phase]
+                if args.resume_validation:
+                    entry += ["--resume-validation", str(Path(args.resume_validation).resolve())]
             assert command[command.index("--account") + 1] == "snow.research.er"
             spec = subprocess.check_output(command + ["--dry-run", "--", *entry], text=True)
             attempt_suffix = "" if attempt == 1 else f"-attempt{attempt}"
@@ -130,6 +144,9 @@ def main():
                                     "release": str(release), "created": job["created"], "spec_sha256": file_hash(spec_path),
                                     "spec": str(spec_path),
                                     "output": str(smoke_output if arm == "smoke" else root / arm)})
+            if args.resume_validation:
+                manifest["jobs"][-1]["resume_validation"] = {"path": str(Path(args.resume_validation).resolve()),
+                    "sha256": file_hash(args.resume_validation), "previous_release": original_commit}
             atomic_json(manifest_path, manifest)
             print({"arm": arm, "id": job["id"], "state": job["state"], "account": job["account"]}, flush=True)
 
