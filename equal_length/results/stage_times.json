@@ -34,6 +34,26 @@
   {
     "allocated_gpus": 8,
     "arm": "T5-11B-A",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/stage_attempts/elf-00408311202a41cbb014c1266b45bdae.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/src/train.py",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf.yml"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "elf",
+    "started": 1794247406.5813978,
+    "state": "running"
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-A",
     "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/stage_attempts/elf-2672040558df4b1e872edabf560626c5.json",
     "command": [
       "/home/toolkit/ELF/.venv-gpu/bin/python",
@@ -261,6 +281,26 @@
     "started": 1793952905.8841114,
     "state": "completed",
     "wall_seconds": 86901.95902204514
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-B",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/stage_attempts/elf-067171b2ae754d30a34d4bf9a1de51fd.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/src/train.py",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf.yml"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "elf",
+    "started": 1794247412.058333,
+    "state": "running"
   },
   {
     "allocated_gpus": 8,
@@ -517,6 +557,26 @@
     "started": 1794054865.2778919,
     "state": "preempted",
     "wall_seconds": 39.360533475875854
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-C",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/stage_attempts/elf-7ebef1a375ea49ce9cb172e4a881448f.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/src/train.py",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf.yml"
+    ],
+    "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
+    "stage": "elf",
+    "started": 1794247408.8507183,
+    "state": "running"
   },
   {
     "allocated_gpus": 8,
