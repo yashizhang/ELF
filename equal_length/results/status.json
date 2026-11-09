@@ -8,10 +8,10 @@
     "restoration_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-fast-resume-20261109-restoration-observation.json",
     "terminal_old_allocation_evidence": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-infrastructure-recovery-20261109T213225Z-terminal.json"
   },
-  "allocated_gpu_hours_as_of_observation": 756.9594627466665,
-  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261109T220718Z.json",
+  "allocated_gpu_hours_as_of_observation": 764.7409241066665,
+  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261109T222855Z.json",
   "next_operational_check": "Monitor all three actual running jobs through 95090 ELF updates and automatic guidance screening. Jointly freeze all six guidance selections before any confirmation; finish final audits, scientific report and method_selection.json.",
-  "observed_utc": "2026-11-09T22:10:48.792268+00:00",
+  "observed_utc": "2026-11-09T22:30:15.977633+00:00",
   "post_resume_progress_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json",
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-20261109-progress-observation.json",
@@ -28,6 +28,9 @@
   },
   "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-queued-task-progress-20261109T211825Z.json",
   "resume_traversal_estimate_scope": "Direct all-rank queued task and exact sample-ID evidence. C subsequently finished traversal; B old traversal estimate was superseded by owner-authorized operational recovery. Earlier rchar-only estimates are preserved but superseded.",
-  "scope": "All three 10B adaptations complete. A/B/C post-resume model/EMA/optimizer/scheduler/RNG audits passed. B also crossed its first epoch correctly; all 2752 captured next-epoch sample IDs match the expected full shuffle on eight ranks. A/C continue uninterrupted. Timing observation at 22:07 UTC has updates 35,900/19,100/36,600. Full ELF training, screening, confirmation, final audits and interpretation remain pending.",
+  "scope": "All three 10B adaptations complete. A/B/C post-resume checkpoint audits passed; B next-epoch sample order was verified. C crossed its second complete epoch at update 38,036; all checked metric rows finite. Latest timing observation has updates 37,400/20,700/38,100. Full 95,090-update ELF training, screening, confirmation, final audits and interpretation remain pending.",
+  "second_epoch_observations": {
+    "T5-11B-C": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-second-epoch-observation.json"
+  },
   "state": "incomplete"
 }
