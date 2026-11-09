@@ -1,6 +1,9 @@
 {
-  "observed_utc": "2026-11-09T18:17:41.781395+00:00",
+  "observed_utc": "2026-11-09T18:27:25.594670+00:00",
+  "post_resume_progress_observations": {
+    "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json"
+  },
   "resume_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-20261109-restoration-observation.json",
-  "scope": "All three 10B adaptations and encoder handoffs are complete. Owner resumed on November 9; three replacement production jobs restored saved ELF checkpoints. Post-restore updates, final ELF training, screening, confirmation, final audits and scientific interpretation remain pending.",
+  "scope": "All three 10B adaptations and encoder handoffs are complete. Three owner-authorized replacement jobs restored saved ELF checkpoints. A passed a full new checkpoint audit at step 20500; B/C are still awaiting first post-resume updates. Final ELF training, screening, confirmation, final audits and scientific interpretation remain pending.",
   "state": "incomplete"
 }
