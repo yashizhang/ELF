@@ -19,11 +19,20 @@ class FullEpochSampler(Sampler):
     def __init__(self, dataset, batch_size, rank, world_size, seed=42):
         self.size, self.batch_size, self.rank = len(dataset), batch_size, rank
         self.world_size, self.seed, self.epoch = world_size, seed, 0
+        self.start_batch = 0
         global_batch = batch_size * world_size
         self.total_size = ((self.size + global_batch - 1) // global_batch) * global_batch
 
     def set_epoch(self, epoch):
         self.epoch = epoch
+        self.start_batch = 0
+
+    def set_start_batch(self, batch):
+        """Omit a deterministic local-batch prefix before dataset fetching."""
+        batches = self.total_size // (self.world_size * self.batch_size)
+        if not isinstance(batch, int) or not 0 <= batch <= batches:
+            raise ValueError(f"Invalid sampler batch offset {batch}; expected 0..{batches}")
+        self.start_batch = batch
 
     def __iter__(self):
         generator = torch.Generator().manual_seed(self.seed + self.epoch)
@@ -31,10 +40,34 @@ class FullEpochSampler(Sampler):
         if not indices:
             raise ValueError("Empty ELF training dataset")
         indices += (indices * ((self.total_size - self.size + self.size - 1) // self.size))[:self.total_size - self.size]
-        return iter(indices[self.rank:self.total_size:self.world_size])
+        start = self.rank + self.start_batch * self.batch_size * self.world_size
+        return iter(indices[start:self.total_size:self.world_size])
 
     def __len__(self):
-        return self.total_size // self.world_size
+        return self.total_size // self.world_size - self.start_batch * self.batch_size
+
+
+def position_full_epoch_resume(dataloader, consumed_batches):
+    """Seek a pure deterministic loader while preserving worker assignment.
+
+    Only whole worker cycles are skipped. The original training loop discards
+    the remaining (at most num_workers - 1) batches. No data/model RNG is drawn
+    here; sampler shuffling and the DataLoader base seed retain their generators.
+    Call only for the retained, pretokenized numpy dataset without transforms.
+    """
+    sampler = dataloader.sampler
+    if not isinstance(sampler, FullEpochSampler):
+        raise TypeError("Fast resume requires FullEpochSampler")
+    if dataloader.batch_size != sampler.batch_size:
+        raise ValueError("Loader and sampler batch sizes differ")
+    if not isinstance(consumed_batches, int) or consumed_batches < 0:
+        raise ValueError("Consumed batches must be a nonnegative integer")
+    if consumed_batches > sampler.total_size // (sampler.world_size * sampler.batch_size):
+        raise ValueError("Consumed batches exceed the full epoch")
+    workers = max(1, dataloader.num_workers)
+    start = consumed_batches - consumed_batches % workers
+    sampler.set_start_batch(start)
+    return start
 
 
 def _process_count() -> int:

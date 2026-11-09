@@ -34,7 +34,8 @@ from utils.train_utils import (
 from generation import run_generation
 from configs.config import load_config_from_yaml, apply_config_overrides, load_sampling_configs, SamplingConfig
 from modules.model import ELF_models
-from utils.data_utils import get_dataloader, prepare_batch, load_dataset, get_pad_token_id
+from utils.data_utils import (get_dataloader, prepare_batch, load_dataset,
+                             get_pad_token_id, position_full_epoch_resume)
 from train_step import train_step
 
 try:
@@ -361,6 +362,18 @@ def run_training(config, *, force_cpu: bool = False):
         if world > 1 and hasattr(train_dataloader.sampler, "set_epoch"):
             train_dataloader.sampler.set_epoch(epoch)
 
+        loader_start_batch = 0
+        if config.fast_resume_data_skip and epoch == start_epoch and steps_to_skip_in_epoch:
+            if not config.full_epochs or experiment_identity is None:
+                raise ValueError("Fast resume requires the verified full-epoch experiment")
+            data_format = train_dataset.format
+            if data_format["type"] != "numpy" or data_format["format_kwargs"]:
+                raise ValueError("Fast resume requires the unchanged numpy dataset format")
+            loader_start_batch = position_full_epoch_resume(train_dataloader, steps_to_skip_in_epoch)
+            log_for_0(f"Resume data seek: omitted {loader_start_batch} consumed batches; "
+                      f"discarding {steps_to_skip_in_epoch - loader_start_batch} batches "
+                      "to preserve worker assignment")
+
         train_iterator = iter(train_dataloader)
         train_loader = prefetch_to_device(train_iterator, size=4)
 
@@ -370,7 +383,7 @@ def run_training(config, *, force_cpu: bool = False):
             mininterval=1.0, disable=rank != 0,
         )
 
-        for step_in_epoch, batch in enumerate(train_loader):
+        for step_in_epoch, batch in enumerate(train_loader, start=loader_start_batch):
             is_first_step = step_in_epoch == 0 and epoch == start_epoch
             if is_first_step:
                 log_for_0("Performing initial training step, this may take longer...")

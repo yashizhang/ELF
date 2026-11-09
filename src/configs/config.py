@@ -133,6 +133,8 @@ class Config:
     full_epochs: bool = False
     save_every_steps: int = 0
     training_smoke_sample: bool = False
+    # Operational opt-in for a verified deterministic, pretokenized data path.
+    fast_resume_data_skip: bool = False
 
 
 def load_config_from_yaml(path: str) -> Config:
