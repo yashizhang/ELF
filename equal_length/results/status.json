@@ -1,7 +1,7 @@
 {
-  "allocated_gpu_hours_as_of_observation": 693.6116550822222,
-  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261109T193055Z.json",
-  "observed_utc": "2026-11-09T19:32:03.872002+00:00",
+  "allocated_gpu_hours_as_of_observation": 715.189187431111,
+  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261109T202507Z.json",
+  "observed_utc": "2026-11-09T20:26:00.498812+00:00",
   "post_resume_progress_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json"
   },
@@ -11,7 +11,7 @@
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-B/owner-resume-20261109-97721f09-metadata/manifest.json",
     "T5-11B-C": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-C/owner-resume-20261109-11019e5d-metadata/manifest.json"
   },
-  "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-traversal-estimate-20261109T192446Z.json",
-  "scope": "All three 10B adaptations and encoder handoffs are complete. Three replacement jobs restored saved ELF checkpoints. A logged step 25000 at the referenced timing observation and passed a full new checkpoint audit at 20500. B/C are still awaiting first post-resume updates. Final ELF training, screening, confirmation, final audits and scientific interpretation remain pending.",
+  "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-traversal-estimate-20261109T201944Z.json",
+  "scope": "All three 10B adaptations and encoder handoffs are complete. Three replacement jobs restored saved ELF checkpoints. A logged step 28800 at the referenced timing observation and passed a full new checkpoint audit at 20500. B/C are still awaiting first post-resume updates. Final ELF training, screening, confirmation, final audits and scientific interpretation remain pending.",
   "state": "incomplete"
 }
