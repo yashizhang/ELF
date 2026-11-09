@@ -34,6 +34,8 @@ Each arm completed 38,147 optimizer updates: 10,000,007,168 nominal positions, 1
 
 Teacher counts include completed component and held-out diagnostics and reflect anchor-cache hits; they are not inferred solely from the number of training candidates. C's antithetic views add computation, not extra source-data exposure. Stage GPU-hours include adaptation startup and stage completion on eight GPUs. They are nested within allocation GPU-hours and must not be added to allocation totals again. Full-study allocation cost, including smoke attempts, downstream training, evaluation, and any retries, remains pending. See [source lengths](results/source_lengths.csv), [scorer counts](results/scorer_counts.csv), [stage times](results/stage_times.csv), and the explicitly provisional [allocation table](results/compute.csv).
 
+Scheduler interruptions and the owner pause caused unequal downstream restart overhead across arms, including different amounts of saved-epoch data traversal. Final compute comparisons must show adaptation cost and realized full-study allocation cost separately. Differences in total allocation time alone cannot be attributed to the auxiliary gradient estimator.
+
 The following final adaptation diagnostics use the same 16 fixed held-out sources, fixed diagnostic random streams, and normal student evaluation mode. A/B contribute one categorical candidate per parent; C averages its two greedy antithetic candidates per parent. Source mean teacher NLL is 10.611093 in every arm. Native CE is the global valid-target-token mean over the common 1,828 held-out targets, not a per-source CE average.
 
 | Arm | Final held-out native CE | Mean candidate teacher NLL | Mean hinge cost | Hinge-active fraction |
