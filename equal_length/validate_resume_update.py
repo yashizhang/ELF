@@ -105,10 +105,14 @@ def main():
     parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--variant', choices=['reference', 'fast'])
+    parser.add_argument('--deterministic-probe', action='store_true',
+                        help='Diagnostic only: require deterministic kernels without changing production settings')
     args = parser.parse_args()
     root, output = Path(args.root), Path(args.output)
     assert os.environ.get('GUIDANCE_ACCOUNT') == 'snow.research.er'
     assert int(os.environ['WORLD_SIZE']) == 8
+    if args.deterministic_probe:
+        torch.use_deterministic_algorithms(True)
     rank = int(os.environ['RANK'])
     output.mkdir(parents=True, exist_ok=True)
     assert not (output / f'rank-{rank}.json').exists()
@@ -161,12 +165,14 @@ def main():
     same = len(records) == 1 or records['reference'] == records['fast']
     status = 'recorded' if len(records) == 1 else ('passed' if same else 'failed')
     atomic_json(output / f'rank-{rank}.json', {'rank': rank, 'status': status,
+        'deterministic_probe': args.deterministic_probe,
         'records': records, 'checkpoint': args.checkpoint,
         'scope': 'One real eight-rank ELF update, optimizer/EMA/scheduler state, two prepared OWT batches and all saved model RNG streams. Reference inputs are the independently constructed canonical suffix; data-fetch equivalence is separately tested.'})
     passed = [None] * 8
     dist.all_gather_object(passed, same)
     if rank == 0:
         atomic_json(output / 'result.json', {'status': 'recorded' if args.variant else ('passed' if all(passed) else 'failed'),
+            'deterministic_probe': args.deterministic_probe,
             'ranks': passed, 'checkpoint': args.checkpoint, 'checkpoint_sha256': file_hash(args.checkpoint),
             'implementation': {p: file_hash(p) for p in ['src/train.py', 'src/utils/data_utils.py',
                 'src/configs/config.py', 'equal_length/validate_resume_update.py']}})
