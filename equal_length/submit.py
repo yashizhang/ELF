@@ -108,7 +108,8 @@ def main():
                          "--shared", str(shared), "--root", str(root), "--phase", args.phase]
             assert command[command.index("--account") + 1] == "snow.research.er"
             spec = subprocess.check_output(command + ["--dry-run", "--", *entry], text=True)
-            spec_path = root / f"{arm}-{args.phase}-{commit[:12]}-job.yml"
+            attempt_suffix = "" if attempt == 1 else f"-attempt{attempt}"
+            spec_path = root / f"{arm}-{args.phase}-{commit[:12]}{attempt_suffix}-job.yml"
             spec_path.write_text(spec)
             parsed = yaml.safe_load(spec)
             assert parsed["resources"]["gpu"] == 8 and parsed["resources"]["cpu"] == 64 and parsed["resources"]["mem"] == 512
@@ -127,6 +128,7 @@ def main():
             assert job["account"] == ACCOUNT and job["resources"]["gpu"] == 8
             manifest["jobs"].append({"arm": arm, "phase": args.phase, "id": job["id"], "commit": commit,
                                     "release": str(release), "created": job["created"], "spec_sha256": file_hash(spec_path),
+                                    "spec": str(spec_path),
                                     "output": str(smoke_output if arm == "smoke" else root / arm)})
             atomic_json(manifest_path, manifest)
             print({"arm": arm, "id": job["id"], "state": job["state"], "account": job["account"]}, flush=True)
