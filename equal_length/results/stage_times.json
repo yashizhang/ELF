@@ -297,9 +297,36 @@
       "--config",
       "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf.yml"
     ],
+    "ended": 1794259989.2458012,
+    "exit_code": 1,
+    "gpu_hours": 27.94930548508962,
+    "interrupted": true,
     "source_commit": "cac3fdca0708025f87bf97d08797dc7a3a609244",
     "stage": "elf",
     "started": 1794247412.058333,
+    "state": "preempted",
+    "wall_seconds": 12577.187468290329
+  },
+  {
+    "allocated_gpus": 8,
+    "arm": "T5-11B-B",
+    "attempt_file": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/stage_attempts/elf-d84ea75c483f4fd9b1b7bdc662f83e38.json",
+    "command": [
+      "/home/toolkit/ELF/.venv-gpu/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc-per-node=8",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/84738c25e6f5c84a5df94385baf217d2b55e109a/src/train.py",
+      "--config",
+      "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf.yml",
+      "--config_override",
+      "fast_resume_data_skip=true"
+    ],
+    "source_commit": "84738c25e6f5c84a5df94385baf217d2b55e109a",
+    "stage": "elf",
+    "started": 1794260089.9432778,
     "state": "running"
   },
   {
