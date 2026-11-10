@@ -1,0 +1,5 @@
+arm,adaptation_stage_gpu_hours,realized_allocation_gpu_hours,scope
+T5-11B-A,186.91899819374083,374.3495102422222,"Adaptation stage is nested within allocation, not an additional cost."
+T5-11B-B,193.11546449343362,403.07050570444443,"Adaptation stage is nested within allocation, not an additional cost."
+T5-11B-C,136.06349052429198,346.74819204888894,"Adaptation stage is nested within allocation, not an additional cost."
+smoke,,3.4844444444444447,"Adaptation stage is nested within allocation, not an additional cost."

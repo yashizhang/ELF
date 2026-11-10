@@ -1,0 +1,4 @@
+arm,updates,auxiliary_updates,positive_rank_mean_cost_updates,clipped_updates,maximum_preclip_global_norm
+T5-11B-A,38147,4768,532,592,727.1572875976562
+T5-11B-B,38147,4768,45,102,6.171188831329346
+T5-11B-C,38147,4768,138,215,13604.509765625

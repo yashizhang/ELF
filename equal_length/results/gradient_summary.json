@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "T5-11B-A",
+    "auxiliary_updates": 4768,
+    "clipped_updates": 592,
+    "maximum_preclip_global_norm": 727.1572875976562,
+    "positive_rank_mean_cost_updates": 532,
+    "updates": 38147
+  },
+  {
+    "arm": "T5-11B-B",
+    "auxiliary_updates": 4768,
+    "clipped_updates": 102,
+    "maximum_preclip_global_norm": 6.171188831329346,
+    "positive_rank_mean_cost_updates": 45,
+    "updates": 38147
+  },
+  {
+    "arm": "T5-11B-C",
+    "auxiliary_updates": 4768,
+    "clipped_updates": 215,
+    "maximum_preclip_global_norm": 13604.509765625,
+    "positive_rank_mean_cost_updates": 138,
+    "updates": 38147
+  }
+]

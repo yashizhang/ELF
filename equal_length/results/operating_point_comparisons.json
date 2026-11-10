@@ -1,0 +1,146 @@
+[
+  {
+    "direction": "left minus right",
+    "entropy": {
+      "mean": 0.006701308568318669,
+      "n": 3,
+      "sample_sd": 0.0010704987568431689,
+      "se": 0.0006180527454305633,
+      "values": [
+        0.00563919925689671,
+        0.007780004024505516,
+        0.0066847224235537794
+      ]
+    },
+    "gen_ppl": {
+      "mean": -0.5671846934724663,
+      "n": 3,
+      "sample_sd": 0.022816689238254126,
+      "se": 0.013173221673722058,
+      "values": [
+        -0.5466194202430614,
+        -0.5917292885973104,
+        -0.5632053715770269
+      ]
+    },
+    "left_arm": "T5-11B-C",
+    "left_sc_cfg": 4,
+    "relative_mean_gen_ppl_change_percent": -2.084127932419369,
+    "repeated_4gram_fraction": {
+      "mean": 0.00048081149182895255,
+      "n": 3,
+      "sample_sd": 0.001008514794454505,
+      "se": 0.0005822662880600286,
+      "values": [
+        0.000744513714933781,
+        0.0013312780192206788,
+        -0.0006333572586676023
+      ]
+    },
+    "right_arm": "T5-11B-B",
+    "right_sc_cfg": 4.5,
+    "sampler": "primary",
+    "scope": "Descriptive comparison of settings frozen before confirmation; not a new selection, sweep or training-seed significance test.",
+    "seeds": [
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "direction": "left minus right",
+    "entropy": {
+      "mean": -0.010641060193379737,
+      "n": 3,
+      "sample_sd": 0.005669974486505777,
+      "se": 0.0032735612960824207,
+      "values": [
+        -0.014728073835373223,
+        -0.013027096271514438,
+        -0.004168010473251549
+      ]
+    },
+    "gen_ppl": {
+      "mean": -0.3652846020230112,
+      "n": 3,
+      "sample_sd": 0.2435364789121536,
+      "se": 0.1406058516574255,
+      "values": [
+        -0.3907019019054374,
+        -0.5951156131909556,
+        -0.11003629097264067
+      ]
+    },
+    "left_arm": "T5-11B-C",
+    "left_sc_cfg": 3,
+    "relative_mean_gen_ppl_change_percent": -1.5627717804967634,
+    "repeated_4gram_fraction": {
+      "mean": 0.0008315609333233905,
+      "n": 3,
+      "sample_sd": 0.0024014115054448943,
+      "se": 0.0013864555791036743,
+      "values": [
+        0.0008103472290300201,
+        0.003243509015396745,
+        -0.0015591734444565936
+      ]
+    },
+    "right_arm": "T5-11B-B",
+    "right_sc_cfg": 4,
+    "sampler": "secondary",
+    "scope": "Descriptive comparison of settings frozen before confirmation; not a new selection, sweep or training-seed significance test.",
+    "seeds": [
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "direction": "left minus right",
+    "entropy": {
+      "mean": -0.0222065999507907,
+      "n": 3,
+      "sample_sd": 0.006814496402382717,
+      "se": 0.003934351332307399,
+      "values": [
+        -0.027923255443573325,
+        -0.02403092622756997,
+        -0.014665618181228801
+      ]
+    },
+    "gen_ppl": {
+      "mean": -0.9739084264940109,
+      "n": 3,
+      "sample_sd": 0.29188180751652526,
+      "se": 0.1685180401412204,
+      "values": [
+        -0.9700235706155702,
+        -1.2677132714728643,
+        -0.683988437393598
+      ]
+    },
+    "left_arm": "T5-11B-C",
+    "left_sc_cfg": 3.5,
+    "relative_mean_gen_ppl_change_percent": -4.166604880916847,
+    "repeated_4gram_fraction": {
+      "mean": 0.004431783175714632,
+      "n": 3,
+      "sample_sd": 0.0026524712636716544,
+      "se": 0.0015314049980985765,
+      "values": [
+        0.004779135436742105,
+        0.006893465390791345,
+        0.0016227486996104462
+      ]
+    },
+    "right_arm": "T5-11B-B",
+    "right_sc_cfg": 4,
+    "sampler": "secondary",
+    "scope": "Descriptive comparison of settings frozen before confirmation; not a new selection, sweep or training-seed significance test.",
+    "seeds": [
+      20,
+      21,
+      22
+    ]
+  }
+]

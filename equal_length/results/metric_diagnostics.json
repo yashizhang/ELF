@@ -1,0 +1,101 @@
+[
+  {
+    "empty_count": 0,
+    "generated_count": 15000,
+    "maximum_within_setting_duplicate_text_rate": 0.0,
+    "per_setting_mean_length_ranges": {
+      "gpt2_length_after": [
+        935.704,
+        972.888
+      ],
+      "gpt2_length_before": [
+        936.54,
+        973.248
+      ],
+      "t5_retokenized_length": [
+        1015.628,
+        1018.524
+      ]
+    },
+    "requested_count": 15000,
+    "scope": "Exact-text duplicates within each setting/seed only; length ranges are ranges of setting means, not individual minima/maxima.",
+    "scoring_failure_count": 0,
+    "settings_with_seed": 60,
+    "stage": "screening",
+    "undefined_counts": {
+      "adjacent_repetition_fraction_defined_count": 0,
+      "entropy_scored_count": 0,
+      "gpt2_length_after_defined_count": 0,
+      "gpt2_length_before_defined_count": 0,
+      "ppl_scored_count": 0,
+      "repeated_4gram_fraction_defined_count": 0,
+      "t5_retokenized_length_defined_count": 0
+    }
+  },
+  {
+    "empty_count": 0,
+    "generated_count": 1500,
+    "maximum_within_setting_duplicate_text_rate": 0.0,
+    "per_setting_mean_length_ranges": {
+      "gpt2_length_after": [
+        942.704,
+        958.744
+      ],
+      "gpt2_length_before": [
+        943.072,
+        958.992
+      ],
+      "t5_retokenized_length": [
+        1016.224,
+        1017.64
+      ]
+    },
+    "requested_count": 1500,
+    "scope": "Exact-text duplicates within each setting/seed only; length ranges are ranges of setting means, not individual minima/maxima.",
+    "scoring_failure_count": 0,
+    "settings_with_seed": 6,
+    "stage": "refinement",
+    "undefined_counts": {
+      "adjacent_repetition_fraction_defined_count": 0,
+      "entropy_scored_count": 0,
+      "gpt2_length_after_defined_count": 0,
+      "gpt2_length_before_defined_count": 0,
+      "ppl_scored_count": 0,
+      "repeated_4gram_fraction_defined_count": 0,
+      "t5_retokenized_length_defined_count": 0
+    }
+  },
+  {
+    "empty_count": 0,
+    "generated_count": 54000,
+    "maximum_within_setting_duplicate_text_rate": 0.0,
+    "per_setting_mean_length_ranges": {
+      "gpt2_length_after": [
+        938.208,
+        974.211
+      ],
+      "gpt2_length_before": [
+        938.42,
+        974.308
+      ],
+      "t5_retokenized_length": [
+        1015.326,
+        1018.096
+      ]
+    },
+    "requested_count": 54000,
+    "scope": "Exact-text duplicates within each setting/seed only; length ranges are ranges of setting means, not individual minima/maxima.",
+    "scoring_failure_count": 0,
+    "settings_with_seed": 54,
+    "stage": "confirmation",
+    "undefined_counts": {
+      "adjacent_repetition_fraction_defined_count": 0,
+      "entropy_scored_count": 0,
+      "gpt2_length_after_defined_count": 0,
+      "gpt2_length_before_defined_count": 0,
+      "ppl_scored_count": 0,
+      "repeated_4gram_fraction_defined_count": 0,
+      "t5_retokenized_length_defined_count": 0
+    }
+  }
+]

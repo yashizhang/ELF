@@ -1,0 +1,8342 @@
+[
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.002072275355509902,
+      "n": 3,
+      "sample_sd": 8.426895626604974e-05,
+      "se": 4.8652704584532626e-05,
+      "values": [
+        0.0019909437693274683,
+        0.002159202761272495,
+        0.0020666795359297434
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.387447551409403,
+      "n": 3,
+      "sample_sd": 0.010278369518232943,
+      "se": 0.005934219408182235,
+      "values": [
+        5.37597730588913,
+        5.390542602062225,
+        5.395822746276855
+      ]
+    },
+    "gen_ppl": {
+      "mean": 47.541758346355465,
+      "n": 3,
+      "sample_sd": 0.7091949209408795,
+      "se": 0.4094538785131322,
+      "values": [
+        46.99658274814499,
+        47.28515325886337,
+        48.34353903205805
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 972.734,
+      "n": 3,
+      "sample_sd": 0.4371647286778597,
+      "se": 0.25239717378237203,
+      "values": [
+        972.878,
+        972.243,
+        973.081
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 972.8933333333333,
+      "n": 3,
+      "sample_sd": 0.3948421625578142,
+      "se": 0.227962228840168,
+      "values": [
+        972.997,
+        972.457,
+        973.226
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.017067721983790807,
+      "n": 3,
+      "sample_sd": 0.0004906514290505443,
+      "se": 0.00028327773464060634,
+      "values": [
+        0.01742434795664958,
+        0.01727065991400457,
+        0.01650815808071827
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.5126666666666,
+      "n": 3,
+      "sample_sd": 0.12666622806945074,
+      "se": 0.07313078087313192,
+      "values": [
+        1017.42,
+        1017.657,
+        1017.461
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005581764417860721,
+      "n": 3,
+      "sample_sd": 5.568672080209199e-05,
+      "se": 3.215074324537535e-05,
+      "values": [
+        0.0005048939105864356,
+        0.0005536449664828197,
+        0.0006159904482889609
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.26157018327713,
+      "n": 3,
+      "sample_sd": 0.015481210507975128,
+      "se": 0.008938081054160704,
+      "values": [
+        5.243859167575836,
+        5.272525172233582,
+        5.268326210021972
+      ]
+    },
+    "gen_ppl": {
+      "mean": 31.783990373066807,
+      "n": 3,
+      "sample_sd": 0.3490529754501325,
+      "se": 0.20152582933757382,
+      "values": [
+        31.43542331864473,
+        32.133527248603144,
+        31.78302055195255
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 956.3003333333334,
+      "n": 3,
+      "sample_sd": 0.41881778058405905,
+      "se": 0.24180455836160814,
+      "values": [
+        956.157,
+        955.972,
+        956.772
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 956.3996666666667,
+      "n": 3,
+      "sample_sd": 0.36437663664585923,
+      "se": 0.2103729492538973,
+      "values": [
+        956.266,
+        956.121,
+        956.812
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03758209746065362,
+      "n": 3,
+      "sample_sd": 0.0009477510060169711,
+      "se": 0.0005471842984486369,
+      "values": [
+        0.03836643226241586,
+        0.0365289866745536,
+        0.03785087344499141
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.3376666666667,
+      "n": 3,
+      "sample_sd": 0.2732404313664578,
+      "se": 0.15775543660291388,
+      "values": [
+        1017.038,
+        1017.573,
+        1017.402
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005490762176124304,
+      "n": 3,
+      "sample_sd": 4.0454073087539157e-05,
+      "se": 2.335616998690753e-05,
+      "values": [
+        0.0005535999908462468,
+        0.0005065504062468254,
+        0.0005870782557442189
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.240227352937063,
+      "n": 3,
+      "sample_sd": 0.016979050116650324,
+      "se": 0.009802859155432211,
+      "values": [
+        5.220938675880432,
+        5.252912800788879,
+        5.246830582141876
+      ]
+    },
+    "gen_ppl": {
+      "mean": 30.44122293571608,
+      "n": 3,
+      "sample_sd": 0.35255527548248117,
+      "se": 0.2035478832040332,
+      "values": [
+        30.034346182652733,
+        30.65622431933933,
+        30.633098305156174
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 951.5763333333333,
+      "n": 3,
+      "sample_sd": 0.6720121526678665,
+      "se": 0.38798639724149264,
+      "values": [
+        951.784,
+        950.825,
+        952.12
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 951.6663333333333,
+      "n": 3,
+      "sample_sd": 0.6208802890520327,
+      "se": 0.3584654020187238,
+      "values": [
+        951.875,
+        950.968,
+        952.156
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04079881824317764,
+      "n": 3,
+      "sample_sd": 0.001221454259109059,
+      "se": 0.0007052069452994301,
+      "values": [
+        0.04205899514825729,
+        0.03962017155943208,
+        0.04071728802184354
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.2313333333334,
+      "n": 3,
+      "sample_sd": 0.26616223122998334,
+      "se": 0.1536688358487423,
+      "values": [
+        1016.931,
+        1017.325,
+        1017.438
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0017941522215586233,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0017941522215586233
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.370660394668579,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.370660394668579
+      ]
+    },
+    "gen_ppl": {
+      "mean": 46.43255579021961,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        46.43255579021961
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 972.888,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        972.888
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 973.248,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        973.248
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.018255522152084515,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.018255522152084515
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.388,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.388
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0013796564026579286,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0013796564026579286
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.362911403656006,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.362911403656006
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.09155190406004,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        45.09155190406004
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 971.168,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        971.168
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 971.464,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        971.464
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.01984381600495684,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.01984381600495684
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.216,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.216
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0012063716372168107,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0012063716372168107
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.348279861450195,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.348279861450195
+      ]
+    },
+    "gen_ppl": {
+      "mean": 43.011186537082494,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        43.011186537082494
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 969.204,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.204
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 969.44,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.44
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.02215878269897034,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.02215878269897034
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.468,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.468
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0010377236294023817,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0010377236294023817
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.330678077697754,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.330678077697754
+      ]
+    },
+    "gen_ppl": {
+      "mean": 40.781798742710144,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        40.781798742710144
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 967.068,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        967.068
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 967.272,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        967.272
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.02464219512859534,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.02464219512859534
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.232,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.232
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.000974607246353011,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.000974607246353011
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.308223026275635,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.308223026275635
+      ]
+    },
+    "gen_ppl": {
+      "mean": 38.67094481443208,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        38.67094481443208
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 965.896,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        965.896
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 966.116,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        966.116
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.027136722106165075,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.027136722106165075
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.388,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.388
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006474296127108899,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006474296127108899
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.279070476531983,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.279070476531983
+      ]
+    },
+    "gen_ppl": {
+      "mean": 35.527516161756246,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        35.527516161756246
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 962.744,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.744
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 962.916,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.916
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03218544907461302,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03218544907461302
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.152,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.152
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006286464492424159,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006286464492424159
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.25363272857666,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.25363272857666
+      ]
+    },
+    "gen_ppl": {
+      "mean": 33.00568589765948,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        33.00568589765948
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 960.388,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.388
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 960.536,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.536
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.037812084874854796,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.037812084874854796
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.472,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.472
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005010641615256055,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005010641615256055
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.237140445709229,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.237140445709229
+      ]
+    },
+    "gen_ppl": {
+      "mean": 31.44051454780425,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        31.44051454780425
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.512,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.512
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.648,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.648
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04058105807294216,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04058105807294216
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.308,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.308
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005390062979204212,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005390062979204212
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.218324586868286,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.218324586868286
+      ]
+    },
+    "gen_ppl": {
+      "mean": 30.055668805724327,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        30.055668805724327
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 953.292,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.292
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 953.34,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.34
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04402513370437461,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04402513370437461
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.076,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.076
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007154754325404151,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007154754325404151
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.22143660736084,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.22143660736084
+      ]
+    },
+    "gen_ppl": {
+      "mean": 31.518958698429845,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        31.518958698429845
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 948.736,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        948.736
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 948.844,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        948.844
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04315480925559182,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04315480925559182
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.504,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.504
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.001149108921965557,
+      "n": 3,
+      "sample_sd": 4.986810567558212e-05,
+      "se": 2.8791364235774042e-05,
+      "values": [
+        0.0011025854544654753,
+        0.0012017560805465861,
+        0.00114298523088461
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.376177388032278,
+      "n": 3,
+      "sample_sd": 0.010680251902090288,
+      "se": 0.006166246310684841,
+      "values": [
+        5.3638962798118595,
+        5.381343998432159,
+        5.383291885852814
+      ]
+    },
+    "gen_ppl": {
+      "mean": 46.35549051053594,
+      "n": 3,
+      "sample_sd": 0.534296608009074,
+      "se": 0.30847629046114283,
+      "values": [
+        45.75144890114585,
+        46.54877693279342,
+        46.76624569766854
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 961.9106666666667,
+      "n": 3,
+      "sample_sd": 0.5615873336652789,
+      "se": 0.32423259826513295,
+      "values": [
+        962.386,
+        961.291,
+        962.055
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 962.2406666666667,
+      "n": 3,
+      "sample_sd": 0.47578391453827384,
+      "se": 0.27469397113476635,
+      "values": [
+        962.695,
+        961.746,
+        962.281
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.022797375674836477,
+      "n": 3,
+      "sample_sd": 0.0017765994317497568,
+      "se": 0.0010257201601628584,
+      "values": [
+        0.02484596686457073,
+        0.021866681062341048,
+        0.021679479097597647
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1015.6193333333333,
+      "n": 3,
+      "sample_sd": 0.2599198594438936,
+      "se": 0.1500648008176617,
+      "values": [
+        1015.821,
+        1015.326,
+        1015.711
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00042092916942420124,
+      "n": 3,
+      "sample_sd": 8.569290943963354e-06,
+      "se": 4.947482433261465e-06,
+      "values": [
+        0.0004176252666466682,
+        0.0004145036263307815,
+        0.000430658615295154
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.201538773298264,
+      "n": 3,
+      "sample_sd": 0.008017011576437952,
+      "se": 0.004628623791752798,
+      "values": [
+        5.194236303806305,
+        5.200262744188309,
+        5.210117271900177
+      ]
+    },
+    "gen_ppl": {
+      "mean": 25.51728500376971,
+      "n": 3,
+      "sample_sd": 0.36807767610555303,
+      "se": 0.21250974538223294,
+      "values": [
+        25.308486833851788,
+        25.30108516666801,
+        25.942283010789335
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 944.296,
+      "n": 3,
+      "sample_sd": 0.9857033022162484,
+      "se": 0.5690960668756541,
+      "values": [
+        945.115,
+        943.202,
+        944.571
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 944.495,
+      "n": 3,
+      "sample_sd": 1.0088661952905282,
+      "se": 0.5824691694273001,
+      "values": [
+        945.396,
+        943.405,
+        944.684
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06592702131343176,
+      "n": 3,
+      "sample_sd": 0.002311866797061712,
+      "se": 0.0013347569176141373,
+      "values": [
+        0.0670248683636449,
+        0.06748541289957698,
+        0.06327078267707341
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.6313333333334,
+      "n": 3,
+      "sample_sd": 0.11698860343358213,
+      "se": 0.06754340168449702,
+      "values": [
+        1016.619,
+        1016.521,
+        1016.754
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004210200042867507,
+      "n": 3,
+      "sample_sd": 3.0626478216596654e-05,
+      "se": 1.768220544268229e-05,
+      "values": [
+        0.00041362870287650226,
+        0.00039476556875579175,
+        0.00045466574122795796
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.1943369094530745,
+      "n": 3,
+      "sample_sd": 0.006407308333955416,
+      "se": 0.0036992611913900923,
+      "values": [
+        5.189379598140716,
+        5.192059264183045,
+        5.2015718660354615
+      ]
+    },
+    "gen_ppl": {
+      "mean": 25.270572987852223,
+      "n": 3,
+      "sample_sd": 0.37167435394088266,
+      "se": 0.21458628829864887,
+      "values": [
+        25.14364458064646,
+        24.97898971581202,
+        25.689084667098193
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 939.5316666666666,
+      "n": 3,
+      "sample_sd": 1.1838033338918308,
+      "se": 0.683469173490025,
+      "values": [
+        940.489,
+        938.208,
+        939.898
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 939.7113333333333,
+      "n": 3,
+      "sample_sd": 1.1703338555016545,
+      "se": 0.6756925665156128,
+      "values": [
+        940.702,
+        938.42,
+        940.012
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06692522761543249,
+      "n": 3,
+      "sample_sd": 0.0025365714351761074,
+      "se": 0.0014644902009176412,
+      "values": [
+        0.06867881998069289,
+        0.0680801499192385,
+        0.06401671294636606
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.3693333333333,
+      "n": 3,
+      "sample_sd": 0.09586622623915196,
+      "se": 0.055348391525367954,
+      "values": [
+        1016.46,
+        1016.269,
+        1016.379
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0013649816451176467,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0013649816451176467
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.377352836608886,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.377352836608886
+      ]
+    },
+    "gen_ppl": {
+      "mean": 46.55070912074052,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        46.55070912074052
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 962.612,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.612
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 963.336,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        963.336
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.022550378213114824,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.022550378213114824
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1015.64,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1015.64
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0012170389599641973,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0012170389599641973
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.3568795299530025,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.3568795299530025
+      ]
+    },
+    "gen_ppl": {
+      "mean": 43.22001051077226,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        43.22001051077226
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 959.96,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.96
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 960.736,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.736
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.026645802709651053,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.026645802709651053
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.248,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.248
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007520685357428852,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007520685357428852
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.32920260810852,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.32920260810852
+      ]
+    },
+    "gen_ppl": {
+      "mean": 39.24762351335322,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        39.24762351335322
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.464,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.464
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 959.104,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.104
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03162613939773297,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03162613939773297
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.304,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.304
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005657902794703045,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005657902794703045
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.309155540466309,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.309155540466309
+      ]
+    },
+    "gen_ppl": {
+      "mean": 36.064620432083316,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        36.064620432083316
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 957.04,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.04
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 957.66,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.66
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03677619466732652,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03677619466732652
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.156,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.156
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005443210761430056,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005443210761430056
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.286580743789673,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.286580743789673
+      ]
+    },
+    "gen_ppl": {
+      "mean": 33.35605800490811,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        33.35605800490811
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 955.572,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        955.572
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 956.16,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        956.16
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.042305988583620786,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.042305988583620786
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1015.864,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1015.864
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00044516166357400354,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00044516166357400354
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.252359008789062,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.252359008789062
+      ]
+    },
+    "gen_ppl": {
+      "mean": 29.73926970221515,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        29.73926970221515
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 952.2,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.2
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 952.772,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.772
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.0515876422686766,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0515876422686766
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.004,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.004
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00045574919357191195,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00045574919357191195
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.2213787174224855,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.2213787174224855
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.05721548098969,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        27.05721548098969
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 949.328,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        949.328
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 950.056,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        950.056
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06030398757006775,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06030398757006775
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.228,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.228
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00045535946718214064,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00045535946718214064
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.197508676528931,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.197508676528931
+      ]
+    },
+    "gen_ppl": {
+      "mean": 25.303341390498986,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        25.303341390498986
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 946.932,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        946.932
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 947.76,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        947.76
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06753156514848457,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06753156514848457
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.336,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.336
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0003483685699720966,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0003483685699720966
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.19263254737854,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.19263254737854
+      ]
+    },
+    "gen_ppl": {
+      "mean": 25.228072243345856,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        25.228072243345856
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 941.396,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        941.396
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 942.144,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        942.144
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06724153204982602,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06724153204982602
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.808,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.808
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00039167564154306197,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00039167564154306197
+      ]
+    },
+    "arm": "T5-11B-A",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.224167049407959,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.224167049407959
+      ]
+    },
+    "gen_ppl": {
+      "mean": 28.839964667234337,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        28.839964667234337
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 935.704,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        935.704
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 936.54,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        936.54
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06086680678845409,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06086680678845409
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.416,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.416
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.002006838016769758,
+      "n": 3,
+      "sample_sd": 2.9338370186589955e-05,
+      "se": 1.6938515924812603e-05,
+      "values": [
+        0.002027001162840465,
+        0.001973180489446107,
+        0.0020203323980227017
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.342371296564738,
+      "n": 3,
+      "sample_sd": 0.008764610485880599,
+      "se": 0.0050602502233653805,
+      "values": [
+        5.332452476978302,
+        5.345589683532715,
+        5.349071729183197
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.394016184852696,
+      "n": 3,
+      "sample_sd": 0.6726518582892962,
+      "se": 0.3883557314542272,
+      "values": [
+        44.74045019579528,
+        45.357344717418705,
+        46.084253641344105
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 973.5636666666667,
+      "n": 3,
+      "sample_sd": 0.7220147736254244,
+      "se": 0.4168554239115255,
+      "values": [
+        974.211,
+        972.785,
+        973.695
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 973.6606666666667,
+      "n": 3,
+      "sample_sd": 0.7393269461701688,
+      "se": 0.42685061139049096,
+      "values": [
+        974.308,
+        972.855,
+        973.819
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.013680791396696111,
+      "n": 3,
+      "sample_sd": 0.0005623489980773479,
+      "se": 0.0003246723454184732,
+      "values": [
+        0.014325048805729143,
+        0.013428917149818451,
+        0.013288408234540737
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1018.065,
+      "n": 3,
+      "sample_sd": 0.02707397274134722,
+      "se": 0.01563116545024941,
+      "values": [
+        1018.046,
+        1018.096,
+        1018.053
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005796132461669014,
+      "n": 3,
+      "sample_sd": 4.7154059524436964e-05,
+      "se": 2.722440895981732e-05,
+      "values": [
+        0.0006100018088205127,
+        0.0005252921610539468,
+        0.0006035457686262446
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.207643915176392,
+      "n": 3,
+      "sample_sd": 0.014887549717830777,
+      "se": 0.008595330837163536,
+      "values": [
+        5.19392882347107,
+        5.22347705745697,
+        5.205525864601135
+      ]
+    },
+    "gen_ppl": {
+      "mean": 28.42245860963246,
+      "n": 3,
+      "sample_sd": 0.6254613288234264,
+      "se": 0.3611102665639063,
+      "values": [
+        27.914322544153066,
+        29.1209928143953,
+        28.232060470349012
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 964.867,
+      "n": 3,
+      "sample_sd": 1.1789482601030215,
+      "se": 0.6806660953311204,
+      "values": [
+        965.914,
+        963.59,
+        965.097
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 965.1396666666667,
+      "n": 3,
+      "sample_sd": 1.2465092592248694,
+      "se": 0.7196724563608394,
+      "values": [
+        966.267,
+        963.801,
+        965.351
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04041087277472951,
+      "n": 3,
+      "sample_sd": 0.0021551195208306447,
+      "se": 0.00124425883548739,
+      "values": [
+        0.04136203574778735,
+        0.03794380769598143,
+        0.04192677488041975
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.7040000000001,
+      "n": 3,
+      "sample_sd": 0.06646051459325776,
+      "se": 0.038370995990898424,
+      "values": [
+        1017.688,
+        1017.647,
+        1017.777
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005708889022933455,
+      "n": 3,
+      "sample_sd": 5.5056371141005816e-05,
+      "se": 3.1786810698863655e-05,
+      "values": [
+        0.0005502721373599756,
+        0.0005291164268948051,
+        0.0006332781426252558
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.18455054807663,
+      "n": 3,
+      "sample_sd": 0.014294570382785077,
+      "se": 0.008252974058451016,
+      "values": [
+        5.168840513706208,
+        5.1967908654212955,
+        5.188020265102386
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.214485476140972,
+      "n": 3,
+      "sample_sd": 0.4303221873308411,
+      "se": 0.2484466306937297,
+      "values": [
+        26.73705248533806,
+        27.333952278130077,
+        27.57245166495478
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 958.6463333333334,
+      "n": 3,
+      "sample_sd": 0.6947721449031264,
+      "se": 0.40112688488527376,
+      "values": [
+        959.188,
+        957.863,
+        958.888
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.8716666666667,
+      "n": 3,
+      "sample_sd": 0.6716891642220914,
+      "se": 0.3877999197753792,
+      "values": [
+        959.404,
+        958.117,
+        959.094
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04604003294635515,
+      "n": 3,
+      "sample_sd": 0.002145367049106521,
+      "se": 0.001238628243312203,
+      "values": [
+        0.048115039082263764,
+        0.04383062462312283,
+        0.04617443513367885
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 4.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.5583333333333,
+      "n": 3,
+      "sample_sd": 0.04366157731153655,
+      "se": 0.025208023414059283,
+      "values": [
+        1017.526,
+        1017.608,
+        1017.541
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005382825948678208,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005382825948678208
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.148763816833496,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.148763816833496
+      ]
+    },
+    "gen_ppl": {
+      "mean": 26.648044846415388,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        26.648044846415388
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.744,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.744
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.992,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.992
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04928332270302725,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04928332270302725
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 4.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1017.64,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.64
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005198325776047982,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005198325776047982
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.149361499786377,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.149361499786377
+      ]
+    },
+    "gen_ppl": {
+      "mean": 26.891862917194914,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        26.891862917194914
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.532,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.532
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.88,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.88
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04919936809103905,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04919936809103905
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 4.6709,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1017.52,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.52
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0019529776760891953,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0019529776760891953
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.333387140274048,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.333387140274048
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.67323122381267,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        45.67323122381267
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 972.68,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        972.68
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 972.796,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        972.796
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.013127309259187437,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.013127309259187437
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1018.524,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1018.524
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0014562543295288562,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0014562543295288562
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.3201297130584715,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.3201297130584715
+      ]
+    },
+    "gen_ppl": {
+      "mean": 43.05110324284828,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        43.05110324284828
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 972.352,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        972.352
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 972.56,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        972.56
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.015665368016626748,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.015665368016626748
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1018.028,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1018.028
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.001072577330249214,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.001072577330249214
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.301193408966064,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.301193408966064
+      ]
+    },
+    "gen_ppl": {
+      "mean": 40.36055347542539,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        40.36055347542539
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 970.648,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        970.648
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 970.82,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        970.82
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.01795631489201157,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.01795631489201157
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.916,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.916
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0008259319504597821,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0008259319504597821
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.280145503997803,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.280145503997803
+      ]
+    },
+    "gen_ppl": {
+      "mean": 37.860112935591516,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        37.860112935591516
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 969.936,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.936
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 970.152,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        970.152
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.021072689653595753,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.021072689653595753
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1018.028,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1018.028
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007652956850712818,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007652956850712818
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.260305168151856,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.260305168151856
+      ]
+    },
+    "gen_ppl": {
+      "mean": 35.76177533074873,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        35.76177533074873
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 968.996,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        968.996
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 969.284,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.284
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.024091956091486694,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.024091956091486694
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.976,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.976
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0008119862144468659,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0008119862144468659
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.2272802925109865,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.2272802925109865
+      ]
+    },
+    "gen_ppl": {
+      "mean": 32.37514718070566,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        32.37514718070566
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 967.868,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        967.868
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 968.144,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        968.144
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03069358146418082,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03069358146418082
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.564,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.564
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007620213459125842,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007620213459125842
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.203160928726196,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.203160928726196
+      ]
+    },
+    "gen_ppl": {
+      "mean": 30.19396607028126,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        30.19396607028126
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 965.948,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        965.948
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 966.244,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        966.244
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03631994733626063,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03631994733626063
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.592,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.592
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006252391549931982,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006252391549931982
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.18476788520813,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.18476788520813
+      ]
+    },
+    "gen_ppl": {
+      "mean": 28.327080085083633,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        28.327080085083633
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 964.468,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        964.468
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 964.84,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        964.84
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.041483034037956855,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.041483034037956855
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.736,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.736
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004915600371998,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004915600371998
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.160661106109619,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.160661106109619
+      ]
+    },
+    "gen_ppl": {
+      "mean": 26.867200317489157,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        26.867200317489157
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 960.484,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.484
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 960.796,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.796
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04801955158153246,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04801955158153246
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.584,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.584
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00046071686129165476,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00046071686129165476
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.144769777297974,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.144769777297974
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.176461714430868,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        27.176461714430868
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 957.644,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.644
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 957.84,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.84
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04865115118423125,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04865115118423125
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.764,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.764
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0011194315199197723,
+      "n": 3,
+      "sample_sd": 4.651752301086482e-05,
+      "se": 2.685690443235742e-05,
+      "values": [
+        0.0011531949383932177,
+        0.0010663710375307357,
+        0.0011387285838353636
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.35437593126297,
+      "n": 3,
+      "sample_sd": 0.009705053985008009,
+      "se": 0.0056032155307442245,
+      "values": [
+        5.343331012248993,
+        5.361540156841278,
+        5.3582566246986385
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.041350514896465,
+      "n": 3,
+      "sample_sd": 0.42554970676963094,
+      "se": 0.24569123775701274,
+      "values": [
+        44.55215859426404,
+        45.32608375866201,
+        45.245809191763335
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 962.689,
+      "n": 3,
+      "sample_sd": 0.34916614956205294,
+      "se": 0.20159117044155642,
+      "values": [
+        962.498,
+        962.477,
+        963.092
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 962.8593333333333,
+      "n": 3,
+      "sample_sd": 0.3290992758018746,
+      "se": 0.1900055554743232,
+      "values": [
+        962.634,
+        962.707,
+        963.237
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.019645650807480142,
+      "n": 3,
+      "sample_sd": 0.0005569003650489352,
+      "se": 0.00032152657567280363,
+      "values": [
+        0.020288176529250905,
+        0.01934693876118884,
+        0.01930183713200068
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.1943333333334,
+      "n": 3,
+      "sample_sd": 0.12617580327992442,
+      "se": 0.07284763398888164,
+      "values": [
+        1016.34,
+        1016.124,
+        1016.119
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.000444349748468025,
+      "n": 3,
+      "sample_sd": 2.5939222984409004e-05,
+      "se": 1.4976017372618267e-05,
+      "values": [
+        0.0004173173067753837,
+        0.0004690364040030833,
+        0.00044669553462560794
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.174051961421966,
+      "n": 3,
+      "sample_sd": 0.007138419791755288,
+      "se": 0.004121368588358468,
+      "values": [
+        5.166531532764435,
+        5.174889950275421,
+        5.180734401226044
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.099620186489673,
+      "n": 3,
+      "sample_sd": 0.2712904911897207,
+      "se": 0.15662963811697106,
+      "values": [
+        23.885983831280495,
+        24.00802424814063,
+        24.4048524800479
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 948.6166666666667,
+      "n": 3,
+      "sample_sd": 1.505881912147628,
+      "se": 0.8694213273462214,
+      "values": [
+        949.636,
+        946.887,
+        949.327
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 948.9963333333333,
+      "n": 3,
+      "sample_sd": 1.4685000283736134,
+      "se": 0.8478388866864788,
+      "values": [
+        950.045,
+        947.318,
+        949.626
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07101455696834168,
+      "n": 3,
+      "sample_sd": 0.002591624840289605,
+      "se": 0.0014962752991797244,
+      "values": [
+        0.07359179965627867,
+        0.07104308573290773,
+        0.06840878551583862
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.5966666666667,
+      "n": 3,
+      "sample_sd": 0.06278003929065076,
+      "se": 0.036246072584192504,
+      "values": [
+        1016.646,
+        1016.526,
+        1016.618
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00045569129418841477,
+      "n": 3,
+      "sample_sd": 1.97420780268473e-05,
+      "se": 1.1398094063162885e-05,
+      "values": [
+        0.000443503578035981,
+        0.000478468806722181,
+        0.00044510149780708233
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.158224459250768,
+      "n": 3,
+      "sample_sd": 0.0072874270706103795,
+      "se": 0.004207397980916669,
+      "values": [
+        5.149978231906891,
+        5.160896230697632,
+        5.163798915147781
+      ]
+    },
+    "gen_ppl": {
+      "mean": 23.374148841291273,
+      "n": 3,
+      "sample_sd": 0.3074492429465475,
+      "se": 0.17750590317733586,
+      "values": [
+        23.053980747530897,
+        23.40140092367575,
+        23.667064852667174
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 944.207,
+      "n": 3,
+      "sample_sd": 1.6994740362830043,
+      "se": 0.9811917923287724,
+      "values": [
+        945.511,
+        942.285,
+        944.825
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 944.5266666666666,
+      "n": 3,
+      "sample_sd": 1.8255767125303781,
+      "se": 1.053997206405726,
+      "values": [
+        946.024,
+        942.493,
+        945.063
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07702563745438833,
+      "n": 3,
+      "sample_sd": 0.0021236040827410665,
+      "se": 0.001226063388822743,
+      "values": [
+        0.07938982651416067,
+        0.07640714905246217,
+        0.07527993679654213
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.5886666666667,
+      "n": 3,
+      "sample_sd": 0.12629462907556063,
+      "se": 0.07291623809397887,
+      "values": [
+        1016.545,
+        1016.731,
+        1016.49
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0002773587955794496,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0002773587955794496
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.147894681930542,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.147894681930542
+      ]
+    },
+    "gen_ppl": {
+      "mean": 23.567459218693624,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        23.567459218693624
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 945.84,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        945.84
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 946.776,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        946.776
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07589943248070184,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07589943248070184
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 4.1088,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1016.356,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.356
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.000416383504201861,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.000416383504201861
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.149572034835815,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.149572034835815
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.005112871860742,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        24.005112871860742
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 946.232,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        946.232
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 947.26,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        947.26
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07547203466197609,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07547203466197609
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 4.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1016.484,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.484
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0009692605789720666,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0009692605789720666
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.353147830963135,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.353147830963135
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.87221810793064,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        45.87221810793064
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 962.5,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.5
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 962.768,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.768
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.018758839484144467,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.018758839484144467
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.348,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.348
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00080590819574716,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00080590819574716
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.327782581329346,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.327782581329346
+      ]
+    },
+    "gen_ppl": {
+      "mean": 41.560560886200705,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        41.560560886200705
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 960.16,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.16
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 960.412,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        960.412
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.021842917735104665,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.021842917735104665
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.176,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.176
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006460281574720377,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006460281574720377
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.298192932128906,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.298192932128906
+      ]
+    },
+    "gen_ppl": {
+      "mean": 37.375447800121016,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        37.375447800121016
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 959.584,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.584
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 959.836,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.836
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.028065895321369688,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.028065895321369688
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.452,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.452
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005691170027923298,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005691170027923298
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.271988735198975,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.271988735198975
+      ]
+    },
+    "gen_ppl": {
+      "mean": 34.32308342148933,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        34.32308342148933
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.084,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.084
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.452,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.452
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03402713868931025,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03402713868931025
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.292,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.292
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004750260917364899,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004750260917364899
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.243294172286987,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.243294172286987
+      ]
+    },
+    "gen_ppl": {
+      "mean": 31.68411603825427,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        31.68411603825427
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 957.048,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.048
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 957.596,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.596
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03996443384107389,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03996443384107389
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.344,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.344
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005049669510841177,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005049669510841177
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.208110012054443,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.208110012054443
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.89637978527967,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        27.89637978527967
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 955.408,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        955.408
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 956.292,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        956.292
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.05325434446085202,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.05325434446085202
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.568,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.568
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0003404662468145161,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0003404662468145161
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.183236658096313,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.183236658096313
+      ]
+    },
+    "gen_ppl": {
+      "mean": 25.586515700241268,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        25.586515700241268
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 952.184,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.184
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 953.236,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.236
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06287930481434205,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06287930481434205
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.008,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.008
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004203188091778329,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004203188091778329
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.16010703086853,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.16010703086853
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.03207387999309,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        24.03207387999309
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 951.456,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        951.456
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 952.508,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.508
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07284990892441937,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07284990892441937
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.244,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.244
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004019214930104686,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004019214930104686
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.149309392929077,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.149309392929077
+      ]
+    },
+    "gen_ppl": {
+      "mean": 23.328050887696556,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        23.328050887696556
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 947.788,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        947.788
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 948.856,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        948.856
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07686379197870526,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07686379197870526
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.74,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.74
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00047202067880549816,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00047202067880549816
+      ]
+    },
+    "arm": "T5-11B-B",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.155658500671387,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.155658500671387
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.918866549934705,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        24.918866549934705
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 945.084,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        945.084
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 946,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        946
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07150028932377242,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07150028932377242
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.668,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.668
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0021458353407431854,
+      "n": 3,
+      "sample_sd": 7.15838924943433e-05,
+      "se": 4.132897960125034e-05,
+      "values": [
+        0.002116456926312553,
+        0.0022274344518502143,
+        0.002093614644066789
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.344384267648061,
+      "n": 3,
+      "sample_sd": 0.008262473039017774,
+      "se": 0.0047703410332489374,
+      "values": [
+        5.336394513130188,
+        5.34386346912384,
+        5.352894820690155
+      ]
+    },
+    "gen_ppl": {
+      "mean": 44.82149030369055,
+      "n": 3,
+      "sample_sd": 0.769901033350808,
+      "se": 0.44450256885446005,
+      "values": [
+        44.411044802455734,
+        44.34377933201734,
+        45.709646776598575
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 969.364,
+      "n": 3,
+      "sample_sd": 0.4327366404639209,
+      "se": 0.24984061586005904,
+      "values": [
+        969.835,
+        968.984,
+        969.273
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 969.5120000000001,
+      "n": 3,
+      "sample_sd": 0.5830120067374217,
+      "se": 0.33660213903063435,
+      "values": [
+        970.163,
+        969.038,
+        969.335
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.01645265475776558,
+      "n": 3,
+      "sample_sd": 0.001072836770842181,
+      "se": 0.0006194025984422621,
+      "values": [
+        0.01713756530223289,
+        0.01700415244650314,
+        0.015216246524560714
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.622,
+      "n": 3,
+      "sample_sd": 0.12102479084880984,
+      "se": 0.06987369557517852,
+      "values": [
+        1017.495,
+        1017.736,
+        1017.635
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005601161038209353,
+      "n": 3,
+      "sample_sd": 4.6547276665861275e-05,
+      "se": 2.6874082713078994e-05,
+      "values": [
+        0.0005066876635166941,
+        0.0005918998693175948,
+        0.0005817607786285169
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.214395712057749,
+      "n": 3,
+      "sample_sd": 0.011709937328680836,
+      "se": 0.006760735468907529,
+      "values": [
+        5.201505539894104,
+        5.224377071380615,
+        5.2173045248985295
+      ]
+    },
+    "gen_ppl": {
+      "mean": 28.113390883475784,
+      "n": 3,
+      "sample_sd": 0.2854425576437935,
+      "se": 0.16480033749381945,
+      "values": [
+        27.783790256021813,
+        28.278037897846684,
+        28.27834449655885
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 954.5406666666667,
+      "n": 3,
+      "sample_sd": 0.561150009652821,
+      "se": 0.3239801091288173,
+      "values": [
+        955.128,
+        954.484,
+        954.01
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 954.7273333333333,
+      "n": 3,
+      "sample_sd": 0.577478426725508,
+      "se": 0.3334073251211736,
+      "values": [
+        955.37,
+        954.56,
+        954.252
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.041040961269372594,
+      "n": 3,
+      "sample_sd": 0.0018390993023281006,
+      "se": 0.0010618044772655818,
+      "values": [
+        0.04305217318495074,
+        0.039444968813769535,
+        0.0406257418093975
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.043,
+      "n": 3,
+      "sample_sd": 0.12304877081874172,
+      "se": 0.0710422409556531,
+      "values": [
+        1016.948,
+        1017.182,
+        1016.999
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005400012741889255,
+      "n": 3,
+      "sample_sd": 1.0365795753833512e-05,
+      "se": 5.984694968840458e-06,
+      "values": [
+        0.0005347447731332738,
+        0.0005333168119487582,
+        0.0005519422374847445
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.191251856644948,
+      "n": 3,
+      "sample_sd": 0.015339899259039384,
+      "se": 0.00885649496654813,
+      "values": [
+        5.174479712963104,
+        5.204570869445801,
+        5.19470498752594
+      ]
+    },
+    "gen_ppl": {
+      "mean": 26.647300782668506,
+      "n": 3,
+      "sample_sd": 0.41757807020926285,
+      "se": 0.24108881124300238,
+      "values": [
+        26.190433065095,
+        26.742222989532767,
+        27.009246293377753
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 952.4863333333333,
+      "n": 3,
+      "sample_sd": 0.6964699084190931,
+      "se": 0.4021070891082374,
+      "values": [
+        953.281,
+        952.196,
+        951.982
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 952.648,
+      "n": 3,
+      "sample_sd": 0.6890566014486443,
+      "se": 0.3978270143332635,
+      "values": [
+        953.438,
+        952.335,
+        952.171
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.0465208444381841,
+      "n": 3,
+      "sample_sd": 0.0020342347592292964,
+      "se": 0.0011744659858359278,
+      "values": [
+        0.048859552797197545,
+        0.04516190264234351,
+        0.04554107787501125
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "primary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1017.0083333333333,
+      "n": 3,
+      "sample_sd": 0.19568426950913637,
+      "se": 0.11297836567727516,
+      "values": [
+        1017.06,
+        1017.173,
+        1016.792
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.002025841340419871,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.002025841340419871
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.344035429000854,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.344035429000854
+      ]
+    },
+    "gen_ppl": {
+      "mean": 44.97093562529591,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        44.97093562529591
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 969.704,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.704
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 969.98,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        969.98
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.016167368021345323,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.016167368021345323
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.36,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.36
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0015249898066004859,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0015249898066004859
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.331807847976685,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.331807847976685
+      ]
+    },
+    "gen_ppl": {
+      "mean": 42.24708869104797,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        42.24708869104797
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 967.44,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        967.44
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 967.772,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        967.772
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.01747381837636916,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.01747381837636916
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.456,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.456
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0010995790939067119,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0010995790939067119
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.318289499282837,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.318289499282837
+      ]
+    },
+    "gen_ppl": {
+      "mean": 39.729210095749465,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        39.729210095749465
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 964.444,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        964.444
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 964.696,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        964.696
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.019520177871079424,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.019520177871079424
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.312,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.312
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0008837400478444417,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0008837400478444417
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.302704713821411,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.302704713821411
+      ]
+    },
+    "gen_ppl": {
+      "mean": 37.468693058685794,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        37.468693058685794
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 962.732,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        962.732
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 963.056,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        963.056
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.021843886470268446,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.021843886470268446
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.448,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.448
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007078030585255133,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007078030585255133
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.281418182373047,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.281418182373047
+      ]
+    },
+    "gen_ppl": {
+      "mean": 35.24920432649632,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        35.24920432649632
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 961.116,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        961.116
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 961.42,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        961.42
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.02506238447471149,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.02506238447471149
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.156,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.156
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005640892926015242,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005640892926015242
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.258163534164429,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.258163534164429
+      ]
+    },
+    "gen_ppl": {
+      "mean": 32.22245522484611,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        32.22245522484611
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 958.68,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.68
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.976,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.976
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03132814064430961,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03132814064430961
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.04,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.04
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005429486455561056,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005429486455561056
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.232409597396851,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.232409597396851
+      ]
+    },
+    "gen_ppl": {
+      "mean": 29.878696751053848,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        29.878696751053848
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 956.992,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        956.992
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 957.184,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.184
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03633313703587729,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03633313703587729
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.036,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.036
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0003600105783625251,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0003600105783625251
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.214982898712158,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.214982898712158
+      ]
+    },
+    "gen_ppl": {
+      "mean": 28.53697855440936,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        28.53697855440936
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 955.68,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        955.68
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 956.088,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        956.088
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04103516141535073,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04103516141535073
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.552,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.552
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00040974565653752876,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00040974565653752876
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.197172315597534,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.197172315597534
+      ]
+    },
+    "gen_ppl": {
+      "mean": 26.981096822774667,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        26.981096822774667
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 953.188,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.188
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 953.636,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.636
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.04650000174793287,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.04650000174793287
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1017.092,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1017.092
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005596893937004953,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005596893937004953
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.192110488891601,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.192110488891601
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.06140929860026,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        27.06140929860026
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 953.328,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.328
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 953.636,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        953.636
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.0478194616563565,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0478194616563565
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "primary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.752,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.752
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0011203405217984287,
+      "n": 3,
+      "sample_sd": 5.1551540613880304e-05,
+      "se": 2.976329585056372e-05,
+      "values": [
+        0.001063509265293721,
+        0.0011334193461876353,
+        0.0011640929539139297
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.352452618201574,
+      "n": 3,
+      "sample_sd": 0.009607077784771975,
+      "se": 0.005546648945163774,
+      "values": [
+        5.341681211709976,
+        5.355540812969208,
+        5.360135829925537
+      ]
+    },
+    "gen_ppl": {
+      "mean": 44.9133585648151,
+      "n": 3,
+      "sample_sd": 0.48928123635789705,
+      "se": 0.28248665352066477,
+      "values": [
+        44.482650920774006,
+        44.81206696641188,
+        45.445357807259406
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 959.1436666666667,
+      "n": 3,
+      "sample_sd": 0.5505018922159092,
+      "se": 0.31783241566025355,
+      "values": [
+        959.674,
+        958.575,
+        959.182
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 959.3616666666667,
+      "n": 3,
+      "sample_sd": 0.5791945556834444,
+      "se": 0.3343981326370023,
+      "values": [
+        959.932,
+        958.774,
+        959.379
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.022453982659613056,
+      "n": 3,
+      "sample_sd": 0.0011766689769737572,
+      "se": 0.0006793501506028803,
+      "values": [
+        0.023371595472665554,
+        0.022862954983734127,
+        0.021127397522439483
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1015.64,
+      "n": 3,
+      "sample_sd": 0.26301140659674566,
+      "se": 0.15184970639857323,
+      "values": [
+        1015.555,
+        1015.43,
+        1015.935
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00043114147088690896,
+      "n": 3,
+      "sample_sd": 3.913051180765242e-05,
+      "se": 2.2592011525675955e-05,
+      "values": [
+        0.000387490972597709,
+        0.0004630747590924366,
+        0.0004428586809705813
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.147583399057388,
+      "n": 3,
+      "sample_sd": 0.012192884595360491,
+      "se": 0.007039565203329421,
+      "values": [
+        5.135250158071518,
+        5.147869134426117,
+        5.15963090467453
+      ]
+    },
+    "gen_ppl": {
+      "mean": 23.008864239268263,
+      "n": 3,
+      "sample_sd": 0.4800789576035179,
+      "se": 0.277173715404666,
+      "values": [
+        22.66327884562546,
+        22.806285310484796,
+        23.557028561694533
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 944.0896666666666,
+      "n": 3,
+      "sample_sd": 1.2612285016337699,
+      "se": 0.7281706149278855,
+      "values": [
+        945.205,
+        942.721,
+        944.343
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 944.5086666666666,
+      "n": 3,
+      "sample_sd": 1.2722901922648482,
+      "se": 0.7345570849914309,
+      "values": [
+        945.579,
+        943.102,
+        944.845
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07785719838771171,
+      "n": 3,
+      "sample_sd": 0.0035927792824393804,
+      "se": 0.002074292085855287,
+      "values": [
+        0.08020017374319069,
+        0.07965065806785891,
+        0.07372076335208554
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.041,
+      "n": 3,
+      "sample_sd": 0.32733621858880313,
+      "se": 0.18898765391775968,
+      "values": [
+        1016.206,
+        1015.664,
+        1016.253
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004034769137678619,
+      "n": 3,
+      "sample_sd": 1.5723776641526923e-05,
+      "se": 9.078126676663119e-06,
+      "values": [
+        0.0003855019924559973,
+        0.00041024766408032716,
+        0.00041468108476726127
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 3,
+      "sample_sd": 0.0,
+      "se": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.136017859299978,
+      "n": 3,
+      "sample_sd": 0.013559036942430824,
+      "se": 0.007828313628664518,
+      "values": [
+        5.122054976463318,
+        5.136865304470062,
+        5.149133296966553
+      ]
+    },
+    "gen_ppl": {
+      "mean": 22.400240414797263,
+      "n": 3,
+      "sample_sd": 0.5053628722329134,
+      "se": 0.291771390322115,
+      "values": [
+        22.083957176915327,
+        22.133687652202887,
+        22.983076415273576
+      ]
+    },
+    "generated_count": 3000,
+    "gpt2_length_after": {
+      "mean": 942.3016666666666,
+      "n": 3,
+      "sample_sd": 0.9412875933174064,
+      "se": 0.5434526453866596,
+      "values": [
+        943.155,
+        941.292,
+        942.458
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 942.7316666666667,
+      "n": 3,
+      "sample_sd": 1.0355541189785038,
+      "se": 0.597877449352665,
+      "values": [
+        943.655,
+        941.612,
+        942.928
+      ]
+    },
+    "nonempty_count": 3000,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.08145742063010296,
+      "n": 3,
+      "sample_sd": 0.003968339193395853,
+      "se": 0.0022911217015428383,
+      "values": [
+        0.08416896195090277,
+        0.08330061444325351,
+        0.07690268549615258
+      ]
+    },
+    "requested_count": 3000,
+    "sampler": "secondary",
+    "sc_cfg": 3.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "stage": "confirmation",
+    "t5_retokenized_length": {
+      "mean": 1016.0056666666667,
+      "n": 3,
+      "sample_sd": 0.189431605951413,
+      "se": 0.10936838868907142,
+      "values": [
+        1016.14,
+        1015.789,
+        1016.088
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0003683062359268826,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0003683062359268826
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.144248277664184,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.144248277664184
+      ]
+    },
+    "gen_ppl": {
+      "mean": 22.719632237821763,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        22.719632237821763
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 943.832,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        943.832
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 944.252,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        944.252
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.0762346620217146,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0762346620217146
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 3.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1016.224,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.224
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004531246872205232,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004531246872205232
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.139568176269531,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.139568176269531
+      ]
+    },
+    "gen_ppl": {
+      "mean": 22.910199522689158,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        22.910199522689158
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 942.704,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        942.704
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 943.072,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        943.072
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07649108607413589,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07649108607413589
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 3.552,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "refinement",
+    "t5_retokenized_length": {
+      "mean": 1016.232,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.232
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0010262565454273792,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0010262565454273792
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.35477317237854,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.35477317237854
+      ]
+    },
+    "gen_ppl": {
+      "mean": 45.31828670124244,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        45.31828670124244
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 959.476,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.476
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 959.836,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        959.836
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.019960034700615775,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.019960034700615775
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1015.628,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1015.628
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0007994529992729172,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0007994529992729172
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.335732591629029,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.335732591629029
+      ]
+    },
+    "gen_ppl": {
+      "mean": 40.78782335468732,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        40.78782335468732
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 957.968,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        957.968
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 958.468,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        958.468
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.024704322603091917,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.024704322603091917
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 0.75,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1015.888,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1015.888
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006599537397136597,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006599537397136597
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.302361284255982,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.302361284255982
+      ]
+    },
+    "gen_ppl": {
+      "mean": 36.5833456671646,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        36.5833456671646
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 955.452,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        955.452
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 955.944,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        955.944
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.02990417395805494,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.02990417395805494
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.316,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.316
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0006942185509878954,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0006942185509878954
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.273482158660888,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.273482158660888
+      ]
+    },
+    "gen_ppl": {
+      "mean": 33.4595973255902,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        33.4595973255902
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 952.212,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.212
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 952.688,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        952.688
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.03502702348412533,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.03502702348412533
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.25,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.316,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.316
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0005385941759041926,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0005385941759041926
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.244094821929932,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.244094821929932
+      ]
+    },
+    "gen_ppl": {
+      "mean": 30.838097412828105,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        30.838097412828105
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 951.548,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        951.548
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 951.928,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        951.928
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.041898476177143644,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.041898476177143644
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 1.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004770133883563102,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004770133883563102
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.203206008911133,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.203206008911133
+      ]
+    },
+    "gen_ppl": {
+      "mean": 27.11445736160715,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        27.11445736160715
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 948.468,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        948.468
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 948.912,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        948.912
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.054194206565188564,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.054194206565188564
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.004,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.004
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.00045801092111071213,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.00045801092111071213
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.182501758575439,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.182501758575439
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.868165229313075,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        24.868165229313075
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 946.808,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        946.808
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 947.344,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        947.344
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.06461739010594443,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.06461739010594443
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 2.5,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.328,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.328
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.000364575821403201,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.000364575821403201
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.155545572280884,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.155545572280884
+      ]
+    },
+    "gen_ppl": {
+      "mean": 23.244202292210815,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        23.244202292210815
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 944.484,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        944.484
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 945.056,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        945.056
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07243241332813938,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07243241332813938
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 3.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.436,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.436
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004477211435508823,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004477211435508823
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.145499717712402,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.145499717712402
+      ]
+    },
+    "gen_ppl": {
+      "mean": 22.77812809508385,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        22.77812809508385
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 942.452,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        942.452
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 942.852,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        942.852
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07556268362766991,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07556268362766991
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 4.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.464,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.464
+      ]
+    }
+  },
+  {
+    "adjacent_repetition_fraction": {
+      "mean": 0.0004682813707542322,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0004682813707542322
+      ]
+    },
+    "arm": "T5-11B-C",
+    "duplicate_text_rate": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "empty_fraction": {
+      "mean": 0.0,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.0
+      ]
+    },
+    "entropy": {
+      "mean": 5.1634731826782225,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        5.1634731826782225
+      ]
+    },
+    "gen_ppl": {
+      "mean": 24.36250979739377,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        24.36250979739377
+      ]
+    },
+    "generated_count": 250,
+    "gpt2_length_after": {
+      "mean": 940.68,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        940.68
+      ]
+    },
+    "gpt2_length_before": {
+      "mean": 941.004,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        941.004
+      ]
+    },
+    "nonempty_count": 250,
+    "outside_trained_range": false,
+    "repeated_4gram_fraction": {
+      "mean": 0.07060234702504493,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        0.07060234702504493
+      ]
+    },
+    "requested_count": 250,
+    "sampler": "secondary",
+    "sc_cfg": 5.0,
+    "scoring_failure_count": 0,
+    "seeds": [
+      10
+    ],
+    "stage": "screening",
+    "t5_retokenized_length": {
+      "mean": 1016.352,
+      "n": 1,
+      "sample_sd": null,
+      "se": null,
+      "values": [
+        1016.352
+      ]
+    }
+  }
+]

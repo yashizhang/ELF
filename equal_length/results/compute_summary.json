@@ -1,0 +1,26 @@
+[
+  {
+    "adaptation_stage_gpu_hours": 186.91899819374083,
+    "arm": "T5-11B-A",
+    "realized_allocation_gpu_hours": 374.3495102422222,
+    "scope": "Adaptation stage is nested within allocation, not an additional cost."
+  },
+  {
+    "adaptation_stage_gpu_hours": 193.11546449343362,
+    "arm": "T5-11B-B",
+    "realized_allocation_gpu_hours": 403.07050570444443,
+    "scope": "Adaptation stage is nested within allocation, not an additional cost."
+  },
+  {
+    "adaptation_stage_gpu_hours": 136.06349052429198,
+    "arm": "T5-11B-C",
+    "realized_allocation_gpu_hours": 346.74819204888894,
+    "scope": "Adaptation stage is nested within allocation, not an additional cost."
+  },
+  {
+    "adaptation_stage_gpu_hours": null,
+    "arm": "smoke",
+    "realized_allocation_gpu_hours": 3.4844444444444447,
+    "scope": "Adaptation stage is nested within allocation, not an additional cost."
+  }
+]

@@ -1,0 +1,187 @@
+{
+  "adaptation_milestones": 9,
+  "allocated_gpu_hours": 1127.6526524399999,
+  "elf": {
+    "T5-11B-A": {
+      "ema_hash": "5414f2fb3c60f7c25b96daa5d60bffa23cfb4a903fffe49b084db818dbf30ec3",
+      "encoder_export_hash": "1e3996cd54f44c093667ec708a9cbd6e66b6b89cafb9f43eb2d45c82b1681840",
+      "encoder_state_hash": "f1b3381b9a6b2936b93e9c3dd03e094a3f397a294220dc53d1a8a256a7b0fc38",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "fb5e3f3b7811a7608e7b3e95adc24b51e16eb315aa35fea465236b60fe10e93c",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank0_b15a379b330b4ace9265fff386bfdd92.pt",
+          "sha256": "3a600246f65edf87bd65d286c86abec11ae252403545977e7f1efc203abf3758"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank1_d34f51bab35948b0a2ce272161a90fbc.pt",
+          "sha256": "6d18dc5abd8e2e78111e3c78ecdf1bf7a4bce36dba937618563707632592f47e"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank2_271e7c77b3ff485cb67d1b8eb57b98f7.pt",
+          "sha256": "9493c7206bb7e65ad2cb9edbcb221279f12bb186cc8935c32b508eac2324d235"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank3_87a303e79bde4ce5a080fc2571712c69.pt",
+          "sha256": "f88318ded72dcc8aef14df382648051f84e3f025f7a039edd212bb31771eeb7b"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank4_d7e67f7117a34e1ab98d4e0f9e719c79.pt",
+          "sha256": "2913f7c3725cf34a9288fc37d8c5f73062f69c42a247dbbcb74ba1cc0ff825cd"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank5_9839264494314d2fad0255b5be951ed0.pt",
+          "sha256": "6169e47e14edcfcdfe0f294f98ef9177c5bc29f1d367dd125928e8dde19415e9"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank6_57b61020d9a04d7b96e9f1f0eda4985f.pt",
+          "sha256": "e8458e347bc31ae8ec71941fcd349fd31017fd7b84326b7dbbda415b8b1de0cd"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/optimizer_95090_rank7_63b95ca362cc4488a2e8cc05dfdf9020.pt",
+          "sha256": "d0bf02b671be281b231f0fb121b687d250ab9393d2fd076a6bc247a6418908c6"
+        }
+      ],
+      "owt_mean": -0.0034100459457261528,
+      "owt_normalization_hash": "f62a5a6e7528ff2070718ffdbdab99ace3704efb4e8c6887e6cf7034444e822a",
+      "owt_std": 0.19005084692070828,
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/checkpoint_95090",
+      "sha256": "5ef797fe123d479f4fb44d03730b4d55a36bc7b09049cfa6c055751fa29d031f",
+      "status": "passed",
+      "step": 95090
+    },
+    "T5-11B-B": {
+      "ema_hash": "a349eb0f25c13f9d8aff196c956be8c401b8e931592759fe7a46baf1851ecc8c",
+      "encoder_export_hash": "25da2ebdfb6664e0bea6f0461e42f809202ff875e86d3f9aab8bf73bc2bd2601",
+      "encoder_state_hash": "786a2469b602077e4ca1c6f708243be59370949a6b967778a820adbb084dd957",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "e0420f52f3778f4ff7c46eb5168be491b199693d320d2d4fef42554937f924a4",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank0_1d57cd0cd63c4857a9922827bd9cc353.pt",
+          "sha256": "a1d136ae42fff07213e2ae018d7ccbc2f2fdbe3e6c9c413cab5198d136452109"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank1_52c696477ab04c7e8dcfae0982f764c1.pt",
+          "sha256": "f9e1477c693e45a8d3a16b5d198b6640645eafc30ea80e5cb249c93aa8b08a32"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank2_87df08fec3e741b686a6c631deec60c2.pt",
+          "sha256": "2f60a4d76b21f6e1c3e2b114b79fdcd3fde96c83ce8c9a05b8018b789bb86d2c"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank3_ea577e632e48435db5d3ca88724345f8.pt",
+          "sha256": "6349a250dd58a9c657ed7bfd4a5b9f654e25b8dad4d42c80a64833ab567d85ef"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank4_6d1db3293a2f404baa1af2cb7444fc0a.pt",
+          "sha256": "f91322b7b1035e5864fff8b43b2e5640901eaf0f9b3995d024a3852bf9d9771c"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank5_42059a38b7874e95b2cd4b5bf6a94411.pt",
+          "sha256": "69e38628e5be14a8ffb2a5ffbe18db38268e3485a57080126c5467b6cfb947eb"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank6_a86bbb687def418aa23478b406030f3e.pt",
+          "sha256": "7a4c73aa018cefb5fd11d792ccc844af33ff7ef26a77efcd03631b574a2217e6"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/optimizer_95090_rank7_04214083fe414f7fab6386a1ee000faf.pt",
+          "sha256": "bb49cb5cc499dccd843dc48b86839b23f86c094e4898fb581a03070d17ef3be5"
+        }
+      ],
+      "owt_mean": -0.0028982982021411134,
+      "owt_normalization_hash": "58e1dac1e4ad7fedfa41f159b7c7208b9daad363a84cb92d710a42bc3de2d2eb",
+      "owt_std": 0.18904768375968106,
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/checkpoint_95090",
+      "sha256": "0619a2d4d0e5556256d5a75186850cba8d5583d6e71f7f9d4aaef1a1ae4e6336",
+      "status": "passed",
+      "step": 95090
+    },
+    "T5-11B-C": {
+      "ema_hash": "5aa1c1106ecf0131e3768866e71ce7f496a429f4e37d04b67fd710630ae08cea",
+      "encoder_export_hash": "a2cde30d33dcd627666a5beb7804c1f6baa704d3a896e6ed4a38c130c767a2e1",
+      "encoder_state_hash": "96368911150c34e8fe4018e17a54f872a8094c932cb44ff58646e0fe5bac20aa",
+      "epoch": 5,
+      "finite_model_and_ema_tensors": 334,
+      "initial_state_hash": "7ef18e4d2f653a4ac286726855b0ead1e86002e01ac18747169b04b2cd068357",
+      "model_hash": "27db810e9f447abb09a305066a0ff48d2833820204c20a56d20249480e1c3a8e",
+      "optimizer_shards": [
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank0_4990a3da8233405fb3b1410eec5b014a.pt",
+          "sha256": "0314bd9953e52f12e34147047df17ccd4bec84dbf0c4de1b8d7872886c054a4f"
+        },
+        {
+          "finite_tensors": 226,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank1_34efa217a173469c83e25f5af36e2755.pt",
+          "sha256": "46ea5b85062b7d5acc1304e9a5ebe3fa18dea67bcc875502c7d2f4e84c51fc90"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank2_41ab8a8e89d64f7ab18af0557b27c638.pt",
+          "sha256": "867684b61daf44cacc0ef691d7eede5716904221dfa3b8eb59827597bf3d0351"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank3_4ba494c77d214e18884aa2bc7a848be2.pt",
+          "sha256": "746c89b74822a925e82750506b1796cbd37ca49449f937054aadf0acc9201a78"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank4_38cdfa3ddae348efb0d1f5ef3aa9410f.pt",
+          "sha256": "9b36133f27c59704168bc38103811d9f4079ff472912d3c2b13465a601b49643"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank5_2e8c307387cc4c9d94c3c30285b1e322.pt",
+          "sha256": "9f764883551332d14c5ffd063dbfac38cc851b4fc7639949369c56c0616c76cd"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank6_0a67be34a2b44243b3f28003f135de89.pt",
+          "sha256": "151c960d81164ac8ccecefe70a8049810fc73b0ebd3af49dff291234621bca5c"
+        },
+        {
+          "finite_tensors": 225,
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/optimizer_95090_rank7_983e5029ff7d4f19ac4a9f326d4035aa.pt",
+          "sha256": "9559d620db164f943d87df2b608ba366a4673e05c3bbc04ae04f596841ce7a5b"
+        }
+      ],
+      "owt_mean": -0.0022784018164425297,
+      "owt_normalization_hash": "d9ae79131e5f1361f794176e85cc2e9e308b31e1ec22f5de07abd337fa9bbd61",
+      "owt_std": 0.189787532427009,
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/checkpoint_95090",
+      "sha256": "f169a6a4970cd6a95affbba12cc0938fd892adba760ec683af5a0da895ed65d9",
+      "status": "passed",
+      "step": 95090
+    }
+  },
+  "generated_samples": 70500,
+  "generation_settings": 120,
+  "heldout_settings": 12,
+  "reviewed_at_utc": "2026-11-10T16:14:30.218612+00:00",
+  "scope": "Artifact integrity; final qualitative review, RESULTS.md and method_selection.json are separately required.",
+  "scoring_failures": 0,
+  "status": "verified_artifacts"
+}

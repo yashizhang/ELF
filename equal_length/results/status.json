@@ -1,93 +1,24 @@
 {
-  "B_infrastructure_replacement": {
-    "first_epoch_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-first-epoch-observation.json",
-    "job_id": "153521dc-03db-4a0d-a55d-f9a4a7e91556",
-    "next_epoch_sampler_audit": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-next-epoch-sampler-audit-20261109T220654Z.json",
-    "post_resume_checkpoint_audit": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-recovery-checkpoint-017500-resume-20261109-progress-audit.json",
-    "release": "84738c25e6f5c84a5df94385baf217d2b55e109a",
-    "restoration_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-fast-resume-20261109-restoration-observation.json",
-    "second_epoch_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
-    "terminal_old_allocation_evidence": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-infrastructure-recovery-20261109T213225Z-terminal.json"
+  "allocated_gpu_hours": 1127.6526524399999,
+  "completion_audit": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/results/completion_audit.json",
+    "sha256": "b531c7d477447ceed21ce85e6c082dd22f2b7acc8d98f8ba865737b6825d5498"
   },
-  "allocated_gpu_hours_as_of_observation": 1111.9706161533331,
-  "completed_stage_audits": {
-    "T5-11B-A": {
-      "elf": {
-        "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-final-completion-20261110T121943Z.json",
-        "sha256": "1eed3d297402a4056cdd7a634b6846217e4d1fc983357a185cfeeb6a48030cca"
-      },
-      "screening": {
-        "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-screening-completion-20261110T122311Z.json",
-        "sha256": "0b2b2b4c973438b50a8d149c3219d39aa90c9f34f088b93b04bb705c7a862618"
-      }
-    },
-    "T5-11B-C": {
-      "elf": {
-        "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-final-completion-20261110T120652Z.json",
-        "sha256": "193a20884e838d5edcad86ddbadf3aafee0a9a24b43688e553d06ae992dc184f"
-      },
-      "screening": {
-        "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-screening-completion-20261110T121201Z.json",
-        "sha256": "4ca52b5360e5e66f38fe05f5bbe477d2d6050f4dc0d8c2ac9412c8b819e2ed51"
-      }
-    }
+  "generated_outputs": 70500,
+  "goal_id": "4adcc2a4-acaf-45dc-8db2-f363854b4213",
+  "live_jobs": 0,
+  "method_selection": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/method_selection.json",
+    "sha256": "b099e68cca2dde9686b8f25e29b54107a88ee3eab6820cd5b05f9a45c9af39ae"
   },
-  "latest_progress_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-phase-progress-20261110T142321Z.json",
-  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261110T142303Z.json",
-  "live_epoch_progress": {
-    "arms": {
-      "T5-11B-A": {
-        "completed_epochs": 5,
-        "final_checkpoint_audit_passed": true,
-        "screening_audit_passed": true,
-        "screening_state": "completed",
-        "state": "completed",
-        "step": 95090
-      },
-      "T5-11B-B": {
-        "current_training_epoch": 5,
-        "epoch": 4.653486170995898,
-        "metric_file_updated_utc": "2026-11-10T14:22:15.044718+00:00",
-        "metrics_from_current_invocation": true,
-        "state": "running",
-        "step": 88500
-      },
-      "T5-11B-C": {
-        "completed_epochs": 5,
-        "final_checkpoint_audit_passed": true,
-        "screening_audit_passed": true,
-        "screening_state": "completed",
-        "state": "completed",
-        "step": 95090
-      }
-    },
-    "observed_utc": "2026-11-10T14:23:21.083687+00:00",
-    "scope": "A/C completion uses audited final checkpoints and completed screening. B is a current-invocation optimizer observation; retained sampler audits keep their original scope.",
-    "source_progress_snapshot": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-phase-progress-20261110T142321Z.json"
+  "observed_utc": "2026-11-10T16:48:23.823867+00:00",
+  "recommendation": "T5-11B-C",
+  "recommendation_strength": "provisional",
+  "remaining_work": [],
+  "scientific_report": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/RESULTS.md",
+    "sha256": "798d24db9068fc5034e38c2438402dca9558e12bad4972fc37937bca9d41e14f"
   },
-  "next_operational_check": "Monitor B through update 95090 and automatic screening. Audit its final artifacts, jointly freeze all six guidance selections, submit confirmation, and finish final scientific reporting and method_selection.json.",
-  "observed_utc": "2026-11-10T14:23:21.083687+00:00",
-  "post_resume_progress_observations": {
-    "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json",
-    "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-20261109-progress-observation.json",
-    "T5-11B-C": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-resume-20261109-progress-observation.json"
-  },
-  "resume_infrastructure_validation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/fast-resume-validation-20261109-v1.json",
-  "resume_loader_investigation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-loader-investigation-20261109-v6.json",
-  "resume_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-20261109-restoration-observation.json",
-  "resume_runtime_archives": {
-    "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-A/owner-resume-20261109-27ad9bc8-metadata/manifest.json",
-    "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-B/owner-resume-20261109-97721f09-metadata/manifest.json",
-    "T5-11B-B_fast_resume": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-B/fast-resume-20261109-acd31232-metadata/manifest.json",
-    "T5-11B-C": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/recovery_checkpoints/T5-11B-C/owner-resume-20261109-11019e5d-metadata/manifest.json"
-  },
-  "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-queued-task-progress-20261109T211825Z.json",
-  "resume_traversal_estimate_scope": "Direct all-rank queued task and exact sample-ID evidence. C subsequently finished traversal; B old traversal estimate was superseded by owner-authorized operational recovery. Earlier rchar-only estimates are preserved but superseded.",
-  "scope": "All three 10B adaptations are complete. A/C finished 95090 ELF updates and passed final checkpoint and complete screening audits; B is training at update 88,500 in epoch five. All-arm screening, joint selection freeze, confirmation, final audits and scientific interpretation remain pending.",
-  "second_epoch_observations": {
-    "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-second-epoch-observation.json",
-    "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
-    "T5-11B-C": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-second-epoch-observation.json"
-  },
-  "state": "incomplete"
+  "scope": "All prescribed experiments, artifact/qualitative review, final report and method selection complete.",
+  "state": "completed"
 }

@@ -1,0 +1,701 @@
+{
+  "allocated_gpu_hours": 1127.6526524399999,
+  "completed_full_artifact_audit": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/results/artifact_audit.json",
+    "sha256": "bfbb32194d31ccf1c0685f0ccca99d3b5148d641fb07dd04b3a4672dfb0e9372"
+  },
+  "generated_outputs": 70500,
+  "goal_id": "4adcc2a4-acaf-45dc-8db2-f363854b4213",
+  "goal_sha256": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541",
+  "large_checkpoint_audits_reused": [
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/adaptation/milestone-038147.pt",
+      "sha256": "a55da284987bb7271d67ca0a20cd7a1378ddf38ef49767dbf5a9e84c37ab4c01",
+      "validation": "Reused completed full checkpoint audit"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/elf/checkpoint_95090",
+      "sha256": "5ef797fe123d479f4fb44d03730b4d55a36bc7b09049cfa6c055751fa29d031f",
+      "validation": "Reused completed full checkpoint audit"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/adaptation/milestone-038147.pt",
+      "sha256": "e0ee429944dc90a25951c887c4f1659811fb141f08634bc4b3bedc266f8008b3",
+      "validation": "Reused completed full checkpoint audit"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/elf/checkpoint_95090",
+      "sha256": "0619a2d4d0e5556256d5a75186850cba8d5583d6e71f7f9d4aaef1a1ae4e6336",
+      "validation": "Reused completed full checkpoint audit"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/adaptation/milestone-038147.pt",
+      "sha256": "0b523f72627b42fbd7471bf469c842d00fcccb9bb5b6022eec615382a8975982",
+      "validation": "Reused completed full checkpoint audit"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/elf/checkpoint_95090",
+      "sha256": "f169a6a4970cd6a95affbba12cc0938fd892adba760ec683af5a0da895ed65d9",
+      "validation": "Reused completed full checkpoint audit"
+    }
+  ],
+  "live_jobs": 0,
+  "method_selection": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/method_selection.json",
+    "sha256": "b099e68cca2dde9686b8f25e29b54107a88ee3eab6820cd5b05f9a45c9af39ae"
+  },
+  "outstanding_requirements": [],
+  "recommendation": "T5-11B-C",
+  "recommendation_strength": "provisional",
+  "report_formatting_revision": "Four newly assembled CSVs use LF line endings; parsed rows verified unchanged. Prior audit and method decision preserved before refreshing hashes.",
+  "report_links_checked": 54,
+  "requirements": [
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/GOAL.md",
+          "sha256": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541"
+        },
+        {
+          "path": "/home/toolkit/ELF/goals/resume_equal_length_abc_20261109.txt",
+          "sha256": "af306b4733f3149ca6cb97c063c10a22f954dbbf605577eae6f802e6f3f51857"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/owner_resume_20261109.json",
+          "sha256": "e9ad9db956c37abcfccc4f341b4c8dbf06a04ef544be3e158fc8ed4a5b75fc96"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/study.json",
+          "sha256": "ad38e169d0ef6e9487700a368c80dbe6519c4a5c21570e0a17631aa8b65230a5"
+        }
+      ],
+      "id": "owner_scope",
+      "requirement": "Complete amended GOAL and existing resumed goal, separate worktree/output root",
+      "status": "satisfied",
+      "validation": "Canonical and study GOAL hashes match 45be0911...541; original pause retained and superseded, completed adaptations reused."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/decision.json",
+          "sha256": "bba9806ef7d2ef96f6b6814f7d3949f0f0c33b74fd0fad3a388ad2a090d839b5"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/qualification.json",
+          "sha256": "987ded65a0e9e2416963a6a9c12b5b2252e7cfe1b9a59a9723a4175a2603f5f5"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/audit.json",
+          "sha256": "42e834f0a17ab868a19273739bafe025a492a9486ce6155217131976c25246af"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/checks.json",
+          "sha256": "13d8c62c73611f411bf55e7bd4d6247869982f994d6cf52441d827f79d6e3884"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/evidence.json",
+          "sha256": "c3481fc2b8317b5595622187a1d034aa087513588929da6d4f8081e872e711bf"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/metrics.json",
+          "sha256": "9c93d448bae3c9253dd705de9d9e42eda5e21641983b401346728600454480dd"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/scorer_contract_v2.json",
+          "sha256": "47740b5ea58c352de5e0da22699f3fea29410bc7b2a77c5a476fad7a0b3c5e48"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/vocabulary.json",
+          "sha256": "a6d87ef7b1a8101b9ae4af0429b4edd184d07a22c63b08ad7c80c55906eff0ea"
+        }
+      ],
+      "id": "qualification",
+      "limitation": "Equal lengths do not prove scorer calibration; mild-corruption and EOS limitations are disclosed.",
+      "requirement": "Preserve original FAIL and separately qualify exact-L using hash-matched evidence",
+      "status": "satisfied",
+      "validation": "All seven reused evidence files rechecked; original FAIL unchanged, separate equal-length PASS and 21 reused ranking gates."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/student_decoder_contract.json",
+          "sha256": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/decoder_contract_verification.json",
+          "sha256": "524e829e37374e130a8e1621fc9a68fbbd309f4c5c27694cad000efd373ebb04"
+        }
+      ],
+      "id": "decoder",
+      "requirement": "Original shared pretrained T5-small AR decoder/projection, own prefixes, exact-L",
+      "status": "satisfied",
+      "validation": "Pinned checkpoint/config/vocabulary/allowed-token/sharing hashes and actual parameter aliases verified in the full artifact audit; approval and no-new-head convention recorded."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/teacher_contract.json",
+          "sha256": "0e2d935a48d329b70ee97923204b2f83749e35a1b9332833144dcaf93052ef63"
+        },
+        {
+          "path": "/home/toolkit/ELF-teacher-qualification/teacher_qualification/scorer_contract_v2.json",
+          "sha256": "47740b5ea58c352de5e0da22699f3fea29410bc7b2a77c5a476fad7a0b3c5e48"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/artifact_audit.json",
+          "sha256": "bfbb32194d31ccf1c0685f0ccca99d3b5148d641fb07dd04b3a4672dfb0e9372"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/smoke/report.json",
+          "sha256": "8ae0b9c856211b09f6d221cb5a43e0d42422aae42946e40ce94f0b7bee58ce52"
+        }
+      ],
+      "id": "teacher_anchor",
+      "requirement": "Same frozen FP32 11B scorer, full-vocabulary EOS normalization and detached source anchor",
+      "status": "satisfied",
+      "validation": "Retained full artifact audit rehashed the teacher weights; smoke and all final adaptation records verify unchanged teacher. Contract pins constant context, start/right shift, full denominator, direct IDs, empty validation and mean reduction."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/checks.json",
+          "sha256": "7d5d490c1c4dcb25183134ace4c82071a396cc39010311e33ccc7b3aae758417"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/unit-tests-v3.xml",
+          "sha256": "0dfc56414162a617c3a16e93ac268c39fd7092fe74e254c41b54f260d31cc805"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/source-length-audit.json",
+          "sha256": "d92c9c2947644a7ef0780717f1eb5e0a22e11a46da1dbfe3b797207fbfc4f84b"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/source_lengths.json",
+          "sha256": "64b6eee4e422b4d52ce3ae7d30f4c4a3d19d7fff952face8f00c1a9bb850da31"
+        }
+      ],
+      "id": "lengths_and_source",
+      "limitation": "Not every training candidate's full token IDs were retained; runtime pair assertions and source-count replay are the training evidence.",
+      "requirement": "Intact 568-position sources, qualified content masks, exact positive paired L, early-special suppression and nonempty validation",
+      "status": "satisfied",
+      "validation": "Retained focused cases include forced forbidden logits and empty/length rejection; source schedule replay and all retained smoke/held-out candidate IDs passed."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/shared/c4_normalization.json",
+          "sha256": "230b966cbec44be9cd6a79a0c3d02a3b075f76eec0b75cdc4b271f7d87725c17"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/objective.py",
+          "sha256": "794007250fd6759c11193ad1acc1849bf427a7f659e27780693fa22398362971"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/checks.json",
+          "sha256": "7d5d490c1c4dcb25183134ace4c82071a396cc39010311e33ccc7b3aae758417"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/tests/test_equal_length.py",
+          "sha256": "ef04c2355fb97d03d45bce735f6c17fbd7bf8005266cb0b8d4af7a7f7bc212e4"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/qualification.json",
+          "sha256": "987ded65a0e9e2416963a6a9c12b5b2252e7cfe1b9a59a9723a4175a2603f5f5"
+        }
+      ],
+      "id": "estimators_and_noise",
+      "limitation": "B is biased; C's smoothed greedy-output objective differs from A/B and shared weights can change through the encoder route.",
+      "requirement": "Prescribed fixed normalization/noise, A summed score function, B ST input/target routes, C 4.75 antithetic encoder route",
+      "status": "satisfied",
+      "validation": "All 15 frozen adaptation implementation/config hashes match qualification. Focused tests cover analytic/enumerated scaling, masks, source/raw-coordinate handling, own prefixes and positive C encoder route."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/smoke/report.json",
+          "sha256": "8ae0b9c856211b09f6d221cb5a43e0d42422aae42946e40ce94f0b7bee58ce52"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/checks.json",
+          "sha256": "7d5d490c1c4dcb25183134ace4c82071a396cc39010311e33ccc7b3aae758417"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/releases/cac3fdca0708025f87bf97d08797dc7a3a609244/equal_length/PROTOCOL.md",
+          "sha256": "3a768277fd24c614ae8296805ac43afe24067969a0bc1c00162f76e1b40e2a65"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/study.json",
+          "sha256": "ad38e169d0ef6e9487700a368c80dbe6519c4a5c21570e0a17631aa8b65230a5"
+        }
+      ],
+      "id": "shared_smoke_and_rng",
+      "requirement": "Shared eight-H100 smoke, unchanged dropout, RNG streams, scaling/routes, memory/throughput and exact next update",
+      "status": "satisfied",
+      "validation": "All 24 arm/rank next-update replay checks passed; A/B hard-forward equivalence, teacher freeze, peak memory and normal/auxiliary timings recorded. Frozen passing protocol retained separately from later operational documentation."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-adaptation-003815.json",
+          "sha256": "7acab233b37912bc1c596d0f04fd0b8fa4113793b0e6a1ae48ae93fd54729bad"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-adaptation-011445.json",
+          "sha256": "cacb49ebf406518d74bea4d25458437f66c2725f7a76e854797c35ab351fb098"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-adaptation-038147.json",
+          "sha256": "fb879675c155977bc3c84b2b24e4418f9e2487a8de789b3485843872429f45f4"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-adaptation-003815.json",
+          "sha256": "f76e64caa3af8e80caa24fa8027675b604c19e397af936af060717de195fb1be"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-adaptation-011445.json",
+          "sha256": "8ec52c4177a3517ec0af1180059c24916bfde415ed00801c768649fa00e97da5"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-adaptation-038147.json",
+          "sha256": "e11c6d3779df7af538517c75deb8dda59054b140ad935457ed9abd4185d1361b"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-adaptation-003815.json",
+          "sha256": "abb62547f01c8cb3fc0ee6f262e654447b5ca46f456064f565da1295f95dc4c3"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-adaptation-011445.json",
+          "sha256": "35cdac3d7c306525f728fc3ee1b7f025cfb91a1a6d97a80c6df47f652dd7998f"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-adaptation-038147.json",
+          "sha256": "4e0df005bf88daedd93557724169f11311bfa5fb7847dee9c138e090b7dca453"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/adaptation.json",
+          "sha256": "6babd1934b2ffaa53285f4ec17c039ec3032d4c499641fd027a12cbd47480d07"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/training_summary.json",
+          "sha256": "04eb5471a560214318a6ed0b4050b40abe321276ea400f5799f6f84c5a460da4"
+        }
+      ],
+      "id": "adaptation_budgets",
+      "requirement": "All three independent seed-42 10B budgets and nine milestone checkpoints complete",
+      "status": "satisfied",
+      "validation": "All nine audited milestones rechecked; each final step 38,147 is 10,000,007,168 nominal positions and the prescribed data exposure. Per-rank RNGs, tied weights and final checkpoint bindings retained."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/training_summary.json",
+          "sha256": "04eb5471a560214318a6ed0b4050b40abe321276ea400f5799f6f84c5a460da4"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/gradient_summary.json",
+          "sha256": "b116d168291eb9ad917345c2468b4635df3f49dad25606c3565b9d6a4c456338"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/gradient_components.json",
+          "sha256": "120fa32c489d8f7b33685f2cc77a08196e85352ebec9e6a3a2de2649be3d462e"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/scorer_counts.json",
+          "sha256": "f5039f654abeee358af5f253796a53b681063f73978746ee192d592e83a00f8c"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/heldout_fluency.json",
+          "sha256": "335427020ca53b1e199c2ec74b7a257794ae7210141037bb743a932a1b289765"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/updates.csv",
+          "sha256": "e65b8cf2488c24e94b2020fb538c163c8f374e36ef06d127e13f42f126dea7e0"
+        }
+      ],
+      "id": "training_diagnostics",
+      "limitation": "Descriptive trajectory variance is not conditional estimator variance or training-seed uncertainty; zero hinge does not establish fluency.",
+      "requirement": "Native CE, sparse auxiliary cadence, cost/surrogate/gradients, clipping, lengths, invalid counts and scorer cost logged",
+      "status": "satisfied",
+      "validation": "Full artifact audit checked every adaptation update; final summaries independently recount 38,147 updates and 4,768 auxiliary updates per arm. Held-out values and scorer call counts include diagnostics."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-handoff-audit.json",
+          "sha256": "86832f04885ee8ef869482a13b70320656124ddecda60d78516ff601c23557d5"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-handoff-audit.json",
+          "sha256": "8365363ea3449a2e950bfc51c982f09eaa68c3aa1f0f0b7fbdfe04463e6406a8"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-handoff-audit.json",
+          "sha256": "a84b6c2104398e2f5bf48fc33389a26e4828a79acb99a4affc3f5569d4e18ee4"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/owt_normalization.json",
+          "sha256": "9cc843dd47f4e376d7c604924ae8197d7e51e2b9e176dd9ff4b926cca2f9bf86"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/owt_normalization.json",
+          "sha256": "a03ceec8196fcceefe72a2d061941b46922056aafbf87a437520998983e21f55"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/owt_normalization.json",
+          "sha256": "50f6408fd63d2476b0718fbe9704f463257991c8c8c82e76d90ba04cf35ee65f"
+        }
+      ],
+      "id": "encoder_handoff",
+      "requirement": "Only final encoders and unchanged tokenizers transfer; refit usual OWT scalar on the same 4096 examples",
+      "status": "satisfied",
+      "validation": "All handoffs passed; original three tokenizer files rehashed byte-identical, all OWT calibration ID lists exactly 0..4095, 51 encoder-only F32 tensors, no auxiliary decoder/teacher transfer."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-final.json",
+          "sha256": "345ad1ef015e7cbe4a4ed3c83c17b7ede0fc61b46af78bf07107328d9640ce08"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-final.json",
+          "sha256": "a76f82bc1bcba4e86a86683a2760dfde6136d637139f008d51da259debdc747e"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-final.json",
+          "sha256": "3033800e0a462a543fd1e1e5fa10ebb3f2b6b1ac65df53ef2a8cff773dd2fd25"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/completed.json",
+          "sha256": "69994fda40726cbe856f7db5408420a14ac50212a59bf3a1ea82b3c8c37d225d"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/completed.json",
+          "sha256": "4296d163177cfcf497863cfc3af96040cc60142ff835e47a3f0e7b1802b2879a"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/completed.json",
+          "sha256": "1a1554c6af19e1bbcd79fb26814727145283ba68e74a478da6ab70284e8cbce5"
+        }
+      ],
+      "id": "fresh_elf_completion",
+      "requirement": "Fresh identical ELF-B initialization, unchanged five epochs, frozen encoders and final EMA checkpoints",
+      "status": "satisfied",
+      "validation": "Every arm ended at 95,090/5 epochs with 334 finite model/EMA tensors and eight optimizer shards; shared fresh initial hash and exact evaluation bindings verified by completed full audit."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/guidance-plan.json",
+          "sha256": "649a61e3e69b846585d5a1436bb4fbc67ce13c54f9b46e50b6cba6e1318c44f8"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/all-frozen-selections.json",
+          "sha256": "0d9a727a31f2cd62e5d51b4ea5d2076c4caa3527d16e9c22b0a615a4063d961d"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/per_seed.json",
+          "sha256": "e0f15ae974dfcc24065d18dbedb5ad1d0afed6eaf60ea44cb2d79f52ab7fb5cd"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/confirmation-preflight-20261110T155951Z/manifest.json",
+          "sha256": "f574bb9e5cfde7802f9467351f642ec62846ca3aada69b13e814ff51fedb23d9"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/confirmation-launch-20261110T160559Z.json",
+          "sha256": "d23e8b2ec306705f1124ad5139079da000f045e50aff461dceab70928861f9eb"
+        }
+      ],
+      "id": "guidance_and_evaluator",
+      "requirement": "Final EMA GPT-2 Large evaluation, both samplers, unchanged timing, preregistered screening/refinement and jointly frozen confirmation",
+      "status": "satisfied",
+      "validation": "60 base-grid + 6 allowed refinement settings, no extrapolation; all 54 confirmation setting/seeds start after joint freeze. Completed artifact audit independently rederived selections, verified paired random streams and per-example score reductions."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/per_seed.json",
+          "sha256": "e0f15ae974dfcc24065d18dbedb5ad1d0afed6eaf60ea44cb2d79f52ab7fb5cd"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/aggregate.json",
+          "sha256": "b9b77989462e609b831b5efb360dc6c79c2e5be977c6399fce69bb91d6100af4"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/metric_diagnostics.json",
+          "sha256": "7465d2faa9c7d506308567b18b40ed2a46a3e94ec8dafcb31f668982dce801a6"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/artifact_audit.json",
+          "sha256": "bfbb32194d31ccf1c0685f0ccca99d3b5148d641fb07dd04b3a4672dfb0e9372"
+        }
+      ],
+      "id": "all_outputs_and_metrics",
+      "limitation": "Duplicate rate is within-setting exact-text rate; cross-setting uniqueness was not audited. Inference variation is not training variance.",
+      "requirement": "Retain all outputs, score/text files, counts, failures, undefined values, lengths, duplicates and per-seed mean/SD/SE",
+      "status": "satisfied",
+      "validation": "70,500 requested/generated/scored outputs; zero empties/failures/undefined cases. Means, sample SD and SE recalculated from all retained seed values. Per-example artifacts and reductions were checked by full audit."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/qualitative_review.json",
+          "sha256": "f36bac2776dccf5866644ca070da50b81db1fdae9c3d609eea126dc735941109"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/qualitative_samples.json",
+          "sha256": "89ef93c77878b2e5297efe5536959721e677b7c6957a1fca0a6fba69f780fbb7"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/fixed_auxiliary_texts.json",
+          "sha256": "ee29150970ddff01ead6c4d12b65af46ba4671203be1611ccdc6b7f520ab90b0"
+        }
+      ],
+      "id": "fixed_qualitative_review",
+      "limitation": "Descriptive review, not a population fluency-rate estimate.",
+      "requirement": "Fixed unselected full texts retained and inspected, including poor outputs",
+      "status": "satisfied",
+      "validation": "All 54 confirmation texts at seed20 IDs0\u20132 across 18 groups read in full; review notes/hash bindings rechecked. Fixed auxiliary examples and their zero-hinge failure modes are discussed."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-loader-investigation-20261109-v6.json",
+          "sha256": "0b9c9341943518ed6654a41d2144158dbdea39ffc7a66e3d47b72a8640fff5c8"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/fast-resume-validation-20261109-v1.json",
+          "sha256": "7ce54de9e1d433322afedac45f3a42219a52cd76f4a38baea46c1230075234ca"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-next-epoch-sampler-audit-20261109T220654Z.json",
+          "sha256": "6157cbb7382a24dd7ecad99919b52f5e4fcd32f131b25e152c7dafce0caf4185"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-fast-resume-20261109-restoration-observation.json",
+          "sha256": "a6383f916fc402c48ec1a046dfaf3da1c1f69a5167e342ac41fe0c4f5ddd721e"
+        }
+      ],
+      "id": "resume_investigation",
+      "limitation": "The original production backend is not bitwise repeatable in isolated unchanged reference runs. Default-backend comparisons failed exact final-state hashes; magnitudes and cause were not established. The deterministic flag is diagnostic only and is not enabled in production. This decision does not assert bitwise reproducibility under production kernel settings.",
+      "requirement": "Diagnose B/C traversal from actual task/sample progress; preserve A and scientifically relevant state during B recovery",
+      "status": "satisfied",
+      "validation": "Recorded exact code path, CPU/GPU evidence, all-rank task/sample comparisons, 21 CPU tests, 3,611,648 remaining-ID checks, diagnostic exact update and live next-epoch samples. B replacement only after terminal predecessor; A/C uninterrupted by recovery."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/scheduler-completion-20261110.json",
+          "sha256": "75453e383e6c841155dc068038e57c247899667f319d948e5bcc225c50cc9ecd"
+        },
+        {
+          "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/submission.json",
+          "sha256": "26a158c7d9fdbefeceb96066b8003ee73483ca8d9888b6a7c7e05a8cb70ad537"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/compute.json",
+          "sha256": "a7d7be17adda60a2027fbc1407d23d2933932ab5a343bbc31c64cd81852d7558"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/compute_summary.json",
+          "sha256": "7955f7674bcc77e11cdf72c3256f7d92c1ecf5370642a72372e5cdc88b2d8e27"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/stage_times.json",
+          "sha256": "acb1b9725fbd41ebeec0767c95ff03c6f48c67199c5dae2e607d9eeb830d5129"
+        }
+      ],
+      "id": "allocation_and_compute",
+      "requirement": "Explicit ER account and 8H100/64CPU/512GB, no overlapping same-arm allocations, all jobs terminal, all costs retained",
+      "status": "satisfied",
+      "validation": "Fresh ER-only read checked 14 jobs/18 runs unchanged terminal, zero live, no overlapping allocations within any arm. Total1127.65265244 GPU-hours including failed/interrupted/zero-cost attempts; stage times remain nested."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/RESULTS.md",
+          "sha256": "798d24db9068fc5034e38c2438402dca9558e12bad4972fc37937bca9d41e14f"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/method_selection.json",
+          "sha256": "b099e68cca2dde9686b8f25e29b54107a88ee3eab6820cd5b05f9a45c9af39ae"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/operating_point_comparisons.json",
+          "sha256": "44b7bd9d1d551f6f283c1eea770353fa57314071eb992a4efed8435931c6aadc"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/reference_per_seed.json",
+          "sha256": "6974062e89471849e634b34ec3c619dbe9e13a6e86204ceaf8913dc61823bc1d"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/reference_aggregate.json",
+          "sha256": "6346ff2b3e0bf159cb1529309de4ce3f645e330c0545db049cad9e5faf7a1c22"
+        }
+      ],
+      "id": "scientific_decision",
+      "requirement": "Compare actual quality/diversity/repetition/cost; retain historical references separately and state unresolved tradeoffs",
+      "status": "satisfied",
+      "validation": "Provisional C recommendation based on primary near-band comparison and lower adaptation cost; B repetition/diversity and A high-entropy advantages retained. One training seed, different estimators/objectives and historical-reference limits explicit."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/generation.png",
+          "sha256": "c44f804985c171899236cf9bc1c198f20c256fedbe280866754975e32d264f2b"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/generation.svg",
+          "sha256": "6ba9cba4fdd56f276914e6a913ddf57ed371fce4d21f832060db54eec8883723"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/generation.pdf",
+          "sha256": "38f8dbe38c89d7dbfb75938634e73f9cc741ca7776f71adfad35249af5dae1c3"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.png",
+          "sha256": "a407b2102cffea769563015a65a3d1ede11cdcb2338f411ac297e4257e177c01"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.svg",
+          "sha256": "00351f03542cc919dafbc8605bb73b3d7e628990c5dd810aecb5d0e02ad7f539"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.pdf",
+          "sha256": "2b5547898365d666ed98e804071569ed82fc3a9eac7a4c30881f7c10e9cb768c"
+        }
+      ],
+      "id": "figures",
+      "requirement": "Measured scientific plots with confirmation variation, no invented frontier",
+      "status": "satisfied",
+      "validation": "Both PNG figures visually inspected after generation. All measured points and mean\u00b1sampleSD shown with readable scales/legends; historical references plotted separately. SVG/PDF exports retained."
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/RESULTS.md",
+          "sha256": "798d24db9068fc5034e38c2438402dca9558e12bad4972fc37937bca9d41e14f"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/method_selection.json",
+          "sha256": "b099e68cca2dde9686b8f25e29b54107a88ee3eab6820cd5b05f9a45c9af39ae"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/PROTOCOL.md",
+          "sha256": "f6e0dc87f74861d065eaa65e7d43bff5adc8722b6102c3df1d1030f3053465ff"
+        },
+        {
+          "path": "/home/toolkit/ELF-equal-length/equal_length/results/artifact_audit.json",
+          "sha256": "bfbb32194d31ccf1c0685f0ccca99d3b5148d641fb07dd04b3a4672dfb0e9372"
+        }
+      ],
+      "id": "deliverables_and_stop",
+      "requirement": "Complete report/decision/contracts/commands/hash indexes, per-update/per-example/per-seed data and no subsequent study",
+      "status": "satisfied",
+      "validation": "All 54 report links resolve, all CSV/JSON row counts match, 79 small file hashes rechecked; large checkpoint hash verification reused from the completed full audit. All required deliverables present; no further loss sweep, anchor refit, ratio objective or training seed."
+    }
+  ],
+  "requirements_satisfied": 19,
+  "reviewed_at_utc": "2026-11-10T16:48:23.823867+00:00",
+  "scheduler_observation": {
+    "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/scheduler-completion-20261110.json",
+    "sha256": "75453e383e6c841155dc068038e57c247899667f319d948e5bcc225c50cc9ecd"
+  },
+  "scientific_report": {
+    "path": "/home/toolkit/ELF-equal-length/equal_length/RESULTS.md",
+    "sha256": "798d24db9068fc5034e38c2438402dca9558e12bad4972fc37937bca9d41e14f"
+  },
+  "scope": "Requirement and final-deliverable audit. Reuses the completed full binary/per-example artifact audit, with fresh small-file/number/link checks and an unchanged terminal scheduler observation; no new training or inference.",
+  "scripts": [
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/assemble-final-report-20261110-v2.py",
+      "sha256": "82b40c30180b96d1dcb072593790aaec3fc95ee2c449c7fa15b4633b96ae9d46"
+    },
+    {
+      "path": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/audit-final-deliverables-20261110-v2.py",
+      "sha256": "e8c9a8b6581fbc3de310a1e0cb9b72596ef48088e75569965af872448bb01eaf"
+    }
+  ],
+  "small_recorded_file_hashes_checked": {
+    "/home/toolkit/ELF-equal-length/GOAL.md": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541",
+    "/home/toolkit/ELF-equal-length/equal_length/PROTOCOL.md": "f6e0dc87f74861d065eaa65e7d43bff5adc8722b6102c3df1d1030f3053465ff",
+    "/home/toolkit/ELF-equal-length/equal_length/RESULTS.md": "798d24db9068fc5034e38c2438402dca9558e12bad4972fc37937bca9d41e14f",
+    "/home/toolkit/ELF-equal-length/equal_length/decoder_contract_verification.json": "524e829e37374e130a8e1621fc9a68fbbd309f4c5c27694cad000efd373ebb04",
+    "/home/toolkit/ELF-equal-length/equal_length/guidance-plan.json": "649a61e3e69b846585d5a1436bb4fbc67ce13c54f9b46e50b6cba6e1318c44f8",
+    "/home/toolkit/ELF-equal-length/equal_length/qualification.json": "987ded65a0e9e2416963a6a9c12b5b2252e7cfe1b9a59a9723a4175a2603f5f5",
+    "/home/toolkit/ELF-equal-length/equal_length/results/adaptation.csv": "d85bba66a93bbf1e44cc20072b250ee1d891d9f9e4d4c9f44ca378da568a4f4c",
+    "/home/toolkit/ELF-equal-length/equal_length/results/adaptation.json": "6babd1934b2ffaa53285f4ec17c039ec3032d4c499641fd027a12cbd47480d07",
+    "/home/toolkit/ELF-equal-length/equal_length/results/aggregate.csv": "a4c4e16d15d868f900cb74a4f849447323bb73756b7b0810dbf7f2c93e1142d4",
+    "/home/toolkit/ELF-equal-length/equal_length/results/aggregate.json": "b9b77989462e609b831b5efb360dc6c79c2e5be977c6399fce69bb91d6100af4",
+    "/home/toolkit/ELF-equal-length/equal_length/results/artifact_audit.json": "bfbb32194d31ccf1c0685f0ccca99d3b5148d641fb07dd04b3a4672dfb0e9372",
+    "/home/toolkit/ELF-equal-length/equal_length/results/compute.csv": "fa310f34451730921959de39eb0cdf84b9c615a6f2c27200145eedfdca39c984",
+    "/home/toolkit/ELF-equal-length/equal_length/results/compute.json": "a7d7be17adda60a2027fbc1407d23d2933932ab5a343bbc31c64cd81852d7558",
+    "/home/toolkit/ELF-equal-length/equal_length/results/compute_summary.csv": "7fb55b6e1df0c12c9e257e14aaae852261bf279852a899ebeb00da17df5898b2",
+    "/home/toolkit/ELF-equal-length/equal_length/results/compute_summary.json": "7955f7674bcc77e11cdf72c3256f7d92c1ecf5370642a72372e5cdc88b2d8e27",
+    "/home/toolkit/ELF-equal-length/equal_length/results/generation.pdf": "38f8dbe38c89d7dbfb75938634e73f9cc741ca7776f71adfad35249af5dae1c3",
+    "/home/toolkit/ELF-equal-length/equal_length/results/generation.png": "c44f804985c171899236cf9bc1c198f20c256fedbe280866754975e32d264f2b",
+    "/home/toolkit/ELF-equal-length/equal_length/results/generation.svg": "6ba9cba4fdd56f276914e6a913ddf57ed371fce4d21f832060db54eec8883723",
+    "/home/toolkit/ELF-equal-length/equal_length/results/gradient_components.csv": "c4b375027fb0e7ba1a95479166053895081d64d7d637fe5becd07ae410fb1d85",
+    "/home/toolkit/ELF-equal-length/equal_length/results/gradient_components.json": "120fa32c489d8f7b33685f2cc77a08196e85352ebec9e6a3a2de2649be3d462e",
+    "/home/toolkit/ELF-equal-length/equal_length/results/gradient_summary.csv": "c5dbd63655c73148cce41da3b91e49a2043f579d3000c6cf919d5720472ff0cf",
+    "/home/toolkit/ELF-equal-length/equal_length/results/gradient_summary.json": "b116d168291eb9ad917345c2468b4635df3f49dad25606c3565b9d6a4c456338",
+    "/home/toolkit/ELF-equal-length/equal_length/results/heldout_fluency.csv": "14dddc6ded5b2680301ebdf3f1947855e110300df03bda9f8e9949e6c2ca950d",
+    "/home/toolkit/ELF-equal-length/equal_length/results/heldout_fluency.json": "335427020ca53b1e199c2ec74b7a257794ae7210141037bb743a932a1b289765",
+    "/home/toolkit/ELF-equal-length/equal_length/results/metric_diagnostics.csv": "893043b393a42aa8a8c1ba96dfe67c018c42aae11b4814fc9366e447a7459086",
+    "/home/toolkit/ELF-equal-length/equal_length/results/metric_diagnostics.json": "7465d2faa9c7d506308567b18b40ed2a46a3e94ec8dafcb31f668982dce801a6",
+    "/home/toolkit/ELF-equal-length/equal_length/results/operating_point_comparisons.csv": "36aebf02c4e25a6bc8466f1f5dd1a99e6fea52747ec45073bd579dceba0dfbd1",
+    "/home/toolkit/ELF-equal-length/equal_length/results/operating_point_comparisons.json": "44b7bd9d1d551f6f283c1eea770353fa57314071eb992a4efed8435931c6aadc",
+    "/home/toolkit/ELF-equal-length/equal_length/results/paired_differences.csv": "409ce1caec5034c4b9ea389735190f2469f479eb26f81eacb555083549d3e741",
+    "/home/toolkit/ELF-equal-length/equal_length/results/paired_differences.json": "6bcde74c412def45f0e50e0bdd256dc46f4ab4efc103dab86bc6e842b0b57530",
+    "/home/toolkit/ELF-equal-length/equal_length/results/per_seed.csv": "70853da4e3b091ce4736f8247504c345257fdd8bfba8e4fbc0f2d113e07ac604",
+    "/home/toolkit/ELF-equal-length/equal_length/results/per_seed.json": "e0f15ae974dfcc24065d18dbedb5ad1d0afed6eaf60ea44cb2d79f52ab7fb5cd",
+    "/home/toolkit/ELF-equal-length/equal_length/results/readout.csv": "8542020201721737c4767806ea119e2a0771c5e682629e66b1f162149b39d027",
+    "/home/toolkit/ELF-equal-length/equal_length/results/readout.json": "958394bb4519b1c4583909665d5cddc03390f863b8bfcd3424b02989a1e71daf",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.pdf": "2b5547898365d666ed98e804071569ed82fc3a9eac7a4c30881f7c10e9cb768c",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.png": "a407b2102cffea769563015a65a3d1ede11cdcb2338f411ac297e4257e177c01",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference-generation.svg": "00351f03542cc919dafbc8605bb73b3d7e628990c5dd810aecb5d0e02ad7f539",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference_aggregate.csv": "f1ea2e62d5ab050a8ad8ac637f58dc70cea15ba83cdbbc02eda3a74213da75e6",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference_aggregate.json": "6346ff2b3e0bf159cb1529309de4ce3f645e330c0545db049cad9e5faf7a1c22",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference_per_seed.csv": "1f295b1bea93de6087f68cae462ff117c1e72f3420f29f6d0adac0600e1900ba",
+    "/home/toolkit/ELF-equal-length/equal_length/results/reference_per_seed.json": "6974062e89471849e634b34ec3c619dbe9e13a6e86204ceaf8913dc61823bc1d",
+    "/home/toolkit/ELF-equal-length/equal_length/results/scorer_counts.csv": "08c604878171acc6f5554608198867ed62ced01afaf111ec500c1fb20ba71198",
+    "/home/toolkit/ELF-equal-length/equal_length/results/scorer_counts.json": "f5039f654abeee358af5f253796a53b681063f73978746ee192d592e83a00f8c",
+    "/home/toolkit/ELF-equal-length/equal_length/results/source_lengths.csv": "801bf672042cabc59a65e82bedc5946f82f4a314e58992ad32daf3718daad4c0",
+    "/home/toolkit/ELF-equal-length/equal_length/results/source_lengths.json": "64b6eee4e422b4d52ce3ae7d30f4c4a3d19d7fff952face8f00c1a9bb850da31",
+    "/home/toolkit/ELF-equal-length/equal_length/results/stage_times.csv": "f33a154ee636e3cdc029e13b66516ff76f509242a51aa89fcc90a04b3d563f96",
+    "/home/toolkit/ELF-equal-length/equal_length/results/stage_times.json": "acb1b9725fbd41ebeec0767c95ff03c6f48c67199c5dae2e607d9eeb830d5129",
+    "/home/toolkit/ELF-equal-length/equal_length/results/training_summary.csv": "3e004d8f712df5780a955fd1d9eaf3ffea791692ee2e8c537ca93edb8b8cb0f6",
+    "/home/toolkit/ELF-equal-length/equal_length/results/training_summary.json": "04eb5471a560214318a6ed0b4050b40abe321276ea400f5799f6f84c5a460da4",
+    "/home/toolkit/ELF-equal-length/equal_length/student_decoder_contract.json": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b",
+    "/home/toolkit/ELF-equal-length/equal_length/study.json": "ad38e169d0ef6e9487700a368c80dbe6519c4a5c21570e0a17631aa8b65230a5",
+    "/home/toolkit/ELF-equal-length/equal_length/teacher_contract.json": "0e2d935a48d329b70ee97923204b2f83749e35a1b9332833144dcaf93052ef63",
+    "/home/toolkit/ELF-teacher-qualification/teacher_qualification/decision.json": "bba9806ef7d2ef96f6b6814f7d3949f0f0c33b74fd0fad3a388ad2a090d839b5",
+    "/home/toolkit/ELF/GOAL.md": "45be09111894fa371b6aa010521881f8e1466659f64f9fcd4bec761905d6a541",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/completed.json": "69994fda40726cbe856f7db5408420a14ac50212a59bf3a1ea82b3c8c37d225d",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/encoder/manifest.json": "6a970a7aac833562581d4392aee0504fee77ad57bc9657bc85ab4b03bc356dc0",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/evaluation-inputs.json": "ee4cafae244287b77884da62a8bd7819a82b5ff27a1f07fcc1d15dafb07389cb",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/frozen-selection.json": "1e42c1918fc3373592ab363d352f00df7827ea779fe33cb451fd757f045f2b95",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-A/owt_normalization.json": "9cc843dd47f4e376d7c604924ae8197d7e51e2b9e176dd9ff4b926cca2f9bf86",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/completed.json": "4296d163177cfcf497863cfc3af96040cc60142ff835e47a3f0e7b1802b2879a",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/encoder/manifest.json": "eef96e578bd8e48b660c046f9d7362487c79f5c5a46bca3621ac3ce5d0f8244f",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/evaluation-inputs.json": "1d6d577796b9f4f31d7df5751312c03641499ac095e5b081068a8ddf00e5e3b1",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/frozen-selection.json": "876c56ba34e30f3e6b7b91740add9b3be475aae203521c0c00ecc1e874a1dd06",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-B/owt_normalization.json": "a03ceec8196fcceefe72a2d061941b46922056aafbf87a437520998983e21f55",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/completed.json": "1a1554c6af19e1bbcd79fb26814727145283ba68e74a478da6ab70284e8cbce5",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/encoder/manifest.json": "ca82c120e44216bf0430a5ea8a6f82410a40621f489978e747680eef59ecda2f",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/evaluation-inputs.json": "db79c96f5e57fd6a54d4c7c7b0d4ed203efadaabacab17438322276cc11f498f",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/frozen-selection.json": "2dacaf144381bd198dba6c3fd965cf88cd4f50642ef244c13172c04fc1c8ee8f",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/T5-11B-C/owt_normalization.json": "50f6408fd63d2476b0718fbe9704f463257991c8c8c82e76d90ba04cf35ee65f",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/all-frozen-selections.json": "0d9a727a31f2cd62e5d51b4ea5d2076c4caa3527d16e9c22b0a615a4063d961d",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-final.json": "345ad1ef015e7cbe4a4ed3c83c17b7ede0fc61b46af78bf07107328d9640ce08",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-final.json": "a76f82bc1bcba4e86a86683a2760dfde6136d637139f008d51da259debdc747e",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-C-elf-final.json": "3033800e0a462a543fd1e1e5fa10ebb3f2b6b1ac65df53ef2a8cff773dd2fd25",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/fast-resume-validation-20261109-v1.json": "7ce54de9e1d433322afedac45f3a42219a52cd76f4a38baea46c1230075234ca",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/qualitative_review.json": "f36bac2776dccf5866644ca070da50b81db1fdae9c3d609eea126dc735941109",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/resume-loader-investigation-20261109-v6.json": "0b9c9341943518ed6654a41d2144158dbdea39ffc7a66e3d47b72a8640fff5c8",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/scheduler-final.json": "ee46302917f7cdc10c660bf7dcf1aa52c461205b2685a7e653227c4676dfceea",
+    "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/submission.json": "26a158c7d9fdbefeceb96066b8003ee73483ca8d9888b6a7c7e05a8cb70ad537",
+    "/home/toolkit/ELF/artifacts/shared/c4_normalization.json": "230b966cbec44be9cd6a79a0c3d02a3b075f76eec0b75cdc4b271f7d87725c17"
+  },
+  "status": "passed",
+  "version": 2
+}
