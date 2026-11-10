@@ -9,11 +9,11 @@
     "second_epoch_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
     "terminal_old_allocation_evidence": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-infrastructure-recovery-20261109T213225Z-terminal.json"
   },
-  "allocated_gpu_hours_as_of_observation": 911.307221631111,
-  "latest_progress_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T043640Z.json",
-  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261110T043625Z.json",
+  "allocated_gpu_hours_as_of_observation": 957.3276833177777,
+  "latest_progress_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T063143Z.json",
+  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261110T063128Z.json",
   "next_operational_check": "Monitor all three actual running jobs through 95090 ELF updates and automatic guidance screening. Jointly freeze all six guidance selections before any confirmation; finish final audits, scientific report and method_selection.json.",
-  "observed_utc": "2026-11-10T04:36:40.902083+00:00",
+  "observed_utc": "2026-11-10T06:31:43.987359+00:00",
   "post_resume_progress_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json",
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-20261109-progress-observation.json",
@@ -30,7 +30,7 @@
   },
   "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-queued-task-progress-20261109T211825Z.json",
   "resume_traversal_estimate_scope": "Direct all-rank queued task and exact sample-ID evidence. C subsequently finished traversal; B old traversal estimate was superseded by owner-authorized operational recovery. Earlier rchar-only estimates are preserved but superseded.",
-  "scope": "All three 10B adaptations complete. A/B/C post-resume checkpoint audits passed; B next-epoch sample order was verified. All three crossed their second complete epochs at update 38,036; all metric rows through the timing cutoff are finite. Latest timing observation has updates 62,900/46,800/63,700. Full 95,090-update ELF training, screening, confirmation, final audits and interpretation remain pending.",
+  "scope": "All three 10B adaptations complete. A/B/C post-resume checkpoint audits passed; B next-epoch sample order was verified. All three crossed their second complete epochs at update 38,036; all metric rows through the timing cutoff are finite. Latest timing observation has updates 70,900/55,000/71,800. Full 95,090-update ELF training, screening, confirmation, final audits and interpretation remain pending.",
   "second_epoch_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-second-epoch-observation.json",
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
