@@ -9,42 +9,42 @@
     "second_epoch_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
     "terminal_old_allocation_evidence": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-infrastructure-recovery-20261109T213225Z-terminal.json"
   },
-  "allocated_gpu_hours_as_of_observation": 1050.371134562222,
-  "latest_progress_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T102420Z.json",
-  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261110T102347Z.json",
+  "allocated_gpu_hours_as_of_observation": 1076.4472079955553,
+  "latest_progress_observation": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T112931Z.json",
+  "latest_runtime_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/runtime-estimate-20261110T112906Z.json",
   "live_epoch_progress": {
     "arms": {
       "T5-11B-A": {
         "current_training_epoch": 5,
-        "epoch": 4.579871700494269,
-        "metric_file_updated_utc": "2026-11-10T10:23:37.988065+00:00",
+        "epoch": 4.816489641392365,
+        "metric_file_updated_utc": "2026-11-10T11:28:17.847650+00:00",
         "metrics_from_current_invocation": true,
         "state": "running",
-        "step": 87100
+        "step": 91600
       },
       "T5-11B-B": {
-        "current_training_epoch": 4,
-        "epoch": 3.764854348511936,
-        "metric_file_updated_utc": "2026-11-10T10:24:19.858429+00:00",
+        "current_training_epoch": 5,
+        "epoch": 4.006730465874435,
+        "metric_file_updated_utc": "2026-11-10T11:29:11.499041+00:00",
         "metrics_from_current_invocation": true,
         "state": "running",
-        "step": 71600
+        "step": 76200
       },
       "T5-11B-C": {
         "current_training_epoch": 5,
-        "epoch": 4.627195288673888,
-        "metric_file_updated_utc": "2026-11-10T10:23:54.374649+00:00",
+        "epoch": 4.863813229571985,
+        "metric_file_updated_utc": "2026-11-10T11:28:30.017579+00:00",
         "metrics_from_current_invocation": true,
         "state": "running",
-        "step": 88000
+        "step": 92500
       }
     },
-    "observed_utc": "2026-11-10T10:24:20.494378+00:00",
+    "observed_utc": "2026-11-10T11:29:31.924114+00:00",
     "scope": "Live optimizer and epoch observations; the retained checkpoint and sampled-order audits keep their stated scope.",
-    "source_progress_snapshot": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T102420Z.json"
+    "source_progress_snapshot": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/interim-progress-20261110T112931Z.json"
   },
   "next_operational_check": "Monitor all three actual running jobs through 95090 ELF updates and automatic guidance screening. Jointly freeze all six guidance selections before any confirmation; finish final audits, scientific report and method_selection.json.",
-  "observed_utc": "2026-11-10T10:24:20.494378+00:00",
+  "observed_utc": "2026-11-10T11:29:31.924114+00:00",
   "post_resume_progress_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-resume-20261109-progress-observation.json",
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-20261109-progress-observation.json",
@@ -61,7 +61,7 @@
   },
   "resume_traversal_estimate": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-resume-queued-task-progress-20261109T211825Z.json",
   "resume_traversal_estimate_scope": "Direct all-rank queued task and exact sample-ID evidence. C subsequently finished traversal; B old traversal estimate was superseded by owner-authorized operational recovery. Earlier rchar-only estimates are preserved but superseded.",
-  "scope": "All three 10B adaptations complete. A/B/C post-resume checkpoint audits passed; B next-epoch sample order was verified. All three crossed their second complete epochs at update 38,036; all metric rows through the timing cutoff are finite. Latest timing observation has updates 87,100/71,500/87,900. Full 95,090-update ELF training, screening, confirmation, final audits and interpretation remain pending. Live training epochs out of five are 5/4/5.",
+  "scope": "All three 10B adaptations complete. A/B/C post-resume checkpoint audits passed; B next-epoch sample order was verified. All three crossed their second complete epochs at update 38,036; all metric rows through the timing cutoff are finite. Latest timing observation has updates 91,600/76,100/92,500. Full 95,090-update ELF training, screening, confirmation, final audits and interpretation remain pending. Live training epochs out of five are 5/5/5.",
   "second_epoch_observations": {
     "T5-11B-A": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-A-elf-second-epoch-observation.json",
     "T5-11B-B": "/home/toolkit/ELF/artifacts/fluency_equal_length_11b_20261106/report/T5-11B-B-elf-second-epoch-observation.json",
