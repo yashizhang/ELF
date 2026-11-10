@@ -239,7 +239,7 @@
   },
   {
     "account": "snow.research.er",
-    "allocated_gpu_hours": 118.94634786,
+    "allocated_gpu_hours": 134.5224081577778,
     "arm": "T5-11B-B",
     "endedOn": null,
     "exitCode": null,
