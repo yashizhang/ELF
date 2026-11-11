@@ -11,12 +11,13 @@ from t5_adaptation.pipeline import make_elf_config, require_json, run_stage
 from .evaluation import prepare, freeze_all
 
 
-def confirm(arm, shared, root, distributed):
+def confirm(arm, shared, root, distributed, study="equal_length", arms=None):
     out = root / arm
     assert (root / "all-frozen-selections.json").exists()
-    freeze_all(root)  # Verify retained hashes; never select after confirmation.
+    plan = ROOT / study / "guidance-plan.json"
+    freeze_all(root, arms, plan)  # Verify retained hashes; never select after confirmation.
     evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),
-        "--inputs", str(out / "evaluation-inputs.json"), "--plan", str(ROOT / "equal_length/guidance-plan.json"),
+        "--inputs", str(out / "evaluation-inputs.json"), "--plan", str(plan),
         "--selection", str(out / "frozen-selection.json"), "--phase", "confirmation"]
     run_stage("confirmation", evaluation, out,
               lambda: require_json(out / "confirmation_job_completed.json", "state", "completed"))
@@ -28,12 +29,18 @@ def confirm(arm, shared, root, distributed):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--arm", required=True, choices=["T5-11B-A", "T5-11B-B", "T5-11B-C"])
+    parser.add_argument("--arm", required=True)
+    parser.add_argument("--study", choices=["equal_length", "method_b_losses"], default="equal_length")
     parser.add_argument("--shared", required=True)
     parser.add_argument("--root", required=True)
     parser.add_argument("--phase", choices=["production", "confirmation"], default="production")
     parser.add_argument("--resume-validation")
     args = parser.parse_args()
+    if args.study == "method_b_losses":
+        from method_b_losses.losses import ARMS
+    else:
+        from .objective import ARMS
+    assert args.arm in ARMS
     shared, root = Path(args.shared).resolve(), Path(args.root).resolve()
     out, arm = root / args.arm, args.arm
     if args.resume_validation:
@@ -50,11 +57,11 @@ def main():
     with preparation_lock(out / "pipeline.lock"):
         atomic_json(out / "runtime.json", runtime_info())
         if args.phase == "confirmation":
-            confirm(arm, shared, root, distributed)
+            confirm(arm, shared, root, distributed, args.study, ARMS)
             return
         adaptation = out / "adaptation"
         run_stage("adaptation", distributed + ["-m", "equal_length.train", "--config",
-                  str(ROOT / f"equal_length/configs/{arm.lower()}.yml"), "--shared", str(shared),
+                  str(ROOT / f"{args.study}/configs/{arm.lower()}.yml"), "--shared", str(shared),
                   "--output", str(adaptation), "--teacher", str(root / "teacher")], out,
                   lambda: require_json(adaptation / "latest.json", "final", True))
         run_stage("export", [python, "-m", "equal_length.export", "--checkpoint", str(adaptation / "latest.pt"),
@@ -90,7 +97,7 @@ def main():
         prepare(arm, shared, root)
         evaluation = distributed + ["-m", "guidance_sweep.run", "--arm", arm, "--root", str(root),
                                     "--inputs", str(out / "evaluation-inputs.json"), "--plan",
-                                    str(ROOT / "equal_length/guidance-plan.json"),
+                                    str(ROOT / args.study / "guidance-plan.json"),
                                     "--selection", str(out / "frozen-selection.json")]
         run_stage("screening", evaluation + ["--phase", "screening"], out,
                   lambda: require_json(out / "screening_job_completed.json", "state", "completed"))

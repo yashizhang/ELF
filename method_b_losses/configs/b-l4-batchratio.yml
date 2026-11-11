@@ -1,0 +1,4 @@
+base_config: method_b_losses/configs/common.yml
+arm: B-L4-BatchRatio
+loss_id: B-L4-BatchRatio
+anchor_root: /home/toolkit/ELF/artifacts/method_b_five_losses/anchors

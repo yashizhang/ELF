@@ -1,0 +1,4 @@
+base_config: method_b_losses/configs/common.yml
+arm: B-L3-CorpusHinge
+loss_id: B-L3-CorpusHinge
+anchor_root: /home/toolkit/ELF/artifacts/method_b_five_losses/anchors

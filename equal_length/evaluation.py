@@ -38,7 +38,7 @@ def prepare(arm, shared, root):
         atomic_json(path, inputs)
 
 
-def freeze(arm, root):
+def freeze(arm, root, plan=None):
     out = root / arm
     inputs = out / "evaluation-inputs.json"
     completed = read_json(out / "screening_job_completed.json")
@@ -62,15 +62,15 @@ def freeze(arm, root):
         return
     assert not (out / "confirmation").exists(), "Cannot freeze after seeing confirmation"
     atomic_json(output, {"arms": {arm: selections}, "inputs_sha256": file_hash(inputs),
-                         "plan_sha256": file_hash(ROOT / "equal_length/guidance-plan.json"),
+                         "plan_sha256": file_hash(plan or ROOT / "equal_length/guidance-plan.json"),
                          "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
                          "scope": "Both samplers for this model; independent of other model outcomes",
                          "confirmation_started": False})
 
 
-def freeze_all(root):
+def freeze_all(root, arms=None, plan=None):
     """Retain the original study's freeze-before-any-confirmation boundary."""
-    arms = ("T5-11B-A", "T5-11B-B", "T5-11B-C")
+    arms = arms or ("T5-11B-A", "T5-11B-B", "T5-11B-C")
     path = root / "all-frozen-selections.json"
     if path.exists():
         record = read_json(path)
@@ -82,10 +82,10 @@ def freeze_all(root):
         assert read_json(root / arm / "screening_workflow_completed.json")["state"] == "completed"
         assert not (root / arm / "confirmation").exists(), "Cannot freeze after any confirmation"
     for arm in arms:
-        freeze(arm, root)
+        freeze(arm, root, plan)
     record = {"arms": {arm: file_hash(root / arm / "frozen-selection.json") for arm in arms},
               "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
-              "scope": "All six arm/sampler selections frozen before any confirmation job"}
+              "scope": f"All {2 * len(arms)} arm/sampler selections frozen before any confirmation job"}
     atomic_json(path, record)
     return record
 

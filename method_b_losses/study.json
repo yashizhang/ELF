@@ -1,0 +1,151 @@
+{
+  "account": "snow.research.er",
+  "arms": [
+    "B-L1-NLL",
+    "B-L2-SourceHinge",
+    "B-L3-CorpusHinge",
+    "B-L4-BatchRatio",
+    "B-L5-BatchRatioHinge"
+  ],
+  "artifact_root": "/home/toolkit/ELF/artifacts/method_b_five_losses",
+  "auxiliary_updates": 4768,
+  "base_commit": "78c214094b6de84dea3c583bfc6e67fe4bb45144",
+  "baseline_audit": {
+    "path": "/home/toolkit/ELF/artifacts/method_b_five_losses/baseline-reuse-audit.json",
+    "sha256": "4caec4f0cc36d4c94fabc115457dc692d2949062df5da0a14c4d425da71e3baf"
+  },
+  "baseline_decision": "Use the GOAL.md mathematical-mismatch exception: run L2 from original T5-small initialization under the same new protocol. Historical B remains separate and unchanged.",
+  "baseline_reused": false,
+  "common_config": {
+    "activation_checkpointing": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "cadence": 8,
+    "calibration_sequences": 4096,
+    "corruption_seed": 1729,
+    "diagnostic_examples": 16,
+    "diagnostic_positions": [
+      1000000000,
+      3000000000,
+      10000000000
+    ],
+    "epsilon": 1e-08,
+    "fluency_lambda": 0.05,
+    "global_batch_size": 512,
+    "grad_accum_steps": 1,
+    "gradient_diagnostic_every": 1000,
+    "learning_rate": 0.0001,
+    "local_batch_size": 64,
+    "log_every": 25,
+    "max_grad_norm": 1.0,
+    "mean_noise_span_length": 3.0,
+    "min_learning_rate": 1e-05,
+    "noise_density": 0.15,
+    "nominal_budget": 10000000000,
+    "nominal_length": 512,
+    "num_workers": 8,
+    "parents_per_rank": 1,
+    "sampling_seed": 2718,
+    "save_every": 500,
+    "seed": 42,
+    "source_length": 568,
+    "warmup_steps": 500,
+    "weight_decay": 0.01,
+    "world_size": 8
+  },
+  "corpus_anchor": {
+    "count": 4096,
+    "prefix_examples": 19531264,
+    "seed": 314159,
+    "split": "train"
+  },
+  "data_manifests": {
+    "c4/train/manifest.json": "57b51a1f21f84fe079660ffe6c4474f25907f9562fabeeab8917ff0bd3031940",
+    "c4/validation/manifest.json": "c7c78766e257941e6f4ba0f207cdb49f872e25604cd22c3b7277458ef34c5df8",
+    "owt_manifest.json": "114d25c6ca5d2811e8406d3b427feca1cca7266d12af0d435aeb7de68e03a643"
+  },
+  "epsilon": 1e-08,
+  "estimator": "B",
+  "formulas": {
+    "B-L1-NLL": "c",
+    "B-L2-SourceHinge": "relu(c-a)",
+    "B-L3-CorpusHinge": "relu(c-m_D)",
+    "B-L4-BatchRatio": "c/(m_B+1e-8)",
+    "B-L5-BatchRatioHinge": "relu((c-m_B)/(m_B+1e-8))"
+  },
+  "goal": {
+    "path": "/home/toolkit/ELF-method-b-five-losses/GOAL.md",
+    "sha256": "608813fdcb804a7af9f4eb9a892fd13f390c0bf604c380b939e7272f280c44fd"
+  },
+  "guidance_plan": {
+    "path": "/home/toolkit/ELF-method-b-five-losses/method_b_losses/guidance-plan.json",
+    "sha256": "649a61e3e69b846585d5a1436bb4fbc67ce13c54f9b46e50b6cba6e1318c44f8"
+  },
+  "historical_qualification": {
+    "path": "/home/toolkit/ELF-method-b-five-losses/teacher_qualification/decision.json",
+    "sha256": "bba9806ef7d2ef96f6b6814f7d3949f0f0c33b74fd0fad3a388ad2a090d839b5"
+  },
+  "lambda": 0.05,
+  "normalization": {
+    "path": "/home/toolkit/ELF/artifacts/shared/c4_normalization.json",
+    "sha256": "230b966cbec44be9cd6a79a0c3d02a3b075f76eec0b75cdc4b271f7d87725c17"
+  },
+  "production_arms": [
+    "B-L1-NLL",
+    "B-L2-SourceHinge",
+    "B-L3-CorpusHinge",
+    "B-L4-BatchRatio",
+    "B-L5-BatchRatioHinge"
+  ],
+  "production_bitwise_replay_established": false,
+  "production_resources": {
+    "cpu": 64,
+    "gpu_model": "H100",
+    "gpus": 8,
+    "ram_gb": 512
+  },
+  "ratio_anchor": {
+    "scope": "512 complete optimizer-minibatch sources",
+    "source_visits": 2441216
+  },
+  "retained_contracts": {
+    "decoder_contract_verification.json": {
+      "path": "/home/toolkit/ELF-method-b-five-losses/equal_length/decoder_contract_verification.json",
+      "sha256": "524e829e37374e130a8e1621fc9a68fbbd309f4c5c27694cad000efd373ebb04"
+    },
+    "qualification.json": {
+      "path": "/home/toolkit/ELF-method-b-five-losses/equal_length/qualification.json",
+      "sha256": "987ded65a0e9e2416963a6a9c12b5b2252e7cfe1b9a59a9723a4175a2603f5f5"
+    },
+    "student_decoder_contract.json": {
+      "path": "/home/toolkit/ELF-method-b-five-losses/equal_length/student_decoder_contract.json",
+      "sha256": "e5f68f3c129f703374b128d445deb42113ed4b9c4cadfc48688f4f148ae8fd4b"
+    },
+    "teacher_contract.json": {
+      "path": "/home/toolkit/ELF-method-b-five-losses/equal_length/teacher_contract.json",
+      "sha256": "0e2d935a48d329b70ee97923204b2f83749e35a1b9332833144dcaf93052ef63"
+    }
+  },
+  "shared": "/home/toolkit/ELF/artifacts/shared",
+  "source_examples": 19531264,
+  "student": {
+    "id": "google-t5/t5-small",
+    "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+  },
+  "student_manifest": {
+    "path": "/home/toolkit/ELF/artifacts/shared/t5/manifest.json",
+    "sha256": "26229f61c0166fc05010e8787b40a51457a593065ab5c8aa0b1aa73dfa2dbd20"
+  },
+  "teacher": {
+    "id": "google/t5-xxl-lm-adapt",
+    "revision": "6c6b847840f37e14a9453aa62df422d7bb3601e5"
+  },
+  "teacher_checkpoint": {
+    "path": "/home/toolkit/ELF/artifacts/teacher_qualification_11b_20261106/teacher/pytorch_model.bin",
+    "sha256": "cd0e2b5cfa7619c3b2b23288e2d2768ee64c6b3e8e25e909e78eba589f70145a"
+  },
+  "updates": 38147,
+  "version": 1
+}

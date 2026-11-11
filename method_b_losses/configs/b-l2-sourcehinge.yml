@@ -1,0 +1,4 @@
+base_config: method_b_losses/configs/common.yml
+arm: B-L2-SourceHinge
+loss_id: B-L2-SourceHinge
+anchor_root: /home/toolkit/ELF/artifacts/method_b_five_losses/anchors

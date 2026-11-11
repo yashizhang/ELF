@@ -38,7 +38,12 @@ def validate(cfg, device):
         betas=[.9, .999], epsilon=1e-8, weight_decay=.01, max_grad_norm=1.)
     for k, value in required.items():
         assert cfg[k] == value, (k, cfg[k], value)
-    assert cfg["arm"] in ARMS and not any(k in cfg for k in ("alpha", "baseline_decay", "sigreg_lambda"))
+    if "loss_id" in cfg:
+        from method_b_losses.losses import ARMS as losses
+        assert cfg["arm"] == cfg["loss_id"] and cfg["loss_id"] in losses
+    else:
+        assert cfg["arm"] in ARMS
+    assert not any(k in cfg for k in ("alpha", "baseline_decay", "sigreg_lambda"))
 
 
 def build(cfg, shared, teacher_path, device, smoke=False, existing_scorer=None):
@@ -52,7 +57,15 @@ def build(cfg, shared, teacher_path, device, smoke=False, existing_scorer=None):
     model = T5ForConditionalGeneration.from_pretrained(shared / "t5").to(device)
     assert state_hash(model.state_dict()) == decoder["initial_full_state_hash"]
     tok = AutoTokenizer.from_pretrained(shared / "t5")
-    objective = FluencyObjective(model, tok, cfg["arm"], norm["mean"], norm["std"], cfg["cadence"], cfg["fluency_lambda"]).to(device).train()
+    if "loss_id" in cfg:
+        from method_b_losses.anchors import AnchorCache
+        from method_b_losses.losses import ARMS as losses
+        from method_b_losses.objective import LossObjective
+        anchors = AnchorCache(cfg["anchor_root"], ratio=not smoke and cfg["loss_id"] in losses[3:])
+        objective = LossObjective(model, tok, cfg["loss_id"], norm["mean"], norm["std"],
+            cfg["cadence"], cfg["fluency_lambda"], anchors, online_anchors=smoke).to(device).train()
+    else:
+        objective = FluencyObjective(model, tok, cfg["arm"], norm["mean"], norm["std"], cfg["cadence"], cfg["fluency_lambda"]).to(device).train()
     teacher_contract = read_json(ROOT / "equal_length/teacher_contract.json")
     if existing_scorer is None:
         teacher = PrefixFreeScorer(load_teacher(teacher_path, device, torch.float32), len(tok))
@@ -67,6 +80,10 @@ def build(cfg, shared, teacher_path, device, smoke=False, existing_scorer=None):
         "teacher_contract_sha256": file_hash(ROOT / "equal_length/teacher_contract.json"),
         "decoder_contract_sha256": file_hash(ROOT / "equal_length/student_decoder_contract.json"),
         "study_sha256": file_hash(ROOT / "equal_length/study.json"), "implementation": runtime_hashes()}
+    if "loss_id" in cfg:
+        from method_b_losses.prepare import runtime_hashes as loss_hashes
+        identity.update(loss_id=cfg["loss_id"], anchor_hashes=anchors.identity,
+            study_sha256=file_hash(ROOT / "method_b_losses/study.json"), implementation=loss_hashes())
     return objective, tok, dataset, identity, scorer
 
 
@@ -142,8 +159,13 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     objective, tokenizer, data, identity, scorer = build(cfg, shared, Path(args.teacher), device, bool(args.smoke_updates))
     if not args.smoke_updates:
-        decision = read_json(out.parents[1] / "equal_length_qualification.json")
-        assert decision["status"] == "PASS" and decision["implementation"] == runtime_hashes()
+        if "loss_id" in cfg:
+            from method_b_losses.prepare import runtime_hashes as loss_hashes
+            decision = read_json(out.parents[1] / "smoke/report.json")
+            assert decision["status"] == "passed" and decision["implementation"] == loss_hashes()
+        else:
+            decision = read_json(out.parents[1] / "equal_length_qualification.json")
+            assert decision["status"] == "PASS" and decision["implementation"] == runtime_hashes()
     if (out / "identity.json").exists():
         assert read_json(out / "identity.json") == identity
     if rank() == 0:
@@ -213,7 +235,8 @@ def main():
         # Retain a compact summary of every update, including the seven native
         # updates between auxiliary decisions. Text/IDs stay in fixed diagnostics.
         names = [k for k in ("native_ce", "cost", "active_hinge", "source_nll", "candidate_nll", "nll_difference",
-                 "auxiliary", "content_length", "raw_rms", "normalized_rms", "noise_std", "injected_gradient_norm", "cost_plus", "cost_minus") if k in result]
+                 "auxiliary", "weighted_auxiliary", "above_source", "above_corpus", "above_batch", "corpus_mean", "optimizer_batch_mean",
+                 "content_length", "raw_rms", "normalized_rms", "noise_std", "injected_gradient_norm", "cost_plus", "cost_minus") if k in result]
         values = torch.stack([result[k].detach().float() for k in names])
         dist.all_reduce(values)
         actual_calls = torch.tensor([scorer.calls, scorer.tokens], device=device, dtype=torch.long)
@@ -233,6 +256,9 @@ def main():
             "scorer_calls_this_invocation_global": actual_calls[0].item(), "scorer_tokens_this_invocation_global": actual_calls[1].item(),
             "invocation_start_update": start, "invocation_id": invocation_id,
             "gradient_clipped": norm.item() > 1., **variance}
+        if "active_hinge" in entry:
+            entry["hinge_active_update"] = entry["active_hinge"] > 0
+        entry["source_anchor_cache_hits_this_invocation_local_rank0"] = scorer.cache_hits
         if rank() == 0:
             append_json(out / "train.jsonl", entry)
             atomic_json(out / "status.json", {"state": "running", **entry})

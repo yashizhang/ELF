@@ -28,7 +28,9 @@ def diagnose(objective, scorer, shared, cfg, device, out, update):
                 "candidate_ids": candidates, "source_text": objective.tokenizer.decode(source, skip_special_tokens=False, clean_up_tokenization_spaces=False),
                 "candidate_texts": texts, "canonical_ids": [scorer.tokenizer.encode(x, add_special_tokens=False) for x in texts],
                 "native_ce": ce.item(), "cost": values["cost"].item(), "source_nll": values["source_nll"].item(),
-                "candidate_nll": values["candidate_nll"].item(), "active_hinge": values["active_hinge"].item(),
+                "candidate_nll": values["candidate_nll"].item(),
+                **{key: values[key].item() for key in ("active_hinge", "weighted_auxiliary", "above_source", "above_corpus", "above_batch", "corpus_mean", "optimizer_batch_mean") if key in values},
+                "batch_anchor_scope": "fixed held-out 512-source diagnostic minibatch" if "loss_id" in cfg else None,
                 "student_mode": "normal evaluation", "auxiliary_noise": "0.95h+0.10epsilon; fixed example stream across milestones"})
         gathered = [None] * world_size()
         dist.all_gather_object(gathered, rows)

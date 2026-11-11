@@ -35,7 +35,7 @@ def main():
     model = T5ForConditionalGeneration.from_pretrained(shared / "t5")
     tokenizer = AutoTokenizer.from_pretrained(shared / "t5")
     norm, cfg = read_json(shared / "c4_normalization.json"), identity["config"]
-    objective = FluencyObjective(model, tokenizer, cfg["arm"], norm["mean"], norm["std"],
+    objective = FluencyObjective(model, tokenizer, "T5-11B-B" if "loss_id" in cfg else cfg["arm"], norm["mean"], norm["std"],
         **{k: cfg[k] for k in ("fluency_lambda", "cadence")})
     objective.load_state_dict(payload["model"], strict=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
