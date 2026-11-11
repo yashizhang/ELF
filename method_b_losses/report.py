@@ -25,6 +25,31 @@ from .losses import ARMS
 from .prepare import runtime_hashes
 
 
+def smoke_summary(smoke):
+    """Use the slowest rank per update, since each update synchronizes ranks."""
+    assert smoke["teacher_hash_before"] == smoke["teacher_hash_after"]
+    assert smoke["global_source_count"] == 512 and smoke["unequal_count_global_mean"] == 256.5
+    rows = []
+    for arm in ARMS:
+        workers = [w["arms"][arm] for w in smoke["workers"]]
+        assert len(workers) == 8 and all(w["exact_next_update_replay"] for w in workers)
+        assert all([u["step"] for u in w["updates"]] == list(range(1, 17)) for w in workers)
+        elapsed = [max(w["updates"][i]["complete_update_seconds"] for w in workers) for i in range(16)]
+        ordinary = [elapsed[i-1] for i in range(2, 17) if i % 8]
+        auxiliary = [elapsed[i-1] for i in (8, 16)]
+        normal_mean, auxiliary_mean = math.fsum(ordinary)/len(ordinary), math.fsum(auxiliary)/2
+        rows.append({"arm": arm, "normal_update_seconds_mean": normal_mean,
+            "auxiliary_update_seconds_mean": auxiliary_mean,
+            "sparse_schedule_seconds_estimate": (7*normal_mean+auxiliary_mean)/8,
+            "peak_allocated_bytes_any_rank": max(w["peak_memory_bytes"] for w in workers),
+            "positive_fixture_routes_all_nonzero": all(all(v > 0 for v in w["fixtures"]["positive_fixture_routes"].values()) for w in workers),
+            "st_direct_max_error": max(w["fixtures"]["st_direct_max_error"] for w in workers),
+            "eight_rank_exact_resume": True,
+            "ratio_source_scoring": "online exact 512-source scoring included; production uses shared immutable cache" if arm in ARMS[3:] else "not required",
+            "scope": "Disposable 16-update test; max rank per update; first update excluded from ordinary mean; includes forward/backward/optimizer, excludes loading, fixtures and resume replay. Full allocation cost is counted separately."})
+    return rows
+
+
 def training_summary(updates, evidence):
     summaries = []
     for arm in ARMS:
@@ -108,6 +133,7 @@ def main():
         return
     smoke = read_json(smoke_path)
     assert set(smoke["arms"]) == set(ARMS) and smoke["implementation"] == runtime_hashes()
+    tables(destination, "smoke_summary", smoke_summary(smoke))
     lengths, length_summaries, length_audit = audit_selected_lengths(shared, smoke, updates, arms=ARMS)
     tables(evidence, "selected_sources", lengths)
     tables(destination, "source_lengths", length_summaries)
