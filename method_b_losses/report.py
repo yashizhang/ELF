@@ -57,6 +57,23 @@ def training_summary(updates, evidence):
         if not group:
             continue
         aux = [r for r in group if r["updates"] % 8 == 0]
+        for row in aux:
+            c, a, cost = row["candidate_nll"], row["source_nll"], row["cost"]
+            assert all(math.isfinite(v) for v in (c, a, cost)) and c > 0 and a > 0 and cost >= 0
+            assert math.isclose(row["weighted_auxiliary"], .4*cost, abs_tol=2e-6)
+            for field in ("above_source", "above_corpus", "above_batch"):
+                if field in row:
+                    assert 0 <= row[field] <= 1 and (8*row[field]).is_integer()
+            if arm == ARMS[0]:
+                assert math.isclose(cost, c, abs_tol=2e-6)
+            elif arm == ARMS[3]:
+                assert math.isclose(cost, c/(row["optimizer_batch_mean"]+1e-8), abs_tol=2e-6)
+            else:
+                threshold = a if arm == ARMS[1] else row["corpus_mean"] if arm == ARMS[2] else row["optimizer_batch_mean"]
+                lower = max(0., c-threshold)/(threshold+1e-8) if arm == ARMS[4] else max(0., c-threshold)
+                assert cost + 2e-6 >= lower  # Mean of hinges, not hinge of the rank mean.
+                activity = "above_source" if arm == ARMS[1] else "above_corpus" if arm == ARMS[2] else "above_batch"
+                assert row["active_hinge"] == row[activity]
         prior, numerator = 0, []
         for row in group:
             numerator.append((row["native_target_tokens"] - prior) * row["native_ce"])
