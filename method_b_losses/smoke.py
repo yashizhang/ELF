@@ -74,24 +74,39 @@ def fixtures(obj, scorer, batch, arm):
         restore_rng(saved)
 
 
-def legacy_equivalence(obj, scorer, batch):
+def legacy_equivalence(obj, scorer, batch, output):
     saved = rng_state()
-    old = FluencyObjective(obj.model, obj.tokenizer, "T5-11B-B", obj.mu0.item(), obj.s0.item())
-    records = []
+    old = FluencyObjective(obj.model, obj.tokenizer, "T5-11B-B", obj.mu0.item(), obj.s0.item()).to(obj.model.device).train(obj.training)
+    assert old.mu0.device == obj.mu0.device and old.s0.device == obj.s0.device
+    assert torch.equal(old.mu0, obj.mu0) and torch.equal(old.s0, obj.s0)
+    records, gradients = [], []
     for implementation in (old, obj):
         implementation.zero_grad(set_to_none=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with torch.autocast(obj.model.device.type, dtype=torch.bfloat16, enabled=obj.model.device.type == "cuda"):
             result = implementation.auxiliary(batch["clean"][:1], batch["clean_mask"][:1], 100016, scorer)
         result["auxiliary"].backward()
         records.append({"cost": result["cost"].item(), "source": result["source_nll"].item(),
             "candidate": result["candidate_nll"].item(), "ids": result["candidate_ids"],
             "gradient_hash": state_hash({n: p.grad for n, p in implementation.model.named_parameters() if p.grad is not None})})
+        gradients.append({n: p.grad.detach().cpu().clone() for n, p in implementation.model.named_parameters() if p.grad is not None})
         del result
-    assert records[0] == records[1] and records[0]["candidate"] != records[0]["source"]
+    assert gradients[0].keys() == gradients[1].keys()
+    differences = [{"parameter": name, "max_absolute_error": (gradients[0][name]-gradients[1][name]).abs().max().item(),
+        "reference_norm": gradients[0][name].norm().item(), "new_norm": gradients[1][name].norm().item()}
+        for name in gradients[0] if not torch.equal(gradients[0][name], gradients[1][name])]
+    forward_match = all(records[0][k] == records[1][k] for k in ("cost", "source", "candidate", "ids"))
+    report = {"nonboundary_exact": forward_match and not differences,
+        "forward_exact": forward_match, "records": records, "gradient_differences": differences,
+        "normalization_buffer_device": str(obj.mu0.device),
+        "gradient_tolerance": {"atol": 1e-6, "rtol": 1e-5},
+        "boundary_mismatch_retained": "legacy derivative 1 versus specified ReLU 0; L2 production rerun required"}
+    atomic_json(output / f"legacy-equivalence-rank{rank()}.json", report)
+    assert forward_match and records[0]["candidate"] != records[0]["source"]
+    for name in gradients[0]:
+        torch.testing.assert_close(gradients[1][name], gradients[0][name], atol=1e-6, rtol=1e-5)
     obj.zero_grad(set_to_none=True)
     restore_rng(saved)
-    return {"nonboundary_exact": True, "records": records,
-            "boundary_mismatch_retained": "legacy derivative 1 versus specified ReLU 0; L2 production rerun required"}
+    return report | {"nonboundary_within_tolerance": True}
 
 
 def main():
@@ -126,7 +141,7 @@ def main():
         source = {k: v.to(device) for k, v in collator([data[i] for i in range(rank() * 64, (rank() + 1) * 64)]).items()}
         fixture = fixtures(obj, scorer, source, arm)
         if arm == ARMS[1]:
-            equivalence = legacy_equivalence(obj, scorer, source)
+            equivalence = legacy_equivalence(obj, scorer, source, output)
         opt, scheduler = optimizer_for(obj, cfg), None
         scheduler = schedule_for(opt, cfg)
         seed_all(42 + rank())

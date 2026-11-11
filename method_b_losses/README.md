@@ -56,3 +56,17 @@ release for anchor/production recovery, and restores identity-checked checkpoint
 A corrected disposable smoke may use a new committed release. Actual commands,
 job specifications, scheduler attempts, source revisions and stage logs are
 retained under `artifacts/method_b_five_losses/`.
+
+Audit available evidence without claiming completion, then run full verification
+and plot the final measured results after all stages finish:
+
+```bash
+/home/toolkit/ELF/.venv/bin/python -m method_b_losses.report
+/home/toolkit/ELF/.venv/bin/python -m method_b_losses.report --complete
+/home/toolkit/ELF/artifacts/guidance_sweep_20261015/report-env/bin/python \
+  -m method_b_losses.plot
+```
+
+Full artifact verification still requires the fixed qualitative review,
+`RESULTS.md`, `loss_selection.json`, and the final requirement-by-requirement
+completion audit before the goal can be marked complete.

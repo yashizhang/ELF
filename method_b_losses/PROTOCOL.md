@@ -65,6 +65,12 @@ five losses, actual positive and inactive gradient fixtures, hard/ST scores,
 all-source distributed means, complete update timing/memory, frozen teacher
 hashes, and deterministic checkpoint replay. Smoke ratio updates score all 512
 sources online; production ratio runs require the immutable complete cache.
+The L2 nonboundary check compares the legacy and selected objectives on the same
+device and mode, requires exact forward values/IDs, and retains per-parameter
+gradient errors with absolute tolerance 1e-6 and relative tolerance 1e-5. The
+first smoke failed its hash-only comparison after L1 passed; its logs and cost
+are retained. The retry corrects the legacy fixture's normalization-buffer
+placement and records numerical evidence without changing the production loss.
 
 Each production arm receives an independent eight-H100 allocation, 64 CPUs and
 512 GB RAM, explicitly under `snow.research.er`. Final encoder export, unchanged

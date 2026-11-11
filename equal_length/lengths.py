@@ -49,25 +49,25 @@ def selected_source(data, update, worker):
     return row, ids
 
 
-def audit_selected_lengths(shared, smoke, updates):
+def audit_selected_lengths(shared, smoke, updates, *, arms=ARMS):
     data = PackedC4(shared / "c4/train")
     checked, cache = 0, {}
     # This report embeds the original per-rank source and generated IDs. Its
     # SHA is pinned by the separate qualification decision; no new GPU test.
     for worker in smoke["workers"]:
-        for arm in ARMS:
+        for arm in arms:
             for draw in worker["arms"][arm]["updates"]:
-                if not draw["auxiliary"]:
+                if not draw.get("auxiliary_update", draw.get("auxiliary", False)):
                     continue
                 row, ids = selected_source(data, draw["step"], worker["rank"])
                 assert ids == draw["source_content_ids"]
-                assert len(ids) == draw["actual_length"]
+                assert len(ids) == draw.get("actual_length", len(draw["source_content_ids"]))
                 assert all(len(candidate) == len(ids) for candidate in draw["candidate_ids"])
                 cache[draw["step"], worker["rank"]] = row
                 checked += 1
-    assert checked == 48
+    assert checked == len(arms) * 8 * 2
     rows, summaries = [], []
-    for arm in ARMS:
+    for arm in arms:
         group = sorted((r for r in updates if r["arm"] == arm), key=lambda r: r["updates"])
         assert [r["updates"] for r in group] == list(range(1, len(group) + 1))
         decisions, selected = 0, []

@@ -20,11 +20,11 @@ from .audit import adaptation, diagnostic, MILESTONES
 from .objective import ARMS
 
 
-def progress(root, scheduler):
+def progress(root, scheduler, *, arms=ARMS, branch="fluency-equal-length-11b"):
     result = {"goal_state": "active", "observed_utc": scheduler["observed_at_utc"], "checkout": str(ROOT),
-        "branch": "fluency-equal-length-11b", "allocated_gpu_hours": scheduler["allocated_gpu_hours"],
+        "branch": branch, "allocated_gpu_hours": scheduler["allocated_gpu_hours"],
         "jobs": [{k: j[k] for k in ("arm", "phase", "id", "state", "account")} for j in scheduler["jobs"]], "arms": {}}
-    for arm in ARMS:
+    for arm in arms:
         out = root / arm
         record = {}
         for relative in ("adaptation/status.json", "adaptation/latest.json", "elf/status.json", "elf/completed.json",
@@ -50,9 +50,9 @@ def progress(root, scheduler):
     return result
 
 
-def training_rows(root, complete):
+def training_rows(root, complete, *, arms=ARMS):
     updates, components, counts = [], [], []
-    for arm in ARMS:
+    for arm in arms:
         path = root / arm / "adaptation/train.jsonl"
         if not path.exists():
             assert not complete, f"Missing {path}"
@@ -83,7 +83,10 @@ def training_rows(root, complete):
             assert row["auxiliary_coefficient"] == (.4 if step % 8 == 0 else 0)
             if step % 8 == 0:
                 assert 0 < row["content_length"] <= 568 and row["cost"] >= 0
-                assert 0 <= row["active_hinge"] <= 1
+                if "active_hinge" in row:
+                    assert 0 <= row["active_hinge"] <= 1
+                if arm in ("B-L1-NLL", "B-L4-BatchRatio"):
+                    assert "active_hinge" not in row
             updates.append({"arm": arm, **{k: v for k, v in row.items() if k != "component_gradient_norms"},
                 "weighted_surrogate": .4 * row["auxiliary"] if step % 8 == 0 else 0})
             for component, values in row["component_gradient_norms"].items():
@@ -91,10 +94,10 @@ def training_rows(root, complete):
     return updates, components, counts
 
 
-def readout_rows(root, shared, adaptation_audits, *, complete=False):
+def readout_rows(root, shared, adaptation_audits, *, complete=False, arms=ARMS):
     rows = []
     original = read_json(shared / "original_probe.json")
-    for arm in ARMS:
+    for arm in arms:
         for step, path in ((0, shared / "original_probe.json"), (3815, root / arm / "readout_milestones/3815/readout.json"),
                            (11445, root / arm / "readout_milestones/11445/readout.json"), (38147, root / arm / "readout.json")):
             if not path.exists():
@@ -125,7 +128,8 @@ def auxiliary_examples_html(path, rows):
     cards = []
     for row in rows:
         title = f"{row['arm']} / update={row['update']} / id={row['id']} / L={row['length']}"
-        scores = {key: row[key] for key in ("source_nll", "candidate_nll", "cost", "active_hinge")}
+        scores = {key: row[key] for key in ("source_nll", "candidate_nll", "cost", "active_hinge",
+            "weighted_auxiliary", "corpus_mean", "optimizer_batch_mean", "above_source", "above_corpus", "above_batch") if key in row}
         candidates = []
         for index, text in enumerate(row["candidate_texts"]):
             side = ("+epsilon", "-epsilon")[index] if row["arm"].endswith("C") else "sampled"
@@ -145,12 +149,12 @@ def auxiliary_examples_html(path, rows):
         "<p><a href='fixed_auxiliary_texts.json'>Full records with source/candidate token IDs</a></p>" + "".join(cards))
 
 
-def generation(root):
+def generation(root, *, arms=ARMS, plan=None):
     frozen_all = read_json(root / "all-frozen-selections.json")
     frozen_time = datetime.fromisoformat(frozen_all["frozen_at_utc"]).timestamp()
     rows, qualitative = [], []
-    plan = ROOT / "equal_length/guidance-plan.json"
-    for arm in ARMS:
+    plan = plan or ROOT / "equal_length/guidance-plan.json"
+    for arm in arms:
         out = root / arm
         assert file_hash(out / "frozen-selection.json") == frozen_all["arms"][arm]
         inputs_path = out / "evaluation-inputs.json"
@@ -194,8 +198,8 @@ def generation(root):
     for sampler in SAMPLERS:
         for seed, count in ((10, 250), (20, 1000), (21, 1000), (22, 1000)):
             name = f"{sampler}-seed{seed}-n{count}.json"
-            reference = read_json(root / ARMS[0] / "randomness" / name)
-            assert all(read_json(root / arm / "randomness" / name) == reference for arm in ARMS[1:])
+            reference = read_json(root / arms[0] / "randomness" / name)
+            assert all(read_json(root / arm / "randomness" / name) == reference for arm in arms[1:])
     return rows, qualitative
 
 

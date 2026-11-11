@@ -12,24 +12,32 @@ from .objective import ARMS, assert_pair, source_content
 MILESTONES = (3815, 11445, 38147)
 
 
-def adaptation(path, shared, study, smoke, *, allow_recovery_checkpoint=False):
+def adaptation(path, shared, study, smoke, *, allow_recovery_checkpoint=False, study_name="equal_length", arms=ARMS):
     sidecar = read_json(path.with_suffix(".json"))
     assert file_hash(path) == sidecar["sha256"]
     payload = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     identity, counters = payload["identity"], payload["counters"]
     assert identity == sidecar["identity"] and counters == sidecar["counters"]
     arm, step = identity["arm"], counters["updates"]
-    assert arm in ARMS and not identity["smoke"]
+    assert arm in arms and not identity["smoke"]
     assert 0 < step <= 38147 and (step in MILESTONES or allow_recovery_checkpoint)
-    assert identity["config"] == load_config(ROOT / f"equal_length/configs/{arm.lower()}.yml")
+    assert identity["config"] == load_config(ROOT / f"{study_name}/configs/{arm.lower()}.yml")
     assert identity["implementation"] == smoke["implementation"]
     assert all(identity["initial_full_t5_hash"] == w["arms"][arm]["initial_full_t5_hash"] for w in smoke["workers"])
     for field, name in (("study_sha256", "study.json"), ("decoder_contract_sha256", "student_decoder_contract.json"),
                         ("teacher_contract_sha256", "teacher_contract.json")):
-        assert identity[field] == file_hash(ROOT / "equal_length" / name)
+        directory = study_name if field == "study_sha256" else "equal_length"
+        assert identity[field] == file_hash(ROOT / directory / name)
+    if study_name == "method_b_losses":
+        from method_b_losses.anchors import AnchorCache
+        from method_b_losses.losses import ARMS as losses
+        assert identity["loss_id"] == arm
+        cache = AnchorCache(identity["config"]["anchor_root"], ratio=arm in losses[3:])
+        assert identity["anchor_hashes"] == cache.identity
     assert identity["data_hash"] == read_json(shared / "c4/train/manifest.json")["content_hash"]
     norm = read_json(shared / "c4_normalization.json")
-    assert file_hash(shared / "c4_normalization.json") == study["normalization_sha256"]
+    expected_normalization = study["normalization"]["sha256"] if study_name == "method_b_losses" else study["normalization_sha256"]
+    assert file_hash(shared / "c4_normalization.json") == expected_normalization
     assert identity["normalization_hash"] == norm["content_hash"]
     model = payload["model"]
     assert model["mu0"].item() == torch.tensor(norm["mean"], dtype=torch.float32).item()
@@ -65,7 +73,7 @@ def adaptation(path, shared, study, smoke, *, allow_recovery_checkpoint=False):
         "finite_tensor_count": finite, "optimizer_states": len(states), "rank_rngs": 8, "tied_weights_equal": True}
 
 
-def diagnostic(path, arm, packed, tokenizer, allowed):
+def diagnostic(path, arm, packed, tokenizer, allowed, *, study_name="equal_length"):
     record = read_json(path)
     assert record["state"] == "completed" and record["arm"] == arm
     assert record["update"] in (0, *MILESTONES)
@@ -82,16 +90,33 @@ def diagnostic(path, arm, packed, tokenizer, allowed):
             assert text == tokenizer.decode(ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
             assert text.strip()
         assert all(math.isfinite(row[k]) for k in ("cost", "native_ce", "source_nll", "candidate_nll"))
-        assert 0 <= row["active_hinge"] <= 1 and row["cost"] >= 0
-        lower = max(0, row["candidate_nll"] - row["source_nll"])
-        if arm.endswith("C"):
-            assert row["cost"] + 2e-6 >= lower  # Mean of hinges, not hinge of mean.
+        assert row["cost"] >= 0
+        c, a = row["candidate_nll"], row["source_nll"]
+        if study_name == "method_b_losses":
+            from method_b_losses.losses import ARMS as losses
+            corpus, batch = row["corpus_mean"], row["optimizer_batch_mean"]
+            assert row["batch_anchor_scope"] == "fixed held-out 512-source diagnostic minibatch"
+            expected = {losses[0]: c, losses[1]: max(0, c-a), losses[2]: max(0, c-corpus),
+                losses[3]: c/(batch+1e-8), losses[4]: max(0, (c-batch)/(batch+1e-8))}[arm]
+            assert math.isclose(row["cost"], expected, abs_tol=2e-6)
+            assert math.isclose(row["weighted_auxiliary"], .4 * row["cost"], abs_tol=2e-6)
+            for key, threshold in (("above_source", a), ("above_corpus", corpus), ("above_batch", batch)):
+                assert row[key] == float(c > threshold)
+            if arm in (losses[0], losses[3]):
+                assert "active_hinge" not in row
+            else:
+                assert row["active_hinge"] == float(expected > 0)
         else:
-            assert math.isclose(row["cost"], lower, abs_tol=2e-6)
+            assert 0 <= row["active_hinge"] <= 1
+            lower = max(0, c-a)
+            if arm.endswith("C"):
+                assert row["cost"] + 2e-6 >= lower  # Mean of hinges, not hinge of mean.
+            else:
+                assert math.isclose(row["cost"], lower, abs_tol=2e-6)
     # Native CE uses the trainer's distributed token mean. Each diagnostic
     # iteration contains one source on each of eight ranks, so its identical
     # value is repeated in eight rows; it is not an individual-source CE.
-    cfg = load_config(ROOT / f"equal_length/configs/{arm.lower()}.yml")
+    cfg = load_config(ROOT / f"{study_name}/configs/{arm.lower()}.yml")
     collator = SpanCollator(tokenizer, cfg["corruption_seed"], cfg["sampling_seed"], 0)
     target_counts = collator([packed[i] for i in range(16)])["labels"].ne(-100).sum(dim=1).tolist()
     native_total = 0.

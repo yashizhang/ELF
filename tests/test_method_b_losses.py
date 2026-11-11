@@ -167,3 +167,29 @@ def test_corpus_finalization_reproduces_fp64_mean_and_keeps_diagnostic_separate(
     assert corpus["mean"] == np.mean(corpus["scores"], dtype=np.float64)
     assert corpus["count"] == 3 and corpus["scope"] == "training subset"
     assert read_json(root / "diagnostic.json")["mean"] == 4.5
+
+
+def test_legacy_full_path_equivalence_retains_numeric_evidence_and_native_rng(tmp_path):
+    from test_equal_length import model, Tokens, allowed
+    from equal_length.objective import EqualLengthScorer
+    from method_b_losses.objective import LossObjective
+    from method_b_losses.smoke import legacy_equivalence
+    from teacher_qualification.scorer import PrefixFreeScorer
+    from t5_adaptation.common import read_json
+    teacher = PrefixFreeScorer(model(tied=False), 22)
+    base = EqualLengthScorer(teacher, "pinned-test", allowed())
+    class PositiveSourceCost:
+        def __getattr__(self, name):
+            return getattr(base, name)
+        def pair(self, *args):
+            _, _, value = base.pair(*args)
+            anchor = value.new_tensor(.1)
+            return (value-anchor).clamp_min(0), anchor, value
+    obj = LossObjective(model().train(), Tokens(), ARMS[1], .3, 1.2)
+    ids = torch.tensor([[4, 5, 6, 7]])
+    saved = torch.get_rng_state()
+    report = legacy_equivalence(obj, PositiveSourceCost(), {"clean": ids, "clean_mask": torch.ones_like(ids)}, tmp_path)
+    assert torch.equal(saved, torch.get_rng_state())
+    assert report["nonboundary_within_tolerance"] and report["forward_exact"]
+    assert report["records"][0]["cost"] > 0
+    assert read_json(tmp_path / "legacy-equivalence-rank0.json")["gradient_differences"] == []
