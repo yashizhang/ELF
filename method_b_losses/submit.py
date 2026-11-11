@@ -55,6 +55,10 @@ def main():
         for arm in arms:
             if args.phase == "production":
                 AnchorCache(root / "anchors", ratio=arm in ARMS[3:])
+                if arm in ARMS[3:]:
+                    complete = read_json(root / "anchors/completed.json")
+                    assert complete["state"] == "completed"
+                    assert complete["batch_means_sha256"] == file_hash(root / "anchors/batch_means.json")
             base = f"elf_method_b_five_{arm.lower().replace('-', '_')}_{args.phase}_20261111"
             existing = [job for job in query(["ls", "--account", ACCOUNT, "--name", base, "--state", "all"])
                 if job["name"] == base or (job["name"].startswith(base + "_attempt") and job["name"][len(base + "_attempt"):].isdigit())]
