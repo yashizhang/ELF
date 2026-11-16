@@ -218,6 +218,22 @@ def main():
             assert actual == set(expected)
     table(dest, 'screening', screens)
     table(dest, 'per_seed', confirmations)
+    count_rows = []
+    for row in screens + confirmations:
+        count_row = {k: row[k] for k in ['arm', 'cell', 'sc_cfg', 'seed', 'stage', 'requested_count', 'generated_count', 'numerical_status']}
+        if row['numerical_status'] == 'finite':
+            scores = [json.loads(s) for s in Path(row['scores_file']).read_text().splitlines()]
+            count_row.update(nonempty_count=row['nonempty_count'], empty_count=row['generated_count'] - row['nonempty_count'],
+                ppl_scored_count=row['ppl_scored_count'], entropy_scored_count=row['entropy_scored_count'],
+                repeated_4gram_defined_count=row['repeated_4gram_fraction_defined_count'],
+                repeated_4gram_undefined_count=row['generated_count'] - row['repeated_4gram_fraction_defined_count'],
+                nonempty_outputs_below_four_gpt2_tokens=sum(s['nonempty'] and s['gpt2_length_after'] < 4 for s in scores),
+                scoring_failure_count=len(row['scoring_failures']), duplicate_nonempty_text_rate=row['duplicate_text_rate'],
+                mean_gpt2_length_before_cap=row['gpt2_length_before'], mean_gpt2_length_after_cap=row['gpt2_length_after'])
+        else:
+            count_row['failure'] = row.get('failure')
+        count_rows.append(count_row)
+    table(dest, 'counts_and_lengths', count_rows)
     groups = defaultdict(list)
     for row in confirmations:
         groups[(row['arm'], row['cell'], row['sc_cfg'])].append(row)
@@ -317,13 +333,35 @@ def main():
     atomic_json(dest / 'published_external_reference.json', {'retained_manifest_sha256': file_hash(published_path),
                 'source_manifest': str(published_path), 'reference': read_json(published_path),
                 'reuse_as_new_local_measurement': False})
-    fewer_near = [p for p in cost_pairs if p['left_total_model_forwards'] < p['right_total_model_forwards']]
+    fewer_near = [p for p in cost_pairs if CELLS[p['left']['cell']][0] in [4, 8, 16]
+                  and p['left_total_model_forwards'] < p['right_total_model_forwards']]
     promising = [p for p in fewer_near if p['paired_seed_deltas_left_minus_right']['gen_ppl']['mean'] <= 0 and p['batch1_speed_ratio_right_over_left'] > 1]
+    readout = {'state': 'partial' if args.partial else 'measured', 'primary_cell': 'ODE-8',
+               'scope': 'Adapted 4/8/16 steps versus all measured base budgets. Descriptive means and the registered diversity/repetition filter, without a significance test or semantic-quality claim.', 'arms': {}}
+    for arm in MODELS[1:]:
+        near_arm = [p for p in fewer_near if p['left']['arm'] == arm]
+        candidates = [p for p in near_arm if p['paired_seed_deltas_left_minus_right']['gen_ppl']['mean'] <= 0]
+        faster = [p for p in candidates if p['batch1_speed_ratio_right_over_left'] > 1]
+        points = sorted({(p['left']['cell'], p['left']['sc_cfg']) for p in candidates})
+        readout['arms'][arm] = {
+            'near_matched_fewer_call_pair_count': len(near_arm),
+            'nonpositive_mean_genppl_delta_pair_count': len(candidates),
+            'also_lower_batch1_latency_pair_count': len(faster),
+            'primary_ODE8_candidate_pair_count': sum(p['left']['cell'] == 'ODE-8' for p in candidates),
+            'adapted_candidate_points': [{'cell': c, 'sc_cfg': s} for c, s in points],
+            'adapted_candidate_samplers': sorted({CELLS[c][1] for c, _ in points}),
+            'single_adapted_point_only': len(points) == 1,
+            'shorter_outputs_pair_count': sum(p['paired_seed_deltas_left_minus_right']['gpt2_length_after']['mean'] < 0 for p in candidates),
+            'lower_entropy_pair_count': sum(p['paired_seed_deltas_left_minus_right']['entropy']['mean'] < 0 for p in candidates),
+            'higher_repetition_pair_count': sum(p['paired_seed_deltas_left_minus_right']['repeated_4gram_fraction']['mean'] > 0 for p in candidates),
+            'lower_useful_token_throughput_pair_count': sum(p['useful_token_throughput_ratio_left_over_right'] < 1 for p in candidates),
+            'candidate_pairs': candidates}
+    atomic_json(dest / 'scientific_readout.json', readout)
     report = [f"# Few-step saved-model evaluation — {'PARTIAL / IN PROGRESS' if args.partial else 'measured results'}", '',
         f"Primary comparison: **ODE-8**. {len(screens)}/168 fixed screening settings and {len(confirmations)}/{len(expected)} frozen seed/setting confirmations are retained. "
         f"Screening requested {sum(r['requested_count'] for r in screens):,} outputs; confirmation requested {sum(r['requested_count'] for r in confirmations):,}. "
         f"There are {len(operating)} measured latency points.", '',
-        f"The descriptive entropy/repetition filter finds {len(near)} confirmed pairs, of which {len(fewer_near)} use fewer actual model forwards. "
+        f"The descriptive entropy/repetition filter finds {len(near)} confirmed pairs, of which {len(fewer_near)} use adapted 4/8/16 steps and fewer actual model forwards. "
         f"{len(promising)} of those also have nonpositive paired mean GenPPL difference and lower measured batch-1 latency. "
         "This is a descriptive count, not a statistical significance test or a claim of a complete frontier.", '',
         '## Primary ODE-8 confirmation', '',
@@ -332,6 +370,18 @@ def main():
     for row in aggregates:
         if row['cell'] == 'ODE-8':
             report.append(f"| {row['arm']} | {row['sc_cfg']:g} | {fmt(row['gen_ppl'])} | {fmt(row['entropy'])} | {fmt(row['repeated_4gram_fraction'], 100)} |")
+    report += ['', '## Scope of the descriptive few-step candidates', '',
+        'Candidates below pass the registered entropy/repetition filter and have nonpositive paired mean GenPPL difference with fewer measured forwards. '
+        'The table exposes residual trade-offs within that filter. [Every candidate and all paired deltas](report/scientific_readout.json) remain available; '
+        'counts do not establish significance or semantic quality. No 32/64-step adapted result is counted as a 4/8/16-step benefit.', '',
+        '| Model | Candidate pairs | Distinct adapted points | Samplers | ODE-8 pairs | Shorter outputs | Lower entropy | Higher repetition | Lower useful-token throughput |',
+        '|---|---:|---:|---|---:|---:|---:|---:|---:|']
+    for arm, value in readout['arms'].items():
+        report.append(f"| {arm} | {value['nonpositive_mean_genppl_delta_pair_count']} | {len(value['adapted_candidate_points'])} | {', '.join(value['adapted_candidate_samplers']) or 'none'} | {value['primary_ODE8_candidate_pair_count']} | {value['shorter_outputs_pair_count']} | {value['lower_entropy_pair_count']} | {value['higher_repetition_pair_count']} | {value['lower_useful_token_throughput_pair_count']} |")
+    if args.partial:
+        report += ['', 'The campaign is incomplete. Candidate counts above do not support a final benefit/no-benefit conclusion.', '']
+    elif not any(v['nonpositive_mean_genppl_delta_pair_count'] for v in readout['arms'].values()):
+        report += ['', 'Neither saved model improved a measured fewer-call 4/8/16-step quality–cost point under this descriptive filter. No new encoder adaptation is started.', '']
     report += ['', '## Measured quality and cost', '',
         '[All frozen operating points](report/operating_points.csv) retain actual calls, final decoder forwards, one-H100 batch-1 latency and eight-H100 throughput at a fixed 8×8 layout. '
         'Each point uses 5 warm-ups and 20 timed repetitions per layout. Timing includes random schedule/noise generation, all updates, the decoder-mode forward, argmax and EOS masking, and uses CUDA synchronization. '
@@ -344,6 +394,7 @@ def main():
         'they do not imply identical trajectories or common noise draws across different N or ODE/SDE.', '',
         '## Observations retained in full', '',
         '[Every screening point](report/screening.csv), [every confirmation seed](report/per_seed.csv), [means/SD/SE](report/aggregate.json), '
+        '[requested/generated/nonempty/scored/undefined counts and lengths](report/counts_and_lengths.csv), '
         '[three-metric empirical nondominated points](report/screening_frontiers.json), [frozen selections](frozen-selections.json), '
         'and [fixed seed-20 IDs 0–2](report/fixed_qualitative.html) include unfavorable outputs without selection. '
         'No historical seeds are pooled into new results. The published paper point and old local-A references remain separate; only the small exact-contract replay uses the old local-A data for validation.', '']
