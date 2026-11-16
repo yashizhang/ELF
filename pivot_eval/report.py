@@ -39,6 +39,7 @@ def compare(left, right):
             'near_matched_descriptive_filter': e is not None and r is not None and abs(e) <= .02 and abs(r) <= .01,
             'left_total_model_forwards': CELLS[left['cell']][0] + 1,
             'right_total_model_forwards': CELLS[right['cell']][0] + 1,
+            'left_uses_fewer_forwards': CELLS[left['cell']][0] < CELLS[right['cell']][0],
             'different_sampler': CELLS[left['cell']][1] != CELLS[right['cell']][1],
             'gamma_differs': CELLS[left['cell']][2] != CELLS[right['cell']][2]}
 
@@ -245,8 +246,9 @@ def main():
     table(dest, 'same_step_same_sc', [p for p in pairs if p['left']['cell'] == p['right']['cell'] and p['left']['sc_cfg'] == p['right']['sc_cfg']])
     near = [p for p in pairs if p['near_matched_descriptive_filter']]
     table(dest, 'near_matched_pairs', near)
-    cross = [p for p in pairs if CELLS[p['left']['cell']][0] in [4, 8, 16] and p['left_total_model_forwards'] < p['right_total_model_forwards']]
+    cross = [p for p in pairs if CELLS[p['left']['cell']][0] in [4, 8, 16]]
     table(dest, 'cross_budget_pairs', cross)
+    table(dest, 'fewer_call_cross_budget_pairs', [p for p in cross if p['left_uses_fewer_forwards']])
     same_screen = []
     for left in screens:
         if left['arm'] == 'ELF-Base':
@@ -335,7 +337,7 @@ def main():
         'Each point uses 5 warm-ups and 20 timed repetitions per layout. Timing includes random schedule/noise generation, all updates, the decoder-mode forward, argmax and EOS masking, and uses CUDA synchronization. '
         'Loading, compilation, tokenization and GPT-2 scoring are excluded. No T5 encoder forward is executed. Useful tokens/second uses nonempty post-cap GPT-2 lengths from the benchmark outputs, all of which are retained.', '',
         '[Same-step/same-SC confirmed pairs](report/same_step_same_sc.json), [all screen deltas](report/same_step_screen_deltas.json), '
-        '[near-matched quality/cost pairs](report/near_matched_quality_cost.json), and [all lower-budget pairs](report/cross_budget_pairs.json) expose every metric delta. '
+        '[near-matched quality/cost pairs](report/near_matched_quality_cost.json), and [all adapted 4/8/16 versus measured base budgets](report/cross_budget_pairs.json) expose every metric delta. '
         'The descriptive filter is |Δentropy|≤0.02 and |Δrepeated-four-gram fraction|≤0.01 (one percentage point). '
         'Cross-sampler and gamma differences are explicit. SDE-64 gamma 1.0 differs from SDE-4/8/16/32 gamma 1.5; the full row is not a pure step-count sweep.', '',
         'Within each cell, models and scales use common initial latents, time grids and SDE noise streams. Across different cells, paired deltas align inference seed labels; '
