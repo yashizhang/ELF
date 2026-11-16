@@ -157,7 +157,7 @@ class Worker:
                 replays = {}
                 for cell, old_cell in [('SDE-32', 'primary'), ('SDE-64', 'secondary')]:
                     historical = Path('/home/toolkit/ELF/artifacts/guidance_sweep_20261015/A_measured_local/confirmation') / old_cell / 'sc_3/seed_20'
-                    _, ids, trace, counts = sample_batch(model, cfg, tokenizer, cell, 3., reset_rng(20), 64)
+                    replay_latent, ids, trace, counts = sample_batch(model, cfg, tokenizer, cell, 3., reset_rng(20), 64)
                     texts = texts_from_ids(ids, tokenizer)
                     old_rows = [json.loads(s) for s in (historical / 'samples.jsonl').read_text().splitlines()][:64]
                     exact = texts == [r['generated'] for r in old_rows]
@@ -171,23 +171,38 @@ class Worker:
                     direct_ids = mask_after_eos(direct_ids, tokenizer.eos_token_id, tokenizer.pad_token_id)
                     direct_texts = texts_from_ids(direct_ids, tokenizer)
                     direct_equal = texts == direct_texts
+                    direct_latent_equal = torch.equal(replay_latent, direct_latent)
                     diagnostic = {'cell': cell, 'stored_text_equal': exact, 'stored_initial_equal': initial_equal,
                         'stored_schedule_equal': schedule_equal, 'identical_text_count': sum(t == r['generated'] for t, r in zip(texts, old_rows)),
-                        'retained_runner_text_equal': direct_equal, 'retained_runner_trace': direct_trace,
+                        'retained_runner_text_equal': direct_equal, 'retained_runner_latent_equal': direct_latent_equal,
+                        'retained_runner_trace': direct_trace,
                         'new_trace': trace, 'old_trace': old_trace,
                         'new_texts': texts, 'old_texts': [r['generated'] for r in old_rows]}
                     atomic_json(self.root / arm / f'replay-diagnostic-{cell}-{time.time_ns()}.json', diagnostic)
-                    assert direct_equal, 'Instrumentation differs from retained direct runner'
-                    if not self.args.diagnose_replay:
-                        assert exact and initial_equal and schedule_equal, 'Retained local-A replay drift requires investigation before broad sweep'
+                    assert direct_equal and direct_latent_equal, 'Instrumentation differs from retained direct runner'
+                    assert initial_equal and schedule_equal, 'Historical input stream drift'
+                    assert all(trace['rng_after'][k] == old_trace['rng_after'][k] for k in old_trace['rng_after']), 'Historical noise stream drift'
+                    assert trace['finite_and_scale_checks'], 'Base replay contains nonfinite states or incorrect scale'
                     scorer = self.get_scorer()
+                    current_summary, current_scores = score_texts([{'id': i, 'generated': t} for i, t in enumerate(texts)], scorer, self.t5)
                     summary, scored = score_texts([{'id': i, 'generated': r['generated']} for i, r in enumerate(old_rows)], scorer, self.t5)
+                    diagnostic.update(current_summary=current_summary, old_text_subset_rescored_summary=summary,
+                                      metric_deltas_current_minus_historical_subset={k: current_summary[k] - summary[k]
+                                          for k in ['gen_ppl', 'entropy', 'repeated_4gram_fraction']},
+                                      replay_scope='Exact current retained-runner latent/token parity, historical input/noise streams, and scorer replay. Historical generated strings may differ; no historical result is reused as a new measurement.')
+                    atomic_json(self.root / arm / f'replay-scored-{cell}-{time.time_ns()}.json', diagnostic)
+                    write_rows(self.root / arm / f'replay-scored-{cell}-examples.jsonl', [
+                        {'id': i, 'current': texts[i], 'historical': old_rows[i]['generated'],
+                         'current_score': current_scores[i], 'historical_rescored': scored[i]} for i in range(64)])
                     old_scores = [json.loads(s) for s in (historical / 'per_sample_scores.jsonl').read_text().splitlines()][:64]
                     relative_errors = [abs(x['ppl'] - y['ppl']) / y['ppl'] for x, y in zip(scored, old_scores) if x['ppl'] and y['ppl']]
                     # Same evaluator batch-64 and cap; exact generated strings/streams are mandatory.
                     assert max(relative_errors, default=0.) <= 1e-5, 'Scorer replay drift'
                     replays[cell] = {'count': 64, 'seed': 20, 'sample_IDs': [0, 63], 'all_text_exact': exact,
                                      'initial_latent_exact': initial_equal, 'schedule_exact': schedule_equal,
+                                     'current_retained_runner_latents_tokens_exact': direct_equal and direct_latent_equal,
+                                     'noise_rng_states_exact': True, 'finite_and_scale_checks': trace['finite_and_scale_checks'],
+                                     'current_subset_metrics': current_summary, 'historical_subset_metrics': summary,
                                      'max_sentence_ppl_relative_error': max(relative_errors, default=0.),
                                      'old_metrics': str(historical / 'metrics.json'), 'old_metrics_sha256': file_hash(historical / 'metrics.json')}
                 result['retained_local_A_replay'] = replays

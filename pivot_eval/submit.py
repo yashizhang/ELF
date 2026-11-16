@@ -16,14 +16,11 @@ ACCOUNT = 'snow.research.er'
 SOURCE = Path(__file__).resolve().parents[1]
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--root', default='/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step')
-    parser.add_argument('--phase', default='workflow')
-    parser.add_argument('--arm', default='ELF-Base')
-    parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--diagnose-replay', action='store_true')
-    args = parser.parse_args()
+class CapacityWait(Exception):
+    pass
+
+
+def submit_once(args):
     root = Path(args.root)
     campaign = root.parent
     cluster = yaml.safe_load((SOURCE / 'cluster/eai.yml').read_text())
@@ -55,7 +52,8 @@ def main():
         active = [j for j in live if j['id'] in registered or any(t in j.get('name', '') for t in ['elf_pivot', 'elf_posttrain', 'elf_few_step'])]
         previous = [j for j in active if j.get('name', '').startswith('elf_pivot_goal1')]
         assert not previous, f'Goal 1 allocation still live: {previous}'
-        assert len(active) < 2, f'Campaign two-allocation limit: {active}'
+        if len(active) >= 2:
+            raise CapacityWait([{'id': j['id'], 'name': j['name'], 'state': j['state']} for j in active])
         name = f'elf_pivot_goal1_{args.phase}_{int(time.time())}'
         command = ['eai', 'job', 'new', '--account', ACCOUNT, '--restartable', '--name', name,
             '--image', cluster['image'], '--cpu', '64', '--mem', '512', '--gpu', '8', '--gpu-model-filter', 'H100',
@@ -114,6 +112,26 @@ def main():
         atomic_json(registry, manifest)
         atomic_json(root / f'{name}-submission.json', job)
         print(json.dumps({'id': job['id'], 'state': job['state'], 'account': job['account'], 'log': str(log)}), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--root', default='/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step')
+    parser.add_argument('--phase', default='workflow')
+    parser.add_argument('--arm', default='ELF-Base')
+    parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--diagnose-replay', action='store_true')
+    parser.add_argument('--wait-for-capacity', action='store_true')
+    args = parser.parse_args()
+    while True:
+        try:
+            submit_once(args)
+            return
+        except CapacityWait as error:
+            if not args.wait_for_capacity:
+                raise
+            print(json.dumps({'state': 'verified_capacity_wait', 'live_jobs': error.args[0], 'observed_unix': time.time()}), flush=True)
+            time.sleep(30)
 
 
 if __name__ == '__main__':
