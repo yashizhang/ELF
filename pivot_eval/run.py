@@ -48,7 +48,10 @@ class Worker:
     def load(self, arm):
         spec = self.inputs['arms'][arm]
         assert file_hash(spec['config']) == spec['config_sha256']
-        return load_model(spec, (1, 8, 32, 26, 64, 61))
+        # Preserve the retained confirmation compilation order. Starting with a
+        # singleton then dynamic batches changes Inductor's numerical kernels.
+        # Extra audit/latency shapes compile before their timed repetitions.
+        return load_model(spec, (64, 61))
 
     def finish_model(self, base, arm):
         h = state_hash(base.state_dict())
