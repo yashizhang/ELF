@@ -42,8 +42,12 @@ def main():
     with registry.with_suffix('.json.lock').open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         manifest = read_json(registry)
-        live = json.loads(subprocess.check_output(['eai', 'job', 'ls', '--account', ACCOUNT, '--state', 'alive',
-                '--fields', 'id,name,state,account,resources.gpu', '--format', 'json'], text=True))
+        raw_live = subprocess.check_output(['eai', 'job', 'ls', '--account', ACCOUNT, '--state', 'alive',
+                '--fields', 'id,name,state,account,resources.gpu', '--format', 'json'], text=True)
+        try:
+            live = json.loads(raw_live)
+        except json.JSONDecodeError:
+            live = [json.loads(line) for line in raw_live.splitlines() if line.strip()]
         if isinstance(live, dict):
             live = live.get('jobs', live.get('items', []))
         registered = {j['id'] for j in manifest['jobs']}
@@ -85,6 +89,17 @@ def main():
         if args.dry_run:
             print(json.dumps(frozen, indent=2))
             return
+        master = Path('/home/toolkit/ELF/pivot/MASTER_PLAN.json')
+        with master.with_suffix('.json.lock').open('a+') as master_lock:
+            fcntl.flock(master_lock, fcntl.LOCK_EX)
+            plan = read_json(master)
+            plan['evaluation']['source_commit'] = commit
+            plan['evaluation']['release'] = str(release)
+            plan['evaluation']['inputs_sha256'] = frozen['inputs_sha256']
+            plan['evaluation']['plan_sha256'] = frozen['plan_sha256']
+            plan['evaluation']['release_manifest_sha256'] = frozen['release_manifest_sha256']
+            plan['evaluation']['production_freeze'] = str(root / f'{name}-frozen.json')
+            atomic_json(master, plan)
         raw = subprocess.check_output(command + ['--format', 'json', '--', *entry], text=True)
         job = json.loads(raw)
         assert job['account'] == ACCOUNT and job['resources']['gpu'] == 8
