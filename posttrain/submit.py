@@ -92,6 +92,7 @@ def main():
             'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'TOKENIZERS_PARALLELISM': 'false',
             'CC': cluster['cc'], 'CXX': cluster['cxx'], 'CUBLAS_WORKSPACE_CONFIG': ':4096:8',
             'NCCL_ALGO': 'Ring', 'POSTTRAIN_ACCOUNT': ACCOUNT, 'POSTTRAIN_RELEASE': commit,
+            'POSTTRAIN_ATTEMPT': name,
             'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}
         for key, value in env.items():
             command += ['--env', f'{key}={value}']

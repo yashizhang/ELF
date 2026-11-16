@@ -14,6 +14,17 @@ from .common import (ACCOUNT, ARMS, ARTIFACTS, atomic_json, append_json, read_js
 from .runtime import Pilot
 from .data import loader
 from . import checkpoint, diagnostics
+from .gradient_checks import component_gradient_probe
+
+
+def finite_tree(value):
+    if isinstance(value, torch.Tensor):
+        return bool(torch.isfinite(value).all())
+    if isinstance(value, dict):
+        return all(finite_tree(v) for v in value.values())
+    if isinstance(value, (tuple, list)):
+        return all(finite_tree(v) for v in value)
+    return True
 
 
 def main():
@@ -40,11 +51,17 @@ def main():
     if args.resume is None:
         assert not (directory / 'initialization.json').exists(), 'Explicit verified recovery is required'
     start = time.time()
+    attempt = os.environ['POSTTRAIN_ATTEMPT']
     pilot = Pilot(args.root, plan_path, args.arm, device)
     if args.resume:
         checkpoint.restore(pilot, args.resume)
     elif rank() == 0:
         atomic_json(directory / 'initialization.json', pilot.initial | {'started': start})
+    if rank() == 0:
+        atomic_json(directory / 'attempts' / f'{attempt}-started.json',
+                    {'identity': pilot.identity, 'attempt': attempt, 'started': start,
+                     'resumed_from': str(args.resume) if args.resume else None,
+                     'starting_update': pilot.update})
     barrier()
     if pilot.update == 0:
         diagnostics.measure(pilot, directory)
@@ -58,6 +75,7 @@ def main():
         record = pilot.step(batch, capture)
         torch.cuda.synchronize()
         record['update_seconds'] = time.perf_counter() - update_start
+        record['attempt'] = attempt
         record['cuda_peak_allocated_bytes'] = torch.cuda.max_memory_allocated()
         pilot.objective.last_context = None
         append_json(directory / f'rank{rank()}-updates.jsonl', record)
@@ -68,7 +86,19 @@ def main():
                       f"predCE={record['pred_ce']:.6f} lr={record['lr']:.9g} "
                       f"seconds={record['update_seconds']:.3f}", flush=True)
                 atomic_json(directory / 'status.json', record | {'state': 'training', 'time': time.time()})
+        if capture:
+            probe = component_gradient_probe(pilot, batch)
+            probes = [None] * world()
+            dist.all_gather_object(probes, probe)
+            if rank() == 0:
+                atomic_json(directory / f'component_gradients_{pilot.update:06d}.json',
+                            {'identity': pilot.identity, 'update': pilot.update,
+                             'separate_bounded_diagnostic': True, 'per_rank': probes})
         if pilot.update % 250 == 0:
+            finite = torch.tensor(int(finite_tree(pilot.elf.state_dict()) and finite_tree(pilot.ema)
+                                      and finite_tree(pilot.optimizer.state_dict())), device=device)
+            dist.all_reduce(finite, op=dist.ReduceOp.MIN)
+            assert finite.item(), 'Nonfinite model/EMA/optimizer before recovery commit'
             checkpoint.save(pilot, directory / 'checkpoints')
             pilot.assert_encoder_frozen()
         if pilot.update in [500, 1000, 2000]:
@@ -85,6 +115,9 @@ def main():
             'final_live_hash': state_hash(pilot.elf.state_dict()), 'final_ema_hash': state_hash(pilot.ema),
             'schedule': pilot.schedule.state_dict(), 'started': start, 'ended': time.time(),
             'scientific_evaluation_complete': False})
+        atomic_json(directory / 'attempts' / f'{attempt}-completed.json',
+                    {'identity': pilot.identity, 'attempt': attempt, 'started': start,
+                     'ended': time.time(), 'final_update': pilot.update})
     barrier()
     dist.destroy_process_group()
 
