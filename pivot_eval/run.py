@@ -162,9 +162,23 @@ class Worker:
                     old_trace = old_gen['rank_records'][0]['randomness'][0]
                     initial_equal = trace['initial_latent_sha256'] == old_trace['initial_latent_sha256']
                     schedule_equal = trace['time_grid_sha256'] == old_trace['time_grid_sha256']
-                    assert exact and initial_equal and schedule_equal, 'Retained local-A replay drift requires investigation before broad sweep'
+                    from guidance_sweep.run import sample_batch as retained_sample_batch
+                    from utils.generation_utils import mask_after_eos
+                    direct_latent, direct_ids, direct_trace = retained_sample_batch(model, cfg, old_cell, 3., reset_rng(20), 64)
+                    direct_ids = mask_after_eos(direct_ids, tokenizer.eos_token_id, tokenizer.pad_token_id)
+                    direct_texts = texts_from_ids(direct_ids, tokenizer)
+                    direct_equal = texts == direct_texts
+                    diagnostic = {'cell': cell, 'stored_text_equal': exact, 'stored_initial_equal': initial_equal,
+                        'stored_schedule_equal': schedule_equal, 'identical_text_count': sum(t == r['generated'] for t, r in zip(texts, old_rows)),
+                        'retained_runner_text_equal': direct_equal, 'retained_runner_trace': direct_trace,
+                        'new_trace': trace, 'old_trace': old_trace,
+                        'new_texts': texts, 'old_texts': [r['generated'] for r in old_rows]}
+                    atomic_json(self.root / arm / f'replay-diagnostic-{cell}-{time.time_ns()}.json', diagnostic)
+                    assert direct_equal, 'Instrumentation differs from retained direct runner'
+                    if not self.args.diagnose_replay:
+                        assert exact and initial_equal and schedule_equal, 'Retained local-A replay drift requires investigation before broad sweep'
                     scorer = self.get_scorer()
-                    summary, scored = score_texts([{'id': i, 'generated': t} for i, t in enumerate(texts)], scorer, self.t5)
+                    summary, scored = score_texts([{'id': i, 'generated': r['generated']} for i, r in enumerate(old_rows)], scorer, self.t5)
                     old_scores = [json.loads(s) for s in (historical / 'per_sample_scores.jsonl').read_text().splitlines()][:64]
                     relative_errors = [abs(x['ppl'] - y['ppl']) / y['ppl'] for x, y in zip(scored, old_scores) if x['ppl'] and y['ppl']]
                     # Same evaluator batch-64 and cap; exact generated strings/streams are mandatory.
@@ -174,7 +188,7 @@ class Worker:
                                      'max_sentence_ppl_relative_error': max(relative_errors, default=0.),
                                      'old_metrics': str(historical / 'metrics.json'), 'old_metrics_sha256': file_hash(historical / 'metrics.json')}
                 result['retained_local_A_replay'] = replays
-            atomic_json(self.root / arm / 'preflight.json', result)
+            atomic_json(self.root / arm / ('preflight_diagnostic.json' if self.args.diagnose_replay else 'preflight.json'), result)
         broadcast(result)
 
     def phase(self, arm, phase):
@@ -216,6 +230,7 @@ def main():
     parser.add_argument('--root', required=True)
     parser.add_argument('--inputs', required=True)
     parser.add_argument('--selection')
+    parser.add_argument('--diagnose-replay', action='store_true')
     args = parser.parse_args()
     torch.cuda.set_device(int(os.environ['LOCAL_RANK']))
     assert torch.cuda.device_count() == 8 and all('H100' in torch.cuda.get_device_name(i) for i in range(8))

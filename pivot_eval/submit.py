@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--phase', default='workflow')
     parser.add_argument('--arm', default='ELF-Base')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--diagnose-replay', action='store_true')
     args = parser.parse_args()
     root = Path(args.root)
     campaign = root.parent
@@ -69,6 +70,9 @@ def main():
         entry = ['/home/toolkit/ELF/.venv-gpu/bin/python', '-u', '-m', 'torch.distributed.run',
                  '--standalone', '--nnodes=1', '--nproc-per-node=8', '-m', 'pivot_eval.run',
                  '--arm', args.arm, '--phase', args.phase, '--root', str(root), '--inputs', str(root / 'inputs.json')]
+        if args.diagnose_replay:
+            assert args.phase == 'preflight', 'Diagnostic replay cannot launch a broad sweep'
+            entry += ['--diagnose-replay']
         # Redirect the complete distributed log on shared storage; no background process.
         import shlex
         log = root / f'{name}.log'
