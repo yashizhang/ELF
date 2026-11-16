@@ -78,7 +78,9 @@ def main():
         spec_path = root / f'{name}.yml'
         spec_path.write_text(spec)
         parsed = yaml.safe_load(spec)
-        assert parsed['account'] in [ACCOUNT, cluster['account_id']]
+        # EAI's portable dry-run YAML omits the account; the explicit CLI override
+        # and account environment are the authoritative pre-submission binding.
+        assert parsed.get('account', command[command.index('--account') + 1]) in [ACCOUNT, cluster['account_id']]
         assert (parsed['resources']['gpu'], parsed['resources']['cpu'], parsed['resources']['mem']) == (8, 64, 512)
         assert 'PIVOT_ACCOUNT=snow.research.er' in parsed['environmentVars']
         frozen = {'source_commit': commit, 'release': str(release), 'inputs_sha256': file_hash(root / 'inputs.json'),
