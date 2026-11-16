@@ -76,6 +76,16 @@ def audit_point(row, tokenizer):
     assert len(samples) == len(scores) == row['generated_count']
     gen = read_json(directory / 'generation.json')
     assert gen['samples_sha256'] == file_hash(directory / 'samples.jsonl')
+    root = directory.parents[4]
+    inputs = read_json(root / 'inputs.json')
+    assert row['identity']['inputs_sha256'] == file_hash(root / 'inputs.json')
+    assert gen['checkpoint_sha256'] == inputs['arms'][row['arm']]['checkpoint_sha256']
+    assert gen['ema_state_hash'] == inputs['arms'][row['arm']]['ema_state_hash']
+    assert gen['per_rank_counts'] == ([32] * 7 + [26] if row['stage'] == 'screening' else [125] * 8)
+    reference = root / 'common_streams' / f"{row['cell']}-seed{row['seed']}-n{row['requested_count']}.json"
+    stream_keys = ['batch_size', 'rng_before', 'rng_after', 'random_draws', 'time_grid_sha256', 'initial_latent_sha256', 'time_grid']
+    streams = [{'rank': p['rank'], 'traces': [{k: t[k] for k in stream_keys} for t in p['traces']]} for p in gen['rank_records']]
+    assert streams == read_json(reference) and file_hash(reference) == gen['common_stream_sha256']
     n = CELLS[row['cell']][0]
     for rank in gen['rank_records']:
         for trace in rank['traces']:
@@ -101,6 +111,12 @@ def audit_point(row, tokenizer):
         assert diag['repeated_4gram_fraction'] == score['repeated_4gram_fraction']
         assert score['ppl_token_weight'] == ppl_weights(tokens[:1024], width, tokenizer.eos_token_id)
     assert row['nonempty_count'] == sum(bool(t.strip()) for t in texts)
+    nonempty = [t for t in texts if t.strip()]
+    assert row['duplicate_text_rate'] == (1 - len(set(nonempty)) / len(nonempty) if nonempty else None)
+    repetitions = [s['repeated_4gram_fraction'] for s in scores if s['repeated_4gram_fraction'] is not None]
+    assert len(repetitions) == row['repeated_4gram_fraction_defined_count']
+    if repetitions:
+        assert abs(sum(repetitions) / len(repetitions) - row['repeated_4gram_fraction']) < 1e-12
     if row['gen_ppl'] is not None:
         assert math.isclose(math.exp(row['total_weighted_evaluator_nll'] / row['total_scored_token_weight']), row['gen_ppl'], rel_tol=1e-12)
         total_weight = sum(s['ppl_token_weight'] for s in scores)
@@ -322,6 +338,8 @@ def main():
         '[near-matched quality/cost pairs](report/near_matched_quality_cost.json), and [all lower-budget pairs](report/cross_budget_pairs.json) expose every metric delta. '
         'The descriptive filter is |Δentropy|≤0.02 and |Δrepeated-four-gram fraction|≤0.01 (one percentage point). '
         'Cross-sampler and gamma differences are explicit. SDE-64 gamma 1.0 differs from SDE-4/8/16/32 gamma 1.5; the full row is not a pure step-count sweep.', '',
+        'Within each cell, models and scales use common initial latents, time grids and SDE noise streams. Across different cells, paired deltas align inference seed labels; '
+        'they do not imply identical trajectories or common noise draws across different N or ODE/SDE.', '',
         '## Observations retained in full', '',
         '[Every screening point](report/screening.csv), [every confirmation seed](report/per_seed.csv), [means/SD/SE](report/aggregate.json), '
         '[three-metric empirical nondominated points](report/screening_frontiers.json), [frozen selections](frozen-selections.json), '
