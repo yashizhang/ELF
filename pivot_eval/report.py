@@ -159,18 +159,26 @@ def figures(dest, screens, aggregates, operating):
             fig.savefig(dest / f'tradeoff-{cell}.{ext}', dpi=160)
         plt.close(fig)
     for sampler in ['ode', 'sde']:
-        fig, axis = plt.subplots(figsize=(8, 5), constrained_layout=True)
+        from matplotlib.lines import Line2D
+        fig, axis = plt.subplots(figsize=(10, 5), constrained_layout=True)
+        shapes = {4: 'o', 8: 's', 16: 'D', 32: '^', 64: 'p'}
         for arm in MODELS:
             points = [r for r in operating if r['arm'] == arm and CELLS[r['cell']][1] == sampler and r['gen_ppl']['mean'] is not None]
             if not points:
                 continue
-            axis.scatter([r['batch1_seconds_mean'] for r in points], [r['gen_ppl']['mean'] for r in points],
-                         color=colors[arm], label=arm, s=[20 + 100 * max(0, r['entropy']['mean'] - 4) for r in points])
             for r in points:
-                axis.annotate(f" {r['cell']} SC{r['sc_cfg']:g}", (r['batch1_seconds_mean'], r['gen_ppl']['mean']), fontsize=6)
+                axis.scatter(r['batch1_seconds_mean'], r['gen_ppl']['mean'],
+                    edgecolors=colors[arm], facecolors=colors[arm] if r['sc_cfg'] == 3 else 'none',
+                    marker=shapes[CELLS[r['cell']][0]], linewidths=1.5,
+                    s=20 + 100 * max(0, r['entropy']['mean'] - 4))
         axis.set(xlabel='Measured warm batch-1 generation + final decoder seconds (one H100)', ylabel='GenPPL',
                  title=f'{sampler.upper()}: measured quality versus cost; marker size indicates entropy')
-        axis.legend(fontsize=8)
+        handles = [Line2D([], [], marker='o', linestyle='', color=colors[arm], label=arm) for arm in MODELS]
+        handles += [Line2D([], [], marker=shapes[n], linestyle='', color='#555555', markerfacecolor='none',
+                          label=f'{n} denoising updates') for n in shapes if any(CELLS[r['cell']][0] == n and CELLS[r['cell']][1] == sampler for r in operating)]
+        handles += [Line2D([], [], marker='o', linestyle='', color='#555555', label='Filled: SC=3'),
+                    Line2D([], [], marker='o', linestyle='', color='#555555', markerfacecolor='none', label='Open: other frozen SC')]
+        axis.legend(handles=handles, loc='center left', bbox_to_anchor=(1.01, .5), fontsize=7)
         axis.grid(alpha=.2)
         for ext in ['png', 'pdf', 'svg']:
             fig.savefig(dest / f'cost-{sampler}.{ext}', dpi=160)
