@@ -25,6 +25,7 @@ def all_rng_hash(generator):
 class Recorder:
     def __init__(self, model, scale, audit):
         self.model, self.scale, self.audit = model, scale, audit
+        self.original_randn = torch.randn
         self.denoising_calls = self.decoder_calls = 0
         self.flags = []
         self.modes = []
@@ -41,7 +42,11 @@ class Recorder:
                 flags += [(t == 1).all(), (x[..., 512:] == 0).all()]
             self.flags.extend(flags)
             self.modes.append('decoder' if decode else 'denoiser')
-        result = self.model(x, t, **kwargs)
+        # Sampling noise is drawn outside the model. Cold Torch compilation may
+        # construct fake/example tensors with randn inside this call; recording
+        # those as SDE draws creates a false failure and can perturb tracing.
+        with patch.object(torch, 'randn', self.original_randn) if self.audit else contextlib.nullcontext():
+            result = self.model(x, t, **kwargs)
         if self.audit:
             self.flags.extend(torch.isfinite(v).all() for v in result if v is not None)
         return result
