@@ -374,14 +374,17 @@ def main():
         'Candidates below pass the registered entropy/repetition filter and have nonpositive paired mean GenPPL difference with fewer measured forwards. '
         'The table exposes residual trade-offs within that filter. [Every candidate and all paired deltas](report/scientific_readout.json) remain available; '
         'counts do not establish significance or semantic quality. No 32/64-step adapted result is counted as a 4/8/16-step benefit.', '',
-        '| Model | Candidate pairs | Distinct adapted points | Samplers | ODE-8 pairs | Shorter outputs | Lower entropy | Higher repetition | Lower useful-token throughput |',
-        '|---|---:|---:|---|---:|---:|---:|---:|---:|']
+        '| Model | Near-matched fewer-call pairs | Pairs with mean ΔGenPPL≤0 | Distinct adapted points at ΔGenPPL≤0 | Samplers at ΔGenPPL≤0 | ODE-8 pairs at ΔGenPPL≤0 | Shorter outputs | Lower entropy | Higher repetition | Lower useful-token throughput |',
+        '|---|---:|---:|---:|---|---:|---:|---:|---:|---:|']
     for arm, value in readout['arms'].items():
-        report.append(f"| {arm} | {value['nonpositive_mean_genppl_delta_pair_count']} | {len(value['adapted_candidate_points'])} | {', '.join(value['adapted_candidate_samplers']) or 'none'} | {value['primary_ODE8_candidate_pair_count']} | {value['shorter_outputs_pair_count']} | {value['lower_entropy_pair_count']} | {value['higher_repetition_pair_count']} | {value['lower_useful_token_throughput_pair_count']} |")
+        report.append(f"| {arm} | {value['near_matched_fewer_call_pair_count']} | {value['nonpositive_mean_genppl_delta_pair_count']} | {len(value['adapted_candidate_points'])} | {', '.join(value['adapted_candidate_samplers']) or 'none'} | {value['primary_ODE8_candidate_pair_count']} | {value['shorter_outputs_pair_count']} | {value['lower_entropy_pair_count']} | {value['higher_repetition_pair_count']} | {value['lower_useful_token_throughput_pair_count']} |")
     if args.partial:
         report += ['', 'The campaign is incomplete. Candidate counts above do not support a final benefit/no-benefit conclusion.', '']
+    elif not fewer_near:
+        report += ['', 'No measured adapted 4/8/16-step point with fewer forwards passes the registered diversity/repetition comparison filter. No comparable point is identified under that convention.', '']
     elif not any(v['nonpositive_mean_genppl_delta_pair_count'] for v in readout['arms'].values()):
-        report += ['', 'Neither saved model improved a measured fewer-call 4/8/16-step quality–cost point under this descriptive filter. No new encoder adaptation is started.', '']
+        report += ['', 'All fewer-call pairs passing the diversity/repetition filter have a positive paired mean GenPPL difference. '
+            'Their measured cost savings and GenPPL penalties remain visible; a positive mean alone is not a significance test or a universal rejection of a quality–cost trade-off.', '']
     report += ['', '## Measured quality and cost', '',
         '[All frozen operating points](report/operating_points.csv) retain actual calls, final decoder forwards, one-H100 batch-1 latency and eight-H100 throughput at a fixed 8×8 layout. '
         'Each point uses 5 warm-ups and 20 timed repetitions per layout. Timing includes random schedule/noise generation, all updates, the decoder-mode forward, argmax and EOS masking, and uses CUDA synchronization. '
