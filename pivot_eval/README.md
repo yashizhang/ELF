@@ -46,8 +46,21 @@ GPU environment):
 /home/toolkit/ELF/artifacts/elf_pivot_20261116/report_env/bin/python \
   -m pivot_eval.report --audit
 /home/toolkit/ELF/artifacts/elf_pivot_20261116/report_env/bin/python \
+  /home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/finalize_report.py
+/home/toolkit/ELF/artifacts/elf_pivot_20261116/report_env/bin/python \
+  /home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/audit_latency_outputs.py
+/home/toolkit/ELF/artifacts/elf_pivot_20261116/report_env/bin/python \
   -m pivot_eval.audit
 ```
+
+Run the finalizer after rebuilding the report: it adds the reviewed scientific
+interpretation and complete operating-point tables, then updates the report
+manifest. The latency audit independently retokenizes every retained warm-up
+and timed output. These commands use existing measurements and request no GPUs.
+`COMPLETION_AUDIT.json` and `FINAL_PROVENANCE.json` bind the final review and
+artifact hashes. The generation source remains immutable release `135202e`;
+later commits concern analysis, plots, instrumentation for other workers and
+documentation. Do not submit another workflow to reproduce the report.
 
 The report retains all points, per-example data, numerical failures, frozen
 choices, actual forwards, warm batch-1 and eight-H100 batch-8-per-rank latency,
