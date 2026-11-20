@@ -70,6 +70,12 @@ def training():
             if i%8==0:
                 assert records["V1"][i-1]["source_anchor"]==records["V2"][i-1]["source_anchor"]==anchor[i//8-1]
     assert len({v["nonpadding_positions"] for v in summary.values()})==1
+    early=[{"update":i+1,**{a:records[a][i]["native_loss"] for a in ARMS}} for i in range(8)]
+    initial_gap=max(abs(v[a]-v["Control"]) for v in early for a in ("V1","V2"))
+    atomic_json(ROOT/"paired_training.json",{"all_native_rank_update_signatures_match":True,"rank_update_count":8*2000,
+        "all_scheduled_parent_and_Gumbel_signatures_match":True,"native_loss_before_first_auxiliary_update":early,
+        "maximum_native_loss_difference_from_control_before_first_auxiliary_step":initial_gap,
+        "unclipped_first_step_gradient_norms":{a:records[a][0]["global_grad_norm_before_clip"] for a in ARMS}})
     write_csv(ROOT/"training.csv",[r for arm in ARMS for r in records[arm]])
     probes=[{"arm":arm,"rank":rank,"update":r["update"],**r["components"]} for arm in ARMS for rank,stream in enumerate(traces[arm]) for r in stream if r["components"]]
     write_csv(ROOT/"training_component_norms.csv",probes)
@@ -225,6 +231,8 @@ def main():
     lines.extend([f"Each arm visited 1,024,000 examples and {train['Control']['nonpadding_positions']:,} valid positions. The cache covers all {source['sources']:,} source visits across 250 scheduled batches, with content lengths {source['min_length']}–{source['max_length']}. V1 candidates spanned {train['V1']['candidate_lengths']} tokens and V2 spanned {train['V2']['candidate_lengths']}. All 16,000 rank/update native fingerprints matched across arms. Selected parent IDs, sampled Gumbel fingerprints, lengths and full-batch anchors matched across the treatments. [Training table](training.csv) · [Component gradient norms](training_component_norms.csv) · [Source cache](anchors/manifest.json)",""])
     err=max(q["native_parity"]["maximum_absolute_gradient_error"] for q in smoke["ranks"])
     serr=max(q[a]["hard_ST_error"] for q in smoke["ranks"] for a in ("V1","V2"))
+    early_gap=read_json(ROOT/"paired_training.json")["maximum_native_loss_difference_from_control_before_first_auxiliary_step"]
+    lines.extend([f"Across the separate production allocations, the first native loss was identical. Through the forward pass at update 8, before the first auxiliary optimizer step, the largest absolute native-loss difference from Control was {early_gap:.3g}. [Paired training audit](paired_training.json)",""])
     lines.extend([f"Before production, an eight-H100 disposable run matched the original native loss and clipped gradients (largest absolute gradient difference {err:.3g}). Independently rescoring all 512 sources checked the anchor. Hard and straight-through candidate NLLs differed by at most {serr:.3g} in the attachment tests. Prefix-only and target-only gradients were nonzero. On active fixtures V1 reached the backbone and vocabulary head, and V2 also reached the flow head. Inactive and equal hinges had zero derivative. Unequal-count and globally empty DDP reductions passed. Production restarted at the verified Base EMA with fresh states. [Per-rank verification](smoke/passed.json)","",
        "## Checkpoints, reproduction and compute","",
        f"Base came from revision `{inp['ELF-Base']['source']['revision']}`. The original teacher revision was `{inp['teacher']['source']['revision']}`. Training used release `{smoke['release']}` with config SHA-256 `{file_hash(ROOT/'plan.json')}`. The evaluation reused the original SDE implementation at `{FEW_RELEASE.name}`, with SC-CFG 3, ordinary CFG 1, gamma 1.5, logit-normal times, noise scale 2, velocity-conversion floor 0.05 and final argmax/EOS handling. SDE-4 used 5 calls and SDE-32 used 33. The 6,000 Base texts and supporting scores passed checkpoint/configuration, RNG-stream, per-file and per-sample identity checks. [Inputs](INPUTS.json) · [Training config](plan.json) · [Frozen training release](TRAINING_RELEASE.json) · [Saved Base verification](evaluation/base_reuse.json)",""])
