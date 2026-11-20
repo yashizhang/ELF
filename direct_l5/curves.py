@@ -1,11 +1,12 @@
 """Plot all official clustering curves at both generation budgets."""
 import csv
+import sys
+from .paths import ART, ROOT
+
+sys.path.append(str(ART/"elf_pivot_20261116/report_deps"))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
-from .paths import ROOT
-
 
 def plot():
     with (ROOT/"mauve/divergence_curves.csv").open() as f: points=list(csv.DictReader(f))
