@@ -160,6 +160,16 @@ def main():
     complete={a:read_json(ROOT/a/"completed.json") for a in ARMS}
     plan=read_json(ROOT/"plan.json")
     inp=read_json(ROOT/"INPUTS.json")
+    initial={a:read_json(ROOT/a/"initialization.json") for a in ARMS}
+    assert len({v["encoder_state_hash"] for v in initial.values()})==1
+    for a,v in initial.items():
+        assert v["initial_live_hash"]==v["initial_ema_hash"]==inp["ELF-Base"]["ema_state_hash"]
+        assert v["optimizer_initial_states"]==v["additional_updates"]==0
+        assert v["identity"]==complete[a]["identity"] and v["identity"]["training_release"]==smoke["release"]
+        assert v["identity"]["plan_sha256"]==file_hash(ROOT/"plan.json") and v["normalization"]==[0.,.2]
+        for n in (500,1000,1500,2000):
+            m=read_json(ROOT/a/"checkpoints"/f"checkpoint_{n:06d}.json")
+            assert m["update"]==m["schedule"]["completed_updates"]==n and m["sampler_cursor"]==512*n and len(m["optimizer_shards"])==8
     lines=["# Direct ELF fine-tuning with L5",""]
     for a,label in (("V1","Perturbed data latents"),("V2","Attached clean predictions")):
         lines.append(f"**{a} · {label}.** At four steps, mean MAUVE was {order(a,4,'Control')} matched Control ({sd(a,4,'Control')}) and {order(a,4,'Base')} released Base ({sd(a,4,'Base')}). At 32 steps it was {order(a,32,'Control')} Control ({sd(a,32,'Control')}) and {order(a,32,'Base')} Base ({sd(a,32,'Base')}).")
