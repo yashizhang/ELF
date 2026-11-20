@@ -37,6 +37,11 @@ def main():
          "CC":str(ART/"compiler/bin/x86_64-conda-linux-gnu-cc"),"CXX":str(ART/"compiler/bin/x86_64-conda-linux-gnu-c++"),
          "CUBLAS_WORKSPACE_CONFIG":":4096:8","NCCL_ALGO":"Ring","HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
          "DIRECT_ACCOUNT":args.account,"DIRECT_RELEASE":args.release,"DIRECT_ATTEMPT":name,"PIVOT_RELEASE":FEW_RELEASE.name}
+    if args.stage=="features":
+        env.update(OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",DISABLE_TQDM="1")
+    if args.stage=="evaluate":
+        env.update(TORCHINDUCTOR_CACHE_DIR=str(ROOT/"evaluation/inductor"),TRITON_CACHE_DIR=str(ROOT/"evaluation/triton"),
+                   PIVOT_ACCOUNT=ACCOUNT)
     base=["eai","job","new","--account",args.account,"--preemptable","--gpu",str(gpu),"--gpu-model-filter","H100","--cpu",str(cpu),"--mem",str(mem),
           "--data","snow.home.yashi_zhang:/home/toolkit:rw","--image",IMAGE,"--name",name,"--workdir",str(release)]
     for k,v in env.items(): base+=["--env",f"{k}={v}"]
