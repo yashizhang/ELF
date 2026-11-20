@@ -68,6 +68,8 @@ def audit():
     if short_path.exists():
         short=read_json(short_path)
         rows.append({"stage":"shortest-source scorer verification","H100s":0,"H100_hours":0.,"wall_seconds":short["end"]-short["start"],"basis":"local CPU; two source lengths"})
+    recovery=read_json(ROOT/"CHECKPOINT_AUDIT.json")
+    rows.append({"stage":"recovery file verification","H100s":0,"H100_hours":0.,"wall_seconds":recovery["end"]-recovery["start"],"basis":"local CPU; all recovery hashes"})
     write_csv(ROOT/"compute.csv",rows)
     result={"scheduler_gpu_hours":sum(r["H100_hours"] for r in rows),"treatment_overlap_seconds":overlap,"observed_in_training_window_overlap_seconds":observed,
         "initial_treatment_submission_gap_seconds":abs(min(submitted["V1"])-min(submitted["V2"])),

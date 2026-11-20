@@ -253,6 +253,9 @@ def main():
     for a in ARMS:
         v=complete[a]
         lines.append(f"- {a} final EMA is `ema_params1` in [update 2,000]({from_root(v['checkpoint'])}), SHA-256 `{v['final_ema_hash']}`. [Recovery manifest]({from_root(v['final_checkpoint_manifest'])})")
+    checkpoint_audit=read_json(ROOT/"CHECKPOINT_AUDIT.json")
+    assert checkpoint_audit["passed"] and checkpoint_audit["verified_files"]==108
+    lines.extend(["","All 12 recovery weight payloads and all 96 optimizer shards passed independent SHA-256 verification. [Checkpoint audit](CHECKPOINT_AUDIT.json)"])
     lines.extend(["",f"The study used {compute['scheduler_gpu_hours']:.3f} newly allocated H100-hours, including {compute['unsuccessful_gpu_hours']:.3f} hours on unsuccessful allocations. V1 and V2 each requested eight H100s and were submitted {compute['initial_treatment_submission_gap_seconds']:.2f} seconds apart. Their scheduler allocation intervals overlapped for {compute['treatment_overlap_seconds']/60:.2f} minutes. Shared preparation and evaluation each appear once in the ledger. [Per-allocation compute](compute.csv) · [Totals and overlap intervals](compute_summary.json) · [Reproduction and recovery](REPRODUCE.md) · [Reporting code](REPORTING_RELEASE.json) · [MAUVE table](mauve.csv)",""])
     if compute["observed_in_training_window_overlap_seconds"] is not None:
         observed=compute["observed_in_training_window_overlap_seconds"]/60

@@ -18,7 +18,7 @@ def write():
         "resolved_config":str(ROOT/"plan.json"),"smoke_sha256":file_hash(ROOT/"smoke/passed.json"),"gate_completed_posix":smoke["end"],
         "initial_live_and_ema_hash":read_json(ROOT/"INPUTS.json")["ELF-Base"]["ema_state_hash"],"checkpoint_updates":[500,1000,1500,2000]})
     report_rev=CODE.name if re.fullmatch(r"[a-f0-9]{40}",CODE.name) else subprocess.check_output(["git","-C",str(CODE),"rev-parse","HEAD"],text=True).strip()
-    report_files=("report.py","curves.py","compute.py","observe.py","provenance.py","short_check.py","REPRODUCE.md")
+    report_files=("report.py","curves.py","compute.py","observe.py","provenance.py","short_check.py","checkpoints.py","REPRODUCE.md")
     feature_submit=next((ROOT/"jobs").glob("elf_dl5_features_control_*.submission.json"))
     eval_rev=Path(read_json(feature_submit)["workdir"]).name
     atomic_json(ROOT/"REPORTING_RELEASE.json",{"git":report_rev,"worktree":str(CODE),

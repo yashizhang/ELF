@@ -89,6 +89,7 @@ cd /home/toolkit/ELF-direct-l5
 export PYTHONPATH=.:src:/home/toolkit/ELF/artifacts/mauve_saved_outputs/deps
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 "$elf_python" -u -m direct_l5.short_check
+"$elf_python" -u -m direct_l5.checkpoints
 "$elf_python" -u -m direct_l5.score
 cp direct_l5/REPRODUCE.md "$study/REPRODUCE.md"
 "$elf_python" -u -m direct_l5.report
