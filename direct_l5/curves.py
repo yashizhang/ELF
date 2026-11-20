@@ -16,19 +16,20 @@ def plot():
     for row,steps in enumerate((4,32)):
         for seed in (0,1,2):
             ax=axes[row,seed]
-            detail=ax.inset_axes([.39,.39,.55,.55])
+            detail=ax.inset_axes([.39,.39,.55,.55]) if steps==4 else None
             for arm,color in colors.items():
                 subset=[r for r in points if (r["arm"],int(r["steps"]),int(r["clustering_seed"]))==(arm,steps,seed)]
                 assert len(subset)==27
                 x,y=([float(r[k]) for r in subset] for k in ("x","y"))
-                for part in (ax,detail):
+                for part in ((ax,detail) if detail is not None else (ax,)):
                     part.plot(x,y,color=color,linestyle=styles[arm],linewidth=1.5,label=arm)
             ax.set_aspect("equal")
             ax.set(xlim=(0,1.01),ylim=(0,1.01),xticks=[0,.5,1],yticks=[0,.5,1])
             ax.grid(alpha=.16)
-            detail.set(xlim=(0,.12),ylim=(0,.12),xticks=[0,.1],yticks=[0,.1])
-            detail.tick_params(labelsize=6)
-            detail.grid(alpha=.16)
+            if detail is not None:
+                detail.set(xlim=(0,.12),ylim=(0,.12),xticks=[0,.1],yticks=[0,.1])
+                detail.tick_params(labelsize=6)
+                detail.grid(alpha=.16)
             if row==0: ax.set_title(f"Clustering seed {seed}",fontsize=11)
             if seed==0: ax.set_ylabel(f"SDE-{steps}",fontsize=11)
     fig.subplots_adjust(left=.11,right=.985,top=.91,bottom=.18,hspace=.13,wspace=.14)
