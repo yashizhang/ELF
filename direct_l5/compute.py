@@ -25,6 +25,7 @@ def timestamp(value): return datetime.fromisoformat(value.replace("Z","+00:00"))
 def audit():
     rows=[]
     intervals={"V1":[],"V2":[]}
+    submitted={"V1":[],"V2":[]}
     ids=set()
     for path in sorted((ROOT/"jobs").glob("*.submission.json")):
         receipt=read_json(path)
@@ -41,6 +42,7 @@ def audit():
         elif "direct_l5.evaluate" in cmd: stage="generation and supporting evaluation"
         elif "direct_l5.features" in cmd: stage="MAUVE features"
         else: raise ValueError(cmd)
+        if stage in submitted: submitted[stage].append(timestamp(v["created"]))
         for i,r in enumerate(v.get("runs") or [{}]):
             start,end=r.get("startedOn"),r.get("endedOn")
             assert (start is None and end is None) or bool(end), f"Allocation still running: {job}"
@@ -68,6 +70,7 @@ def audit():
         rows.append({"stage":"shortest-source scorer verification","H100s":0,"H100_hours":0.,"wall_seconds":short["end"]-short["start"],"basis":"local CPU; two source lengths"})
     write_csv(ROOT/"compute.csv",rows)
     result={"scheduler_gpu_hours":sum(r["H100_hours"] for r in rows),"treatment_overlap_seconds":overlap,"observed_in_training_window_overlap_seconds":observed,
+        "initial_treatment_submission_gap_seconds":abs(min(submitted["V1"])-min(submitted["V2"])),
         "intervals":intervals,"job_count":len(ids),"by_stage":{t:sum(r["H100_hours"] for r in rows if r["stage"]==t) for t in sorted({r["stage"] for r in rows})},
         "unsuccessful_gpu_hours":sum(r["H100_hours"] for r in rows if r.get("job_id") and r.get("state")!="SUCCEEDED")}
     atomic_json(ROOT/"compute_summary.json",result)

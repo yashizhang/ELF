@@ -138,6 +138,8 @@ def from_root(path): return str(Path(path).relative_to(ROOT))
 
 
 def main():
+    from . import provenance
+    provenance.write()
     train=training()
     stats,previews=measures()
     from .curves import plot
@@ -229,7 +231,7 @@ def main():
     for a in ARMS:
         v=complete[a]
         lines.append(f"- {a} final EMA is `ema_params1` in [update 2,000]({from_root(v['checkpoint'])}), SHA-256 `{v['final_ema_hash']}`. [Recovery manifest]({from_root(v['final_checkpoint_manifest'])})")
-    lines.extend(["",f"The study used {compute['scheduler_gpu_hours']:.3f} newly allocated H100-hours, including {compute['unsuccessful_gpu_hours']:.3f} hours on unsuccessful allocations. V1 and V2 each requested eight H100s. Their scheduler allocation intervals overlapped for {compute['treatment_overlap_seconds']/60:.2f} minutes. Shared preparation and evaluation each appear once in the ledger. [Per-allocation compute](compute.csv) · [Totals and overlap intervals](compute_summary.json) · [Reproduction and recovery](REPRODUCE.md) · [MAUVE table](mauve.csv)",""])
+    lines.extend(["",f"The study used {compute['scheduler_gpu_hours']:.3f} newly allocated H100-hours, including {compute['unsuccessful_gpu_hours']:.3f} hours on unsuccessful allocations. V1 and V2 each requested eight H100s and were submitted {compute['initial_treatment_submission_gap_seconds']:.2f} seconds apart. Their scheduler allocation intervals overlapped for {compute['treatment_overlap_seconds']/60:.2f} minutes. Shared preparation and evaluation each appear once in the ledger. [Per-allocation compute](compute.csv) · [Totals and overlap intervals](compute_summary.json) · [Reproduction and recovery](REPRODUCE.md) · [Reporting code](REPORTING_RELEASE.json) · [MAUVE table](mauve.csv)",""])
     if compute["observed_in_training_window_overlap_seconds"] is not None:
         observed=compute["observed_in_training_window_overlap_seconds"]/60
         lines.extend([f"Live counters placed both treatments between their first and final updates for at least {observed:.2f} overlapping minutes, including checkpoint intervals. [Timestamped update counters](treatment_progress.jsonl)",""])
