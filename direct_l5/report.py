@@ -56,6 +56,8 @@ def training():
         assert len(cand)==count and sum(r["active"] for r in cand)==active
         summary[arm]={"updates":len(rows),"example_visits":rows[-1]["example_visits"],"nonpadding_positions":rows[-1]["cumulative_nonpadding_positions"],
             "candidate_count":count,"active_candidates":active,"hinge_active_fraction":active/count if count else None,
+            "scheduled_updates_clipped":sum(q["global_grad_norm_before_clip"]>1 for q in scheduled),
+            "other_updates_clipped":sum(q["global_grad_norm_before_clip"]>1 for q in rows if q["update"]%8),
             "candidate_content_tokens":sum(v["candidate_content_tokens"] for v in rows),
             "candidate_lengths":[min(v["length"] for v in cand),max(v["length"] for v in cand)] if count else None,
             "mean_anchor":mean(v["source_anchor"] for v in scheduled) if count else None,"mean_nll":mean(v["c"] for v in cand) if count else None,
@@ -236,6 +238,9 @@ def main():
         first,last=(train[a][key] for key in ("first_50_scheduled","last_50_scheduled"))
         if first["candidates"] and last["candidates"]:
             lines.extend([f"{a} had an active hinge for {first['active_fraction']:.1%} of candidates in its first 50 scheduled batches and {last['active_fraction']:.1%} in its last 50. Mean candidate NLL changed from {first['mean_candidate_nll']:.3f} to {last['mean_candidate_nll']:.3f}.",""])
+    clipped=", ".join(f"{a} {train[a]['scheduled_updates_clipped']}/250" for a in ARMS)
+    other=", ".join(f"{a} {train[a]['other_updates_clipped']}/1,750" for a in ARMS)
+    lines.extend([f"The global gradient norm exceeded 1 on these cadence updates ({clipped}). On the other updates, counts were {other}. [Training diagnostics](training_summary.json)",""])
     source=read_json(ROOT/"anchors/manifest.json")
     lines.extend([f"Each arm visited 1,024,000 examples and {train['Control']['nonpadding_positions']:,} valid positions. The cache covers all {source['sources']:,} source visits across 250 scheduled batches, with content lengths {source['min_length']}–{source['max_length']}. V1 candidates spanned {train['V1']['candidate_lengths']} tokens and V2 spanned {train['V2']['candidate_lengths']}. All 16,000 rank/update native fingerprints matched across arms. Selected parent IDs, sampled Gumbel fingerprints, lengths and full-batch anchors matched across the treatments. [Training table](training.csv) · [Component gradient norms](training_component_norms.csv) · [Source cache](anchors/manifest.json)",""])
     err=max(q["native_parity"]["maximum_absolute_gradient_error"] for q in smoke["ranks"])
