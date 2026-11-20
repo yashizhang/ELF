@@ -51,7 +51,7 @@ class PilotSchedule:
 
 
 class Pilot:
-    def __init__(self, root, plan_path, arm, device, wrap_ddp=True):
+    def __init__(self, root, plan_path, arm, device, wrap_ddp=True, initial_lr=1e-4):
         self.root, self.arm, self.device = Path(root), arm, device
         self.plan_path = Path(plan_path)
         self.plan = read_json(plan_path)
@@ -86,7 +86,7 @@ class Pilot:
         self.encoder_hash = state_hash(self.encoder.state_dict())
         self.ema = {k: v.detach().clone() for k, v in self.elf.state_dict().items()}
         assert state_hash(self.ema) == spec['ema_state_hash']
-        self.optimizer = get_optimizer(self.elf, self.cfg, lr=1e-4)
+        self.optimizer = get_optimizer(self.elf, self.cfg, lr=initial_lr)
         assert not self.optimizer.state, 'Fresh pilot must start without original optimizer/momentum'
         self.schedule = PilotSchedule(self.optimizer)
         self.branch = torch.Generator(device='cpu')

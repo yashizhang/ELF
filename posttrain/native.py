@@ -243,7 +243,7 @@ def forward_native(model, encoder, batch, config, branch_generator):
                    / torch.clamp(l2_mask.sum(), min=1.0)).detach()
 
     metrics = {"loss": loss.detach(), "l2_loss": l2_loss_val, "ce_loss": ce_loss_val}
-    context = {"h_pred": net_out, "branch": decoder_step_active, "sc_scale": self_cond_cfg_scale,
+    context = {"h_pred": net_out, "h_data": x0, "branch": decoder_step_active, "sc_scale": self_cond_cfg_scale,
                "targets": decoder_targets, "valid_mask": loss_mask, "t": t,
                "noise": noise, "denoiser_z": denoiser_z,
                "self_cond_mask": use_self_cond_mask}
