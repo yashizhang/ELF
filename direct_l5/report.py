@@ -1,8 +1,10 @@
 """Audit the single training trajectory per arm and publish the measured comparisons."""
 import csv
 from datetime import datetime, timezone
+import html
 import json
 import math
+import re
 from pathlib import Path
 from statistics import mean
 
@@ -78,6 +80,7 @@ def training():
 def measures():
     pooled={}
     all_seeds=[]
+    previews=[]
     qualitative=["# Fixed generation examples","","Each section gives the complete seed-20 text for sample IDs 0, 1 and 2, in generation order.",""]
     cols=("gen_ppl","entropy","repeated_4gram_fraction","gpt2_length_before","gpt2_length_after","t5_retokenized_length","empty_fraction",
         "nonempty_count","entropy_scored_count","repeated_4gram_fraction_defined_count","ppl_scored_count","total_scored_token_weight","total_weighted_evaluator_nll",
@@ -93,8 +96,15 @@ def measures():
                     **{k:m.get(k) for k in cols},"samples_file":m["samples_file"],"per_sample_file":m["scores_file"]})
                 if seed==20:
                     qualitative.extend([f"## {arm}, SDE-{steps}",""])
+                    starts=[]
                     for row in texts[:3]:
-                        qualitative.extend([f"### Seed 20, sample {row['id']}","","~~~~text",row["generated"],"~~~~",""])
+                        body=row["generated"]
+                        fence="~"*max(4,1+max((len(m) for m in re.findall(r"(?m)^~+",body)),default=0))
+                        qualitative.extend([f"### Seed 20, sample {row['id']}","",fence+"text",body,fence,""])
+                        words=body.split()
+                        opening=" ".join(words[:14])+(" …" if len(words)>14 else "")
+                        starts.append(html.escape(opening or "(empty)").replace("|","&#124;"))
+                    previews.append([arm,steps,*starts])
             def aggregate(metric,weight):
                 terms=[(d[metric],d[weight]) for d in docs if d.get(metric) is not None and d.get(weight)]
                 return sum(x*w for x,w in terms)/sum(w for _,w in terms)
@@ -107,7 +117,7 @@ def measures():
     write_csv(ROOT/"evaluation_per_seed.csv",all_seeds)
     write_csv(ROOT/"evaluation_pooled.csv",list(pooled.values()))
     (ROOT/"QUALITATIVE.md").write_text("\n".join(qualitative))
-    return pooled
+    return pooled,previews
 
 
 def table(lines,header,rows):
@@ -125,7 +135,9 @@ def from_root(path): return str(Path(path).relative_to(ROOT))
 
 def main():
     train=training()
-    stats=measures()
+    stats,previews=measures()
+    from .curves import plot
+    plot()
     compute=audit()
     with (ROOT/"mauve.csv").open() as f: values=list(csv.DictReader(f))
     mauve={(a,s):[float(v["mauve"]) for v in sorted(values,key=lambda r:int(r["clustering_seed"])) if (v["arm"],int(v["steps"]))==(a,s)] for a in ALL for s in (4,32)}
@@ -136,7 +148,7 @@ def main():
         d=delta(a,s,ref)
         return "above" if d>0 else "below" if d<0 else "equal to"
     def sd(a,s,b):
-        return f"{delta(a,s,b):+.4f}"
+        return f"{delta(a,s,b):+.6f}"
     best={s:max(("V1","V2"),key=lambda a:avg[a,s]) for s in (4,32)}
     n=read_json(ROOT/"mauve/scoring.json")["count"]
     counts=read_json(ROOT/"mauve/sample_counts.json")
@@ -149,18 +161,26 @@ def main():
         lines.append(f"**{a} · {label}.** At four steps, mean MAUVE was {order(a,4,'Control')} matched Control ({sd(a,4,'Control')}) and {order(a,4,'Base')} released Base ({sd(a,4,'Base')}). At 32 steps it was {order(a,32,'Control')} Control ({sd(a,32,'Control')}) and {order(a,32,'Base')} Base ({sd(a,32,'Base')}).")
         lines.append("")
     if best[4]==best[32]:
-        lines.append(f"{best[4]} had the higher treatment MAUVE at both sampling budgets. Its lead was {abs(delta('V1',4,'V2')):.4f} at four steps and {abs(delta('V1',32,'V2')):.4f} at 32.")
+        lines.append(f"{best[4]} had the higher treatment MAUVE at both sampling budgets. Its lead was {abs(delta('V1',4,'V2')):.6f} at four steps and {abs(delta('V1',32,'V2')):.6f} at 32.")
     else:
-        lines.append(f"The treatment ordering reversed. {best[4]} led at four steps by {abs(delta('V1',4,'V2')):.4f}, and {best[32]} led at 32 steps by {abs(delta('V1',32,'V2')):.4f}.")
+        lines.append(f"The treatment ordering reversed. {best[4]} led at four steps by {abs(delta('V1',4,'V2')):.6f}, and {best[32]} led at 32 steps by {abs(delta('V1',32,'V2')):.6f}.")
     lines.extend(["","## Final generation results","","Each row pools 1,000 outputs from each of inference seeds 20, 21 and 22. Higher MAUVE means closer agreement with the common OWT training-pool reference. The three scores and their range measure clustering variability. Each trained model used one training seed, 42.",""])
     rows=[]
     for s in (4,32):
         for a in ALL:
             v=stats[a,s]; m=mauve[a,s]
-            rows.append([s,a," / ".join(fmt(x) for x in m),fmt(avg[a,s]),f"{min(m):.4f}–{max(m):.4f}",sd(a,s,"Control"),sd(a,s,"Base"),
+            rows.append([s,a," / ".join(fmt(x,6) for x in m),fmt(avg[a,s],6),f"{min(m):.6f}–{max(m):.6f}",sd(a,s,"Control"),sd(a,s,"Base"),
                         fmt(v["ppl"],2),fmt(v["entropy"],3),fmt(v["rep4"],4),fmt(v["length"],1),f"{v['empty']}/{v['generated']}"])
     table(lines,["SDE steps","Arm","MAUVE seeds 0 / 1 / 2","Mean","Range","Δ Control","Δ Base","GenPPL ↓","Unigram entropy","Repeated 4-grams ↓","Mean GPT-2 length","Empty"],rows)
     for s in (4,32):
+        comparisons=[]
+        for a in ("V1","V2"):
+            details=[]
+            for b in ("Control","Base"):
+                above=sum(x>y for x,y in zip(mauve[a,s],mauve[b,s]))
+                details.append(f"{above}/3 above {b}")
+            comparisons.append(a+" ("+", ".join(details)+")")
+        lines.extend([f"With matched clustering seeds, SDE-{s} gave "+", ".join(comparisons)+".",""])
         a=best[s]; b="V1" if a=="V2" else "V2"
         x,y=stats[a,s],stats[b,s]
         p="lower" if x["ppl"]<y["ppl"] else "higher"
@@ -169,7 +189,7 @@ def main():
         lines.extend([f"At {s} steps, {a} had {p} GenPPL, {r} four-gram repetition and {e} unigram entropy than {b}. "
                       f"Relative to matched Control, V1 changed GenPPL by {stats['V1',s]['ppl']-stats['Control',s]['ppl']:+.2f} and repetition by {stats['V1',s]['rep4']-stats['Control',s]['rep4']:+.4f}. "
                       f"The corresponding V2 changes were {stats['V2',s]['ppl']-stats['Control',s]['ppl']:+.2f} and {stats['V2',s]['rep4']-stats['Control',s]['rep4']:+.4f}.",""])
-    lines.extend([f"Official mauve-text 0.4.0 used {n:,} GPT-2 Large terminal features per distribution, right truncation at 1,024 tokens, 300 buckets, scaling factor 5 and clustering seeds 0/1/2. The seed-42 reference contains 3,000 real blocks from the pinned OWT training pool. Across the nine corpora, {sum(v['requested']-v['nonempty'] for v in counts.values())} strings were empty, {sum(v['failed_nonempty'] for v in counts.values())} nonempty texts failed featurization and {sum(v['balanced_out'] for v in counts.values())} additional rows were excluded to equalize counts. Each corpus used its first eligible rows in recorded order. [Sample counts and exclusions](mauve/sample_counts.json) · [Curves](mauve/divergence_curves.csv) · [Feature caches](mauve/features/manifest.json)","",
+    lines.extend([f"Official mauve-text 0.4.0 used {n:,} GPT-2 Large terminal features per distribution, right truncation at 1,024 tokens, 300 buckets, scaling factor 5 and clustering seeds 0/1/2. The seed-42 reference contains 3,000 real blocks from the pinned OWT training pool. Across the nine corpora, {sum(v['requested']-v['nonempty'] for v in counts.values())} strings were empty, {sum(v['failed_nonempty'] for v in counts.values())} nonempty texts failed featurization and {sum(v['balanced_out'] for v in counts.values())} additional rows were excluded to equalize counts. Each corpus used its first eligible rows in recorded order. [Sample counts and exclusions](mauve/sample_counts.json) · [Curve plot](mauve/divergence_curves.png) · [Curve coordinates](mauve/divergence_curves.csv) · [Feature caches](mauve/features/manifest.json)","",
        "GenPPL is the exponential of the frozen evaluator’s pooled token-weighted NLL. Entropy is the mean per-output GPT-2 unigram entropy. Repetition is one minus the distinct-to-total four-gram ratio, averaged over outputs with at least four tokens. Length is measured before the 1,024-token scoring cap. [Per-seed metrics and all raw text paths](evaluation_per_seed.csv) · [Pooled metrics](evaluation_pooled.csv) · [All 24 fixed qualitative examples, seed 20 IDs 0–2](QUALITATIVE.md)","",
        "## Training and verification","",
        "Each trained arm strict-loaded the same released update-95,085 ELF-B EMA into live and EMA weights. Muon and auxiliary Adam started fresh. All arms used 2,000 updates, 8 × 64 examples per update, sequence length 1,024, native BF16 forwards, FP32 parameters and optimizer states, gradient clipping at 1, and EMA decay 0.99. The resolved learning rate started at 1e-7, reached 1e-5 at update 100 and reached 1e-6 at update 2,000. Per-update logs include both group rates. The original native optimizer partition, mode probabilities, losses, dropout and learned guidance were retained.","",
@@ -187,12 +207,22 @@ def main():
     serr=max(q[a]["hard_ST_error"] for q in smoke["ranks"] for a in ("V1","V2"))
     lines.extend([f"Before production, an eight-H100 disposable run matched the original native loss and clipped gradients (largest absolute gradient difference {err:.3g}). Independently rescoring all 512 sources checked the anchor. Hard and straight-through candidate NLLs differed by at most {serr:.3g} in the attachment tests. Prefix-only and target-only gradients were nonzero. On active fixtures V1 reached the backbone and vocabulary head, and V2 also reached the flow head. Inactive and equal hinges had zero derivative. Unequal-count and globally empty DDP reductions passed. Production restarted at the verified Base EMA with fresh states. [Per-rank verification](smoke/passed.json)","",
        "## Checkpoints, reproduction and compute","",
-       f"Base came from revision `{inp['ELF-Base']['source']['revision']}`. The original teacher revision was `{inp['teacher']['source']['revision']}`. Training used release `{smoke['release']}` with config SHA-256 `{file_hash(ROOT/'plan.json')}`. The evaluation reused the original SDE implementation at `{FEW_RELEASE.name}`, with SC-CFG 3, ordinary CFG 1, gamma 1.5, logit-normal times, noise scale 2, velocity-conversion floor 0.05 and final argmax/EOS handling. SDE-4 used 5 calls and SDE-32 used 33. The 6,000 Base texts and supporting scores passed checkpoint/configuration, RNG-stream, per-file and per-sample identity checks. [Inputs](INPUTS.json) · [Training config](plan.json) · [Saved Base verification](evaluation/base_reuse.json)",""])
+       f"Base came from revision `{inp['ELF-Base']['source']['revision']}`. The original teacher revision was `{inp['teacher']['source']['revision']}`. Training used release `{smoke['release']}` with config SHA-256 `{file_hash(ROOT/'plan.json')}`. The evaluation reused the original SDE implementation at `{FEW_RELEASE.name}`, with SC-CFG 3, ordinary CFG 1, gamma 1.5, logit-normal times, noise scale 2, velocity-conversion floor 0.05 and final argmax/EOS handling. SDE-4 used 5 calls and SDE-32 used 33. The 6,000 Base texts and supporting scores passed checkpoint/configuration, RNG-stream, per-file and per-sample identity checks. [Inputs](INPUTS.json) · [Training config](plan.json) · [Frozen training release](TRAINING_RELEASE.json) · [Saved Base verification](evaluation/base_reuse.json)",""])
     for a in ARMS:
         v=complete[a]
         lines.append(f"- {a} final EMA is `ema_params1` in [update 2,000]({from_root(v['checkpoint'])}), SHA-256 `{v['final_ema_hash']}`. [Recovery manifest]({from_root(v['final_checkpoint_manifest'])})")
     lines.extend(["",f"The study used {compute['scheduler_gpu_hours']:.3f} newly allocated H100-hours, including {compute['unsuccessful_gpu_hours']:.3f} hours on unsuccessful allocations. V1 and V2 each requested eight H100s. Their scheduler allocation intervals overlapped for {compute['treatment_overlap_seconds']/60:.2f} minutes. Shared preparation and evaluation each appear once in the ledger. [Per-allocation compute](compute.csv) · [Totals and overlap intervals](compute_summary.json) · [Reproduction and recovery](REPRODUCE.md) · [MAUVE table](mauve.csv)",""])
-    (ROOT/"L5_ELF_FINETUNE_RESULTS.md").write_text("\n".join(lines))
+    if compute["observed_in_training_window_overlap_seconds"] is not None:
+        observed=compute["observed_in_training_window_overlap_seconds"]/60
+        lines.extend([f"Live counters placed both treatments between their first and final updates for at least {observed:.2f} overlapping minutes, including checkpoint intervals. [Timestamped update counters](treatment_progress.jsonl)",""])
+    lines.extend(["<details><summary>Fixed sample openings for every arm and setting</summary>","",
+                  "The first 14 whitespace-separated words identify each seed-20 example. [Read all 24 complete texts](QUALITATIVE.md)"])
+    table(lines,["Arm","SDE steps","ID 0","ID 1","ID 2"],previews)
+    lines.extend(["</details>",""])
+    lines.extend(["A single training seed supports an exploratory comparison. The three clustering seeds measure sensitivity to the MAUVE fit on the same generated text.",""])
+    report="\n".join(lines)
+    report=re.sub(r"\]\((?!/|https?://)([^)]+)\)",lambda m:"]("+str(ROOT/m.group(1))+")",report)
+    (ROOT/"L5_ELF_FINETUNE_RESULTS.md").write_text(report)
     target=PROJECT/"L5_ELF_FINETUNE_RESULTS.md"
     if target.is_symlink(): assert target.resolve()==ROOT/"L5_ELF_FINETUNE_RESULTS.md"
     elif not target.exists(): target.symlink_to(ROOT/"L5_ELF_FINETUNE_RESULTS.md")

@@ -52,12 +52,18 @@ def audit():
                          "exit_code":r.get("exitCode"),"basis":"scheduler startedOn to endedOn, including startup"})
             if stage in intervals and start: intervals[stage].append((s,e))
     overlap=sum(max(0.,min(e,h)-max(s,g)) for s,e in intervals["V1"] for g,h in intervals["V2"])
+    progress_path=ROOT/"treatment_progress.jsonl"
+    observed=None
+    if progress_path.exists():
+        points=[json.loads(line) for line in progress_path.read_text().splitlines()]
+        together=[p["utc_posix"] for p in points if 0<p["V1"]<2000 and 0<p["V2"]<2000]
+        observed=sum(max(0.,min(e,h,max(together))-max(s,g,min(together))) for s,e in intervals["V1"] for g,h in intervals["V2"]) if together else 0.
     scoring=read_json(ROOT/"mauve/scoring.json")
     rows+=[{"stage":"input validation, data plan and Base artifact verification","H100s":0,"H100_hours":0.,"basis":"local CPU; no cluster allocation; elapsed time uninstrumented"},
            {"stage":"official MAUVE clustering","H100s":0,"H100_hours":0.,"wall_seconds":scoring["ended"]-scoring["started"],"basis":"local CPU run wall time"},
            {"stage":"historical MAUVE reference, cached Base-4 features, saved Base texts and GenPPL","H100s":0,"H100_hours":0.,"basis":"reused; historical allocations excluded"}]
     write_csv(ROOT/"compute.csv",rows)
-    result={"scheduler_gpu_hours":sum(r["H100_hours"] for r in rows),"treatment_overlap_seconds":overlap,
+    result={"scheduler_gpu_hours":sum(r["H100_hours"] for r in rows),"treatment_overlap_seconds":overlap,"observed_in_training_window_overlap_seconds":observed,
         "intervals":intervals,"job_count":len(ids),"by_stage":{t:sum(r["H100_hours"] for r in rows if r["stage"]==t) for t in sorted({r["stage"] for r in rows})},
         "unsuccessful_gpu_hours":sum(r["H100_hours"] for r in rows if r.get("job_id") and r.get("state")!="SUCCEEDED")}
     atomic_json(ROOT/"compute_summary.json",result)
