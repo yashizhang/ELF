@@ -186,6 +186,10 @@ def main():
             rows.append([s,a," / ".join(fmt(x,6) for x in m),fmt(avg[a,s],6),f"{min(m):.6f}–{max(m):.6f}",sd(a,s,"Control"),sd(a,s,"Base"),
                         fmt(v["ppl"],2),fmt(v["entropy"],3),fmt(v["rep4"],4),fmt(v["length"],1),f"{v['empty']}/{v['generated']}"])
     table(lines,["SDE steps","Arm","MAUVE seeds 0 / 1 / 2","Mean","Range","Δ Control","Δ Base","GenPPL ↓","Unigram entropy","Repeated 4-grams ↓","Mean GPT-2 length","Empty"],rows)
+    old=[read_json(MAUVE/"clusters"/f"base_sde4_sc3_seed{i}.json") for i in (0,1,2)]
+    if all(v["scored_per_distribution"]==n for v in old):
+        difference=max(abs(mauve["Base",4][i]-v["mauve"]) for i,v in enumerate(old))
+        lines.extend([f"Recomputing Base SDE-4 against the historical reference reproduced its three prior MAUVE scores with a maximum absolute difference of {difference:.3g}.",""])
     for s in (4,32):
         comparisons=[]
         for a in ("V1","V2"):
@@ -229,6 +233,12 @@ def main():
     if compute["observed_in_training_window_overlap_seconds"] is not None:
         observed=compute["observed_in_training_window_overlap_seconds"]/60
         lines.extend([f"Live counters placed both treatments between their first and final updates for at least {observed:.2f} overlapping minutes, including checkpoint intervals. [Timestamped update counters](treatment_progress.jsonl)",""])
+    edge=ROOT/"smoke/shortest_sources.json"
+    if edge.exists():
+        short=read_json(edge)
+        assert short["passed"]
+        lengths=[v["length"] for v in short["records"]]
+        lines.extend([f"After the complete cache identified the shortest sources, a supplemental FP32 CPU check tested real OWT lengths {lengths[0]} and {lengths[1]}. A one-token sequence had zero prefix gradient and a nonzero target gradient, as expected for a single decision from the fixed decoder start. [Scorer endpoint checks](smoke/shortest_sources.json)",""])
     lines.extend(["<details><summary>Fixed sample openings for every arm and setting</summary>","",
                   "The first 14 whitespace-separated words identify each seed-20 example. [Read all 24 complete texts](QUALITATIVE.md)"])
     table(lines,["Arm","SDE steps","ID 0","ID 1","ID 2"],previews)

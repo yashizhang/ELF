@@ -62,6 +62,10 @@ def audit():
     rows+=[{"stage":"input validation, data plan and Base artifact verification","H100s":0,"H100_hours":0.,"basis":"local CPU; no cluster allocation; elapsed time uninstrumented"},
            {"stage":"official MAUVE clustering","H100s":0,"H100_hours":0.,"wall_seconds":scoring["ended"]-scoring["started"],"basis":"local CPU run wall time"},
            {"stage":"historical MAUVE reference, cached Base-4 features, saved Base texts and GenPPL","H100s":0,"H100_hours":0.,"basis":"reused; historical allocations excluded"}]
+    short_path=ROOT/"smoke/shortest_sources.json"
+    if short_path.exists():
+        short=read_json(short_path)
+        rows.append({"stage":"shortest-source scorer verification","H100s":0,"H100_hours":0.,"wall_seconds":short["end"]-short["start"],"basis":"local CPU; two source lengths"})
     write_csv(ROOT/"compute.csv",rows)
     result={"scheduler_gpu_hours":sum(r["H100_hours"] for r in rows),"treatment_overlap_seconds":overlap,"observed_in_training_window_overlap_seconds":observed,
         "intervals":intervals,"job_count":len(ids),"by_stage":{t:sum(r["H100_hours"] for r in rows if r["stage"]==t) for t in sorted({r["stage"] for r in rows})},
