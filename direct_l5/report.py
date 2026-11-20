@@ -62,6 +62,11 @@ def training():
             "mean_scheduled_L5":mean(v["aux_loss"] for v in scheduled) if arm!="Control" else None,
             "first100_native":mean(v["native_loss"] for v in rows[:100]),"last100_native":mean(v["native_loss"] for v in rows[-100:]),
             "mean_update_seconds":mean(v["update_seconds"] for v in rows),"peak_GiB":max(v["peak_allocated_bytes"] for v in rows)/2**30}
+        if arm!="Control":
+            for name,portion in (("first_50_scheduled",scheduled[:50]),("last_50_scheduled",scheduled[-50:])):
+                total=sum(v["candidate_count"] for v in portion)
+                summary[arm][name]={"candidates":total,"active_fraction":sum(v["active_candidates"] for v in portion)/total if total else None,
+                    "mean_candidate_nll":sum((v["mean_candidate_nll"] or 0.)*v["candidate_count"] for v in portion)/total if total else None}
     with np.load(ROOT/"anchors/batch_scores.npz") as d: anchor=d["means"]
     for rank in range(8):
         for i,(co,a,b) in enumerate(zip(*(traces[x][rank] for x in ARMS)),1):
@@ -227,6 +232,10 @@ def main():
         rows.append([a,v["candidate_count"],v["active_candidates"],fmt(v["hinge_active_fraction"],3),fmt(v["mean_anchor"]),fmt(v["mean_nll"]),fmt(v["mean_scheduled_L5"]),
                      fmt(v["first100_native"]),fmt(v["last100_native"]),fmt(v["mean_update_seconds"],2),fmt(v["peak_GiB"],1)])
     table(lines,["Arm","Candidates","Active","Active fraction","Mean source anchor","Mean candidate NLL","Mean scheduled L5","Native first 100","Native last 100","s/update","Peak allocated GiB/rank"],rows)
+    for a in ("V1","V2"):
+        first,last=(train[a][key] for key in ("first_50_scheduled","last_50_scheduled"))
+        if first["candidates"] and last["candidates"]:
+            lines.extend([f"{a} had an active hinge for {first['active_fraction']:.1%} of candidates in its first 50 scheduled batches and {last['active_fraction']:.1%} in its last 50. Mean candidate NLL changed from {first['mean_candidate_nll']:.3f} to {last['mean_candidate_nll']:.3f}.",""])
     source=read_json(ROOT/"anchors/manifest.json")
     lines.extend([f"Each arm visited 1,024,000 examples and {train['Control']['nonpadding_positions']:,} valid positions. The cache covers all {source['sources']:,} source visits across 250 scheduled batches, with content lengths {source['min_length']}–{source['max_length']}. V1 candidates spanned {train['V1']['candidate_lengths']} tokens and V2 spanned {train['V2']['candidate_lengths']}. All 16,000 rank/update native fingerprints matched across arms. Selected parent IDs, sampled Gumbel fingerprints, lengths and full-batch anchors matched across the treatments. [Training table](training.csv) · [Component gradient norms](training_component_norms.csv) · [Source cache](anchors/manifest.json)",""])
     err=max(q["native_parity"]["maximum_absolute_gradient_error"] for q in smoke["ranks"])
