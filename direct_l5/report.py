@@ -92,6 +92,7 @@ def measures():
             for seed in SEEDS:
                 m,texts,_=verified(arm,cell,seed)
                 docs.append(m)
+                assert math.isclose(math.exp(m["total_weighted_evaluator_nll"]/m["total_scored_token_weight"]),m["gen_ppl"],rel_tol=1e-10)
                 all_seeds.append({"arm":arm,"steps":steps,"seed":seed,"SC_CFG":3,"CFG":1,"gamma":1.5,"calls":steps+1,
                     **{k:m.get(k) for k in cols},"samples_file":m["samples_file"],"per_sample_file":m["scores_file"]})
                 if seed==20:
@@ -109,9 +110,12 @@ def measures():
                 terms=[(d[metric],d[weight]) for d in docs if d.get(metric) is not None and d.get(weight)]
                 return sum(x*w for x,w in terms)/sum(w for _,w in terms)
             n=sum(d["generated_count"] for d in docs)
-            v={"arm":arm,"steps":steps,"ppl":math.exp(sum(d["total_weighted_evaluator_nll"] for d in docs)/sum(d["total_scored_token_weight"] for d in docs)),
-                "entropy":aggregate("entropy","entropy_scored_count"),"rep4":aggregate("repeated_4gram_fraction","repeated_4gram_fraction_defined_count"),
-                "length":aggregate("gpt2_length_before","gpt2_length_before_defined_count"),"length_after":aggregate("gpt2_length_after","gpt2_length_after_defined_count"),
+            v={"arm":arm,"steps":steps,"ppl":mean(d["gen_ppl"] for d in docs),"entropy":mean(d["entropy"] for d in docs),
+                "rep4":mean(d["repeated_4gram_fraction"] for d in docs),"length":mean(d["gpt2_length_before"] for d in docs),
+                "length_after":mean(d["gpt2_length_after"] for d in docs),
+                "pooled_token_weighted_genppl":math.exp(sum(d["total_weighted_evaluator_nll"] for d in docs)/sum(d["total_scored_token_weight"] for d in docs)),
+                "pooled_output_entropy":aggregate("entropy","entropy_scored_count"),"pooled_output_rep4":aggregate("repeated_4gram_fraction","repeated_4gram_fraction_defined_count"),
+                "pooled_output_length":aggregate("gpt2_length_before","gpt2_length_before_defined_count"),
                 "empty":n-sum(d["nonempty_count"] for d in docs),"requested":sum(d["requested_count"] for d in docs),"generated":n}
             pooled[arm,steps]=v
     write_csv(ROOT/"evaluation_per_seed.csv",all_seeds)
@@ -164,7 +168,7 @@ def main():
         lines.append(f"{best[4]} had the higher treatment MAUVE at both sampling budgets. Its lead was {abs(delta('V1',4,'V2')):.6f} at four steps and {abs(delta('V1',32,'V2')):.6f} at 32.")
     else:
         lines.append(f"The treatment ordering reversed. {best[4]} led at four steps by {abs(delta('V1',4,'V2')):.6f}, and {best[32]} led at 32 steps by {abs(delta('V1',32,'V2')):.6f}.")
-    lines.extend(["","## Final generation results","","Each row pools 1,000 outputs from each of inference seeds 20, 21 and 22. Higher MAUVE means closer agreement with the common OWT training-pool reference. The three scores and their range measure clustering variability. Each trained model used one training seed, 42.",""])
+    lines.extend(["","## Final generation results","","MAUVE pools 1,000 outputs from each of inference seeds 20, 21 and 22. Supporting metrics follow the original arithmetic mean of the three inference-seed results. Higher MAUVE means closer agreement with the common OWT training-pool reference. The three scores and their range measure clustering variability. Each trained model used one training seed, 42.",""])
     rows=[]
     for s in (4,32):
         for a in ALL:
@@ -190,7 +194,7 @@ def main():
                       f"Relative to matched Control, V1 changed GenPPL by {stats['V1',s]['ppl']-stats['Control',s]['ppl']:+.2f} and repetition by {stats['V1',s]['rep4']-stats['Control',s]['rep4']:+.4f}. "
                       f"The corresponding V2 changes were {stats['V2',s]['ppl']-stats['Control',s]['ppl']:+.2f} and {stats['V2',s]['rep4']-stats['Control',s]['rep4']:+.4f}.",""])
     lines.extend([f"Official mauve-text 0.4.0 used {n:,} GPT-2 Large terminal features per distribution, right truncation at 1,024 tokens, 300 buckets, scaling factor 5 and clustering seeds 0/1/2. The seed-42 reference contains 3,000 real blocks from the pinned OWT training pool. Across the nine corpora, {sum(v['requested']-v['nonempty'] for v in counts.values())} strings were empty, {sum(v['failed_nonempty'] for v in counts.values())} nonempty texts failed featurization and {sum(v['balanced_out'] for v in counts.values())} additional rows were excluded to equalize counts. Each corpus used its first eligible rows in recorded order. [Sample counts and exclusions](mauve/sample_counts.json) · [Curve plot](mauve/divergence_curves.png) · [Curve coordinates](mauve/divergence_curves.csv) · [Feature caches](mauve/features/manifest.json) · [Official MAUVE documentation](https://krishnap25.github.io/mauve/)","",
-       "GenPPL is the exponential of the frozen evaluator’s pooled token-weighted NLL. Entropy is the mean per-output GPT-2 unigram entropy. Repetition is one minus the distinct-to-total four-gram ratio, averaged over outputs with at least four tokens. Length is measured before the 1,024-token scoring cap. [Per-seed metrics and all raw text paths](evaluation_per_seed.csv) · [Pooled metrics](evaluation_pooled.csv) · [All 24 fixed qualitative examples, seed 20 IDs 0–2](QUALITATIVE.md)","",
+       "Within each seed, GenPPL is the exponential of the frozen evaluator’s token-weighted NLL. The supporting table also gives the GenPPL obtained by pooling token weights across all three seeds. Entropy is the mean per-output GPT-2 unigram entropy. Repetition is one minus the distinct-to-total four-gram ratio, averaged over outputs with at least four tokens. Length is measured before the 1,024-token scoring cap. [Per-seed metrics and all raw text paths](evaluation_per_seed.csv) · [Pooled metrics](evaluation_pooled.csv) · [All 24 fixed qualitative examples, seed 20 IDs 0–2](QUALITATIVE.md)","",
        "## Training and verification","",
        "Each trained arm strict-loaded the same released update-95,085 ELF-B EMA into live and EMA weights. Muon and auxiliary Adam started fresh. All arms used 2,000 updates, 8 × 64 examples per update, sequence length 1,024, native BF16 forwards, FP32 parameters and optimizer states, gradient clipping at 1, and EMA decay 0.99. The resolved learning rate started at 1e-7, reached 1e-5 at update 100 and reached 1e-6 at update 2,000. Per-update logs include both group rates. The original native optimizer partition, mode probabilities, losses, dropout and learned guidance were retained. [Original ELF implementation](https://github.com/yashizhang/ELF/tree/d2070e21e866ce6833ea02a8a891e5c3af8cc5a5)","",
        "The frozen T5-small provided data latents with mean 0 and standard deviation 0.2. V1 decoded 0.95 times the normalized data latent plus 0.10 times independent Gaussian noise on valid positions. V2 decoded the attached main clean prediction from the same native denoiser call. Both used the full shared decoder at time 1, a zero self-conditioning half and the selected row’s native guidance. Control ran the native objective alone.","",
