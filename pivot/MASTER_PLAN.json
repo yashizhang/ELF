@@ -1,0 +1,411 @@
+{
+  "account": "snow.research.er",
+  "allocation_registry": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/allocations.json",
+  "artifact_root": "/home/toolkit/ELF/artifacts/elf_pivot_20261116",
+  "campaign": "ELF pivot 2026-11-16",
+  "created_utc": "2026-11-16T23:13:16.460487+00:00",
+  "evaluation": {
+    "arms": [
+      "ELF-Base",
+      "Saved-L2",
+      "Saved-L5",
+      "ELF-Continue",
+      "ELF-PredCE"
+    ],
+    "artifact_root": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step",
+    "base_reference_directory": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/ELF-Base",
+    "base_reference_manifest": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/ELF_BASE_REFERENCE.json",
+    "base_reference_manifest_sha256": "bb148163eceb7ecd59691f83cd40cfce55eb731f3d8f900a42290e06b9654077",
+    "base_reference_state": "verified_shared_base_measurements",
+    "confirmation_count_per_seed": 1000,
+    "confirmation_seeds": [
+      20,
+      21,
+      22
+    ],
+    "goal1_analysis_commit": "9154eb84b3a4a2abfc833aba74c50802faebf0e4",
+    "goal1_completion_audit": {
+      "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/COMPLETION_AUDIT.json",
+      "sha256": "1378c435846285c14c84783fff49295c7625a3ff3cd9e2e5d21f24bad4999b3a"
+    },
+    "goal1_report": {
+      "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/FEW_STEP_RESULTS.md",
+      "sha256": "9ae7f450e3ec74ecdc9aaacd491ad2e492561a0305c5d6b57d68c7b34758fbdb"
+    },
+    "historical_replay_review": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/REPLAY_REVIEW.json",
+    "inputs_sha256": "ed59725e6354866f2d604e0f96b46c9242f51f2d892cbcc5df2aea4b4996e732",
+    "module": "pivot_eval",
+    "owner_goal": 1,
+    "plan_sha256": "ef4403bb45c30e7fb0376b89b6b8f19fc49f5277fb061eaa8023ea6288383a30",
+    "primary_cell": "ODE-8",
+    "production_freeze": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/elf_pivot_goal1_workflow_1794874062-frozen.json",
+    "release": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/evaluation_releases/135202e76f40a301323dd5dec444416ef5520750",
+    "release_manifest_sha256": "5a41d1e175c06428e324f05b18c3a89ef858e18ecba4768f11c170bb40b8db6e",
+    "sc_cfg_grid": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5
+    ],
+    "screen_count": 250,
+    "screen_seed": 10,
+    "shared_base": "ELF-Base is measured once by Goal 1; Goals 2/3 reuse matching contracts.",
+    "source_commit": "135202e76f40a301323dd5dec444416ef5520750",
+    "status": "goal1_complete_shared_base_available",
+    "worktree": "/home/toolkit/ELF-few-step"
+  },
+  "goals": {
+    "GOAL_ELF_1_FEW_STEP.md": {
+      "path": "/home/toolkit/ELF/pivot/GOAL_ELF_1_FEW_STEP.md",
+      "sha256": "b513394d4ab700cbcc83af1ffdc7270a2d368188ad2d5865ee00f3f783aac7d0"
+    },
+    "GOAL_ELF_2_CONTINUATION.md": {
+      "path": "/home/toolkit/ELF/pivot/GOAL_ELF_2_CONTINUATION.md",
+      "sha256": "fbd2c552f6318f3907c807181f03e1a9623b90d781fa515e6a477228f59d16d5"
+    },
+    "GOAL_ELF_3_PREDICTED_TOKEN_CE.md": {
+      "path": "/home/toolkit/ELF/pivot/GOAL_ELF_3_PREDICTED_TOKEN_CE.md",
+      "sha256": "f3f97e1f26ba36a83012108ab8bf5b9531a2b5fdfe14710ee43bd5d20b75b893"
+    }
+  },
+  "max_active_8_h100_allocations": 2,
+  "notes": [
+    "Single shared master plan. Workers add their own manifests and register them here under a lock.",
+    "Before all submissions lock allocation_registry + .lock and inspect scheduler, counting all live campaign allocations.",
+    "No duplicate treatment or baseline; no training settings may depend on Goal 1 outcomes.",
+    "This initial plan is not a production freeze; bind inputs/config/code hashes before production."
+  ],
+  "posttraining": {
+    "common_smoke": {
+      "job_id": "51a6222d-6557-4b23-8479-a21e060e7095",
+      "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/smoke_attempts/elf_posttrain_smoke_elf_continue_1794871555/smoke.json",
+      "sha256": "06d470ebc67d4e5c28f05927ad7a7821e0db254265bb3ab386fcc08f2f12dd8d",
+      "terminal_scheduler_state": "SUCCEEDED"
+    },
+    "evaluation_instrumentation_amendment": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/posttraining_evaluation/evaluation_counter_scope_amendment.json",
+    "evaluation_runtime_pin": {
+      "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/posttraining_evaluation/evaluation_release.json",
+      "sha256": "234c12db05551023d8c10079d6f4c767d9f1379335fa6af76072f0debdb99d65"
+    },
+    "joint_frozen_selections": {
+      "audit": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/joint_selection_audit.json",
+      "frozen_at_utc": "2026-11-17T00:47:13.660049+00:00",
+      "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/posttraining_evaluation/frozen-selections.json",
+      "settings_per_arm": {
+        "ELF-Continue": 15,
+        "ELF-PredCE": 16
+      },
+      "sha256": "4e9d50c66fd3be6cd3f902bd0dd931b436f8dbce96e2b58cac9a1671ddb7272a"
+    },
+    "plan": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/POSTTRAIN_PLAN.json",
+    "production_source_commit": "9b863cac46fe9ef94327c24ed930dab734942ddb",
+    "root": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116",
+    "sha256": "a4c84f68e6f693c57b254c795ba5c1145371d5501ec1c9152e56fd5fbb314d3c",
+    "shared_results": {
+      "acceptance": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report_final/completion_audit.json",
+      "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/POSTTRAIN_RESULTS.md",
+      "sha256": "5f997af5010c3eeae619079629d9b87c31f8d02513cf5c355d6399fc4a75b412",
+      "status": "complete"
+    },
+    "source_worktree": "/home/toolkit/ELF-posttrain",
+    "training_settings_fixed_independently_of_generation_results": true
+  },
+  "resources": {
+    "cpu": 64,
+    "gpu": 8,
+    "gpu_model": "H100",
+    "mem_gb": 512
+  },
+  "workstreams": {
+    "goal1": {
+      "all_goal1_jobs_terminal": true,
+      "allocated_gpu_hours": 9.008888888888889,
+      "analysis_commit": "9154eb84b3a4a2abfc833aba74c50802faebf0e4",
+      "base_reference_manifest": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/ELF_BASE_REFERENCE.json",
+      "base_reference_manifest_sha256": "bb148163eceb7ecd59691f83cd40cfce55eb731f3d8f900a42290e06b9654077",
+      "completion_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/COMPLETION_AUDIT.json",
+        "sha256": "1378c435846285c14c84783fff49295c7625a3ff3cd9e2e5d21f24bad4999b3a"
+      },
+      "conclusion": "No comparable-quality lower-call advantage demonstrated within the fixed pilot. Same-step metric benefits and faster/higher-GenPPL trade-offs are retained explicitly.",
+      "confirmation_seed_settings_by_arm": {
+        "ELF-Base": 45,
+        "Saved-L2": 48,
+        "Saved-L5": 48
+      },
+      "final_provenance": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/FINAL_PROVENANCE.json",
+        "sha256": "78997f3d9557c61a952e6db71d524a63b9a37f5694191c406f3286cfa144dfb2"
+      },
+      "frozen_selections": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/frozen-selections.json",
+      "frozen_selections_sha256": "29e0831abe9147aad884022e9512b8b85e14cb20a847f89b6fb44c61d81dd684",
+      "goal": 1,
+      "inputs": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/inputs.json",
+        "sha256": "ed59725e6354866f2d604e0f96b46c9242f51f2d892cbcc5df2aea4b4996e732"
+      },
+      "job_id": "263e28c5-accf-42bd-98dd-2e9395f65233",
+      "latency_points_by_arm": {
+        "ELF-Base": 15,
+        "Saved-L2": 16,
+        "Saved-L5": 16
+      },
+      "manual_review": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/MANUAL_REVIEW.json",
+        "sha256": "c18de20f371720cab1b512bd47ec8d4c90d14918bfb6605f9a8c26d2b138146b"
+      },
+      "observed_utc": "2026-11-17T01:36:29.664490+00:00",
+      "plan": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/plan.json",
+        "sha256": "ef4403bb45c30e7fb0376b89b6b8f19fc49f5277fb061eaa8023ea6288383a30"
+      },
+      "preflight_evidence": {
+        "ELF-Base": {
+          "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/ELF-Base/preflight.json",
+          "sha256": "be522b59f9266c49350a4dd96f9b12ba09dc432fa9c41f20a88d3afa32e26ed0"
+        },
+        "Saved-L2": {
+          "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/Saved-L2/preflight.json",
+          "sha256": "12a8f3e0cff5f5a20730fe13ce2975f515cac4cb288a183ad24d239db2055d77"
+        },
+        "Saved-L5": {
+          "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/Saved-L5/preflight.json",
+          "sha256": "0fe9fa2f4fc51884e03de16336fcb8a2e60b09f3bd298475bba21fbf99d9519a"
+        }
+      },
+      "release": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/evaluation_releases/135202e76f40a301323dd5dec444416ef5520750",
+      "replay_review": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/REPLAY_REVIEW.json",
+      "report": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/FEW_STEP_RESULTS.md",
+        "sha256": "9ae7f450e3ec74ecdc9aaacd491ad2e492561a0305c5d6b57d68c7b34758fbdb"
+      },
+      "root": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step",
+      "scheduler_state": "SUCCEEDED",
+      "screening_numerical_failures": 0,
+      "screening_settings_by_arm": {
+        "ELF-Base": 56,
+        "Saved-L2": 56,
+        "Saved-L5": 56
+      },
+      "selected_points": 47,
+      "source_commit": "135202e76f40a301323dd5dec444416ef5520750",
+      "source_worktree": "/home/toolkit/ELF-few-step",
+      "state": "complete",
+      "total_scientific_outputs": 183000,
+      "worker_manifest": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/few_step/worker.json",
+      "worker_manifest_sha256": "c0fd4b03df3a58b3fe80f367dd562c25e3d2f0e462a6138fca9a889b8fd79fd6"
+    },
+    "goal2": {
+      "active_control_jobs": [],
+      "actual_nonpadding_positions": 979659723,
+      "artifact_root": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116",
+      "base_control_stream_pairing": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/base_control_stream_pairing.json",
+      "campaign_gpu_hours_once": 26.635555555555555,
+      "confirmation_job": "2b71baa7-7b27-45d2-b77c-e1d90f60a50a",
+      "confirmation_scheduler_state": "SUCCEEDED",
+      "confirmation_seed_groups": 45,
+      "control_job": "bdcba33d-6e55-4099-a2b8-80328b5b29bc",
+      "control_owned_gpu_hours_including_smoke_once": 8.786666666666665,
+      "control_report": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/CONTINUATION_RESULTS.md",
+      "control_scheduler_state": "SUCCEEDED",
+      "coordination_file": "/home/toolkit/ELF/pivot/COORDINATION_GOAL2.md",
+      "data_plan": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/DATA_PLAN.json",
+        "sha256": "0edf4f11a01a20b46d3879ec2e8945cc9198322f2f98c6cd75a02d41cc30a4e2"
+      },
+      "diagnostic_milestones": [
+        0,
+        500,
+        1000,
+        2000
+      ],
+      "evaluation_inputs": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/ELF-Continue/evaluation-inputs.json",
+      "evaluation_job": "89f341a5-afbd-45e4-94d1-94c3cf420aa1",
+      "evaluation_scheduler_state": "SUCCEEDED",
+      "failed_evaluation_job": "096f05f5-8b12-48ac-8662-43427586fb49",
+      "final_acceptance": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report_final/completion_audit.json",
+      "final_ema_hash": "98d525078abe1d0024909bc3c4aa30cdb0197fb858cb54d22eef9b323e061797",
+      "final_live_hash": "fe0335103da1aa05841a5cf255a97d5d3e35975a5f9d713dcab1182f411d9b1b",
+      "final_training_audit": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/control_training_audit_final.json",
+      "first_recovery_audit": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/recovery_000250_audit.json",
+        "sha256": "128a79a424a16640d5ed0cc221ca0074f08e0600bda61cece5d0afd5938b609f"
+      },
+      "full_control_audit": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/control_evaluation_audit.json",
+      "goal": 2,
+      "handoff": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/CONTINUATION_HANDOFF.json",
+      "inputs": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/INPUTS.json",
+        "sha256": "0490e6a65bca7082a233c23f9a9cb9eeebac4894597e6655445b60e7c6e00ea3"
+      },
+      "label": "ELF-Continue",
+      "latency_settings": 15,
+      "observed_updates": 2000,
+      "observed_utc": "2026-11-17T01:28:57.929704+00:00",
+      "plan": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/POSTTRAIN_PLAN.json",
+        "sha256": "a4c84f68e6f693c57b254c795ba5c1145371d5501ec1c9152e56fd5fbb314d3c"
+      },
+      "preflight": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/posttraining_evaluation/ELF-Continue/preflight.json",
+        "sha256": "54e00f3f697bb550899ffc02ef83f65b4c1d14397a0b14f646baa59c3d3fc81e"
+      },
+      "reports": {
+        "CONTINUATION_RESULTS.md": {
+          "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/CONTINUATION_RESULTS.md",
+          "sha256": "5da9001fda29fb3d0593d1596f8d403d8aff316b7f5ba2eb7bc68dfcae64400a"
+        },
+        "POSTTRAIN_RESULTS.md": {
+          "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/POSTTRAIN_RESULTS.md",
+          "sha256": "5f997af5010c3eeae619079629d9b87c31f8d02513cf5c355d6399fc4a75b412"
+        }
+      },
+      "screen_audit": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/control_evaluation_audit.json",
+      "screening_outputs": 14000,
+      "screening_records": 56,
+      "smoke_job": "51a6222d-6557-4b23-8479-a21e060e7095",
+      "smoke_source_commit": "82d91e3",
+      "source_worktree": "/home/toolkit/ELF-posttrain",
+      "state": "control_and_shared_final_reports_complete"
+    },
+    "goal3": {
+      "active_campaign_allocations": [],
+      "allocated_gpu_hours": {
+        "campaign_once_including_failed_and_shared": 26.635555555555555,
+        "scope": "Goal1 costs includeBase/L2/L5; shared smoke counted once; queue excluded",
+        "treatment_owned": 8.84
+      },
+      "allocations_submitted_by_this_worker": [
+        {
+          "account": "snow.research.er",
+          "arm": "ELF-PredCE",
+          "id": "64e74380-c206-4989-aeca-5005c44f4051",
+          "phase": "train",
+          "state": "SUCCEEDED"
+        },
+        {
+          "account": "snow.research.er",
+          "arm": "ELF-PredCE",
+          "id": "7391e1bd-75d5-452e-b471-1ac28f912346",
+          "phase": "evaluation_screening",
+          "state": "SUCCEEDED"
+        },
+        {
+          "account": "snow.research.er",
+          "arm": "ELF-PredCE",
+          "id": "aa570237-5479-4972-9786-0d4680b151db",
+          "phase": "evaluation_confirm_latency",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "completion_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_final_completion_audit.json",
+        "requirements_passed": 30,
+        "sha256": "6f94d5e52381b95700332092373662334c91c5eda8e72a9d0cb221d5cccf46e1"
+      },
+      "coordination_file": "/home/toolkit/ELF/pivot/COORDINATION_GOAL3.md",
+      "data_rng_pairing_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_data_rng_pairing_final.json",
+        "sha256": "3255a25350e7f85cc2a21503750cede78631e727b43016523cedf9258d708293"
+      },
+      "evaluation_inputs": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/ELF-PredCE/evaluation-inputs.json",
+        "sha256": "0858a75a33608f09e85c78f413e578d330d94d1e075c6f56b58d5aabdb448956"
+      },
+      "evaluation_job": {
+        "account": "snow.research.er",
+        "id": "aa570237-5479-4972-9786-0d4680b151db",
+        "state": "SUCCEEDED"
+      },
+      "evaluation_release": "58ad4e2b5d81e0bfe8c3b5a5a6b116d2e74157f2",
+      "evaluation_screening_job": {
+        "account": "snow.research.er",
+        "id": "7391e1bd-75d5-452e-b471-1ac28f912346",
+        "state": "SUCCEEDED"
+      },
+      "final_architecture_optimizer_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_final_architecture_optimizer_audit.json",
+        "sha256": "51decc9e96183caa898da8d52d5792c0e101bdaa8fcc8a6189eb27b89a0ff2b6"
+      },
+      "final_ema_hash": "38f9cbeed9a1821c21d33d64baa5c1333a0f3280f1a7c029ccac4ecd624a39f3",
+      "final_input_identity_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_final_input_identity_audit.json",
+        "sha256": "865e0fff95ac348430a11b4cd828ede3727a91c13389abc8e24785c79e3ef09b"
+      },
+      "final_live_hash": "51b40f294eb44fbfae2b22a4f572965ca0792ac37395bc0d11386d50e727dddb",
+      "full_evaluation_audit": {
+        "all32_cross_arm_streams_exact": true,
+        "confirmation_seed_groups": 48,
+        "latency_settings": 16,
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/report/predce_evaluation_audit.json",
+        "screen_settings": 56,
+        "sha256": "e0bd3044f3f92e730aade472b90bf70f4f9a05ea0298221f002bc00dfbdae223"
+      },
+      "goal": 3,
+      "joint_selection_verification": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_joint_freeze_verification.json",
+        "sha256": "f277b94a253aa9b72cbd49436883d336f17913b1734126c323a3962e61b73de8"
+      },
+      "label": "ELF-PredCE",
+      "last_logged_update": 2000,
+      "last_verified_live_job": {
+        "account": "snow.research.er",
+        "id": "aa570237-5479-4972-9786-0d4680b151db",
+        "state": "SUCCEEDED"
+      },
+      "objective_complete": true,
+      "observed_utc": "2026-11-17T01:33:55.290357+00:00",
+      "pending": [],
+      "plan_sha256": "a4c84f68e6f693c57b254c795ba5c1145371d5501ec1c9152e56fd5fbb314d3c",
+      "production_source_commit": "9b863cac46fe9ef94327c24ed930dab734942ddb",
+      "production_startup_verification": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_production_startup_verification.json",
+      "report": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/PREDCE_RESULTS.md",
+        "sha256": "49db4ecbf8fd5a740c6ab682ebf4ae100a2f3af48f2a30cbd3cb71bff6e5a1c0",
+        "status": "complete"
+      },
+      "scientific_conclusion": "regression in the fixed one-seed pilot; primary ODE8 SC3 PPL314.6677 vsContinue295.9342 with lower entropy",
+      "shared_report": {
+        "path": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116/POSTTRAIN_RESULTS.md",
+        "sha256": "5f997af5010c3eeae619079629d9b87c31f8d02513cf5c355d6399fc4a75b412",
+        "status": "complete"
+      },
+      "shared_training_artifact_root": "/home/toolkit/ELF/artifacts/posttrain_pilot_20261116",
+      "smoke_verification": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_smoke_verification.json",
+        "sha256": "79a2dc1b6551c94cd6875a79f8757a7445099ff2abf87e953a30f96064a917d5"
+      },
+      "source_parent_commit": "b7c8cd9e069ce2413f192df0ed82040b5f105c1e",
+      "source_worktree": "/home/toolkit/ELF-posttrain",
+      "state": "complete",
+      "training_audit": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/goal3_training_audit_through_002000.json",
+        "sha256": "db7a80a768b5609b92dca575c0fa4839647901604185b0bd664cbc99a9af5c35"
+      },
+      "training_audit_through_update": 2000,
+      "treatment_preflight": {
+        "path": "/home/toolkit/ELF/artifacts/elf_pivot_20261116/posttraining_evaluation/ELF-PredCE/preflight.json",
+        "sha256": "71a4c38ccdba0d092dcd55fd9440b2c87fdee56acead4460a57bb5d42f717000"
+      },
+      "verified": [
+        "18 focused CPU objective tests passed",
+        "3-rank CPU joint DDP and uneven/global-zero token reduction passed",
+        "Real 8-H100 common smoke and exact native gradient parity passed",
+        "All 2000 updates/all eight rank source rows, eligible selections, valid tokens, LR and loss identities passed",
+        "All eight recovery checkpoints/all optimizer shards/FP32 states/RNG/cursors/EMA passed",
+        "Every component-gradient probe at updates 1/500/1000/2000 passed on all eight ranks",
+        "Complete paired data/base RNG audit across both arms and all recovery milestones passed",
+        "Treatment real preflight and all56 screening settings/14000 outputs passed",
+        "Joint pilot selection freeze independently reconstructed and verified before confirmation",
+        "Every frozen generation/latency point and all outputs passed full audit",
+        "All32 actual stream layouts match Base/Continue/PredCE",
+        "All46 confirmed operating points/369 paired contrasts and all plots/fixed samples retained",
+        "Complete PREDCE and shared POSTTRAIN reports passed evidence/link/source/cost gates",
+        "All30 original requirement groups passed final whole-objective audit"
+      ]
+    }
+  }
+}

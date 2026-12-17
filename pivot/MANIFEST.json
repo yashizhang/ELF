@@ -1,0 +1,18 @@
+{
+  "GOAL_ELF_1_FEW_STEP.md": {
+    "bytes": 16943,
+    "sha256": "b513394d4ab700cbcc83af1ffdc7270a2d368188ad2d5865ee00f3f783aac7d0"
+  },
+  "GOAL_ELF_2_CONTINUATION.md": {
+    "bytes": 23491,
+    "sha256": "fbd2c552f6318f3907c807181f03e1a9623b90d781fa515e6a477228f59d16d5"
+  },
+  "GOAL_ELF_3_PREDICTED_TOKEN_CE.md": {
+    "bytes": 30683,
+    "sha256": "f3f97e1f26ba36a83012108ab8bf5b9531a2b5fdfe14710ee43bd5d20b75b893"
+  },
+  "README.md": {
+    "bytes": 3311,
+    "sha256": "c3d20e0285faf6371c74ce33319a132ed83c9a56586ab8d441ee260927dd8198"
+  }
+}

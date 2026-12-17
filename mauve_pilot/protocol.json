@@ -1,0 +1,51 @@
+{
+  "few_step_provenance_sha256": "78997f3d9557c61a952e6db71d524a63b9a37f5694191c406f3286cfa144dfb2",
+  "settings": [
+    {"id": "l5_sde4_sc3", "model": "Saved-L5", "steps": 4, "sc_cfg": 3},
+    {"id": "base_sde4_sc3", "model": "ELF-Base", "steps": 4, "sc_cfg": 3},
+    {"id": "base_sde8_sc3", "model": "ELF-Base", "steps": 8, "sc_cfg": 3},
+    {"id": "base_sde8_sc5", "model": "ELF-Base", "steps": 8, "sc_cfg": 5}
+  ],
+  "generation_seeds": [20, 21, 22],
+  "samples_per_generation_seed": 1000,
+  "reference": {
+    "id": "owt",
+    "label": "OWT training-pool real-text reference",
+    "source": {"id": "embedded-language-flows/openwebtext-t5", "revision": "0a8443e847ee6206e4737a6b9a93218347eabc08"},
+    "manifest_sha256": "114d25c6ca5d2811e8406d3b427feca1cca7266d12af0d435aeb7de68e03a643",
+    "split": "train",
+    "selection_seed": 42,
+    "count": 3000,
+    "ordering": "random.Random(42).sample(range(len(train)), 3000), in draw order"
+  },
+  "feature_model": {"id": "openai-community/gpt2-large", "revision": "32b71b12589c2f8d625668d2335a01cac3249519"},
+  "mauve_text_version": "0.4.0",
+  "clustering_seeds": [0, 1, 2],
+  "compute_mauve": {
+    "num_buckets": 300,
+    "pca_max_data": -1,
+    "kmeans_explained_var": 0.9,
+    "kmeans_num_redo": 5,
+    "kmeans_max_iter": 500,
+    "device_id": 0,
+    "max_text_length": 1024,
+    "divergence_curve_discretization_size": 25,
+    "mauve_scaling_factor": 5,
+    "verbose": false,
+    "batch_size": 16,
+    "use_float64": false
+  },
+  "featurization": {
+    "dtype": "float32",
+    "matmul_precision": "highest",
+    "eval_mode": true,
+    "autocast": false,
+    "device": "one NVIDIA H100",
+    "truncation_side": "right",
+    "add_special_tokens": true,
+    "empty_rule": "len(text) == 0",
+    "feature": "mauve.utils.featurize_tokens_from_model, final layer at last unpadded token"
+  },
+  "sample_balance": "Take the first min(successful counts across all five corpora) successful rows of each in recorded order. Keep duplicates and short nonempty texts.",
+  "clustering_threads_per_comparison": 1
+}

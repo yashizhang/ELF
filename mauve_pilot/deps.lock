@@ -1,0 +1,5 @@
+mauve-text==0.4.0
+faiss-cpu==1.8.0.post1
+scikit-learn==1.5.2
+joblib==1.4.2
+threadpoolctl==3.5.0
